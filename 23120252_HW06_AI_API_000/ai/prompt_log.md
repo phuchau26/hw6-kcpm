@@ -36,3 +36,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Prompt:** Xác định input domains, equivalence partitions, BVA có căn cứ và sinh khoảng 14 AI-generated test cases chỉ cho `POST /api/login`; không áp password complexity Registration vào Login, không tự đặt response schema/status, không chạy API hoặc Human Audit.
 - **Kết quả:** Tạo 9 partitions, BVA-L01 cho ngưỡng 3 failed attempts và 14 test cases `L-EPBVA-01`…`L-EPBVA-14`; mọi case là PENDING Human Audit, không có API execution.
 - **Đường dẫn / review:** `test-cases/23120252_login_ep_bva_ai_generated.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I006 — G2.1.2 Login State Transition Testing
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh.
+- **Prompt:** Xác định Login/account lockout states, State Transition Table và coverage; sinh khoảng 9 AI-generated state-transition test cases cho `POST /api/login`; tránh duplicate G2.1.1; không tự suy diễn counter reset, lockout expiration hay HTTP status chưa đặc tả; không chạy API hoặc Human Audit.
+- **Kết quả:** Tạo state model phân biệt trạng thái specification và model-only nodes, 7 transitions, 9 test cases `L-ST-01`…`L-ST-09`, duplicate analysis với 14 EP/BVA cases và oracle limitations. Không có API execution hay evidence.
+- **Đường dẫn / review:** `test-cases/23120252_login_state_transition_ai_generated.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
