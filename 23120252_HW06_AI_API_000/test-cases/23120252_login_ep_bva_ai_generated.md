@@ -1,7 +1,8 @@
 # G2.1.1 — AI Test Case Generation: EP & BVA cho Login
 
-**API mục tiêu:** `POST /api/login` (Pool A — FR-02)  
-**Nguồn kế thừa:** G1.2, G1.3, G1.4 tại checkpoint `372b907`  
+**API mục tiêu:** `POST /api/login` (Pool A — FR-02)
+
+**Nguồn kế thừa:** G1.2, G1.3, G1.4 tại checkpoint `372b907`
 **Trạng thái:** AI-generated draft; toàn bộ test case là `Human Audit Verdict: PENDING`.
 
 Tài liệu chỉ dùng Equivalence Partitioning (EP) và Boundary Value Analysis (BVA). Không có State Transition Testing, Security Testing hay Schema Validation độc lập trong G2.1.1; các test case liên quan failed-attempt chỉ dùng BVA trên ngưỡng 3 lần đã được đặc tả.
