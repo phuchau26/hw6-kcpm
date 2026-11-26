@@ -22,3 +22,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Prompt:** Toàn bộ tài liệu dùng tiếng Việt (giữ thuật ngữ tiếng Anh); chép skill ghi log từ HW5; prompt ảnh hưởng artifact phải vào log và AI-02, prompt không ảnh hưởng artifact chỉ vào log; chú ý trường hợp sinh viên yêu cầu không chép.
 - **Kết quả:** Chép skill ghi log thành HW06, tạo AI-02 form sạch/working copy, chuẩn hóa main report tiếng Việt và thay audit log cũ bằng prompt log/audit register. Báo cáo G1.2/G1.3 sẽ được dịch riêng để không trộn bản dịch với cơ chế audit.
 - **Đường dẫn / review:** `skills/hw06-ai-session-log/`, `ai/`, `report/main_report.md`; PENDING HUMAN REVIEW.
+
+## HW06-I004 — G1.4 Test Coverage Matrix
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh.
+- **Prompt:** Kế thừa G1.2/G1.3, xây Test Coverage Matrix cho ba API theo EP/Domain, BVA, State Transition, Security và Schema; allocation tối thiểu 35 test case AI-generated/API; cập nhật report và audit; không sinh test case chi tiết, chạy API, sửa SUT hay tạo evidence.
+- **Kết quả:** Tạo Test Coverage Matrix bằng tiếng Việt, 35 test case dự kiến cho từng API (105 tổng), Requirement Coverage Summary, allocation, coverage gaps/oracle limitations và Quality Gate; không tạo test case chi tiết hoặc thực thi API.
+- **Đường dẫn / review:** `report/test_coverage_matrix.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.

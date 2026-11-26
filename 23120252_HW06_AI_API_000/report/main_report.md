@@ -30,6 +30,10 @@ Business Rules Matrix, State Transition Tables, Security Requirements Mapping v�
 
 Hai bước phân tích này chưa tạo test case, chưa thực thi API, chưa tạo test data, test result hoặc evidence.
 
+### 1.4 G1.4 — Test Coverage Matrix
+
+Test Coverage Matrix, Requirement Coverage Summary, allocation 105 AI-generated test cases dự kiến và các oracle limitations nằm tại [test_coverage_matrix.md](test_coverage_matrix.md). Đây là Test Conditions, không phải test case chi tiết.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
