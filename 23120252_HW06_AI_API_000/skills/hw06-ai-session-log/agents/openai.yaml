@@ -1,0 +1,6 @@
+interface:
+  display_name: "HW06 AI Session Log"
+  short_description: "Log HW06 AI work and audit artifacts"
+  default_prompt: "Use $hw06-ai-session-log to record this permitted HW06 interaction and update the AI Audit if its artifact gate applies."
+policy:
+  allow_implicit_invocation: true

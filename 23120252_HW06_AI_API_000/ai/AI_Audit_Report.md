@@ -1,0 +1,13 @@
+# AI Audit Report — HW06
+
+## Khai báo
+
+Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1.2/G1.3 và chuẩn hóa tài liệu/audit trail. Mọi artifact do AI hỗ trợ dưới đây là **PENDING HUMAN REVIEW** cho đến khi sinh viên tự đánh giá VALID, INVALID hoặc INCOMPLETE.
+
+## Artifact review register
+
+| Artifact ID | Đường dẫn | AI contribution | Trạng thái review | Lý do / hiệu chỉnh của sinh viên |
+| --- | --- | --- | --- | --- |
+| ART001 | `report/api_specification_analysis.md`; `report/main_report.md` | Phân tích API Contract G1.2 chỉ dựa trên specification và SRS; không thực thi API. Xem `HW06-I001` trong `prompt_log.md`. | PENDING HUMAN REVIEW | Sinh viên cần kiểm tra citations và các điểm AMBIGUOUS/UNSPECIFIED trước khi dùng làm test oracle. |
+| ART002 | `report/business_rules_security_analysis.md`; `report/main_report.md` | Phân tích G1.3: Business Rules, State Transition, Security mapping và ambiguity register. Xem `HW06-I002` trong `prompt_log.md`. | PENDING HUMAN REVIEW | Sinh viên cần xác nhận các quyết định mở, đặc biệt `total_amount`, `shipping → canceled` và credential Admin. |
+| ART003 | `skills/hw06-ai-session-log/`; `ai/`; `report/main_report.md` | Thiết lập cơ chế ghi nhận AI theo HW06, copy AI-02 form sạch và chuyển main report sang tiếng Việt. Xem `HW06-I003` trong `prompt_log.md`. | PENDING HUMAN REVIEW | Sinh viên cần review quy ước ghi log và bản dịch trước khi áp dụng cho artifact tiếp theo. |

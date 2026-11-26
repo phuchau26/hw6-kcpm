@@ -1,0 +1,24 @@
+# Nhật ký prompt AI — HW06
+
+Mỗi interaction AI được phép đều được ghi theo thứ tự thời gian. Prompt không ảnh hưởng trực tiếp đến submission artifact chỉ được ghi tại đây; prompt tạo hoặc thay đổi artifact còn phải có hàng tương ứng trong `AI_Audit_Report.md` và AI-02 working form.
+
+## HW06-I001 — G1.2 API Specification Analysis
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh (thời điểm chi tiết không được lưu độc lập).
+- **Prompt:** Phân tích specification cho Login, Checkout và Admin Update Order Status; trích dẫn nguồn; phân loại SPECIFIED/AMBIGUOUS/UNSPECIFIED; không dùng implementation, không tạo test case hoặc thực thi API.
+- **Kết quả:** Tạo API Contract analysis cho ba endpoint, cập nhật main report; không sửa/chạy SUT.
+- **Đường dẫn / review:** `report/api_specification_analysis.md`, `report/main_report.md`; PENDING HUMAN REVIEW.
+
+## HW06-I002 — G1.3 Business Rules & Security Analysis
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh (thời điểm chi tiết không được lưu độc lập).
+- **Prompt:** Tạo Business Rules Matrix, State Transition Tables, mapping SEC-01 đến SEC-07, risk analysis, ambiguity register; không tạo test case, chạy API, sửa SUT hoặc tạo evidence.
+- **Kết quả:** Tạo G1.3 với `LOG-BR-*`, `CHK-BR-*`, `ORD-BR-*`, cập nhật main report và commit/push `00ea44b`.
+- **Đường dẫn / review:** `report/business_rules_security_analysis.md`, `report/main_report.md`; PENDING HUMAN REVIEW.
+
+## HW06-I003 — Chuẩn hóa tiếng Việt và cơ chế ghi nhận AI
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh.
+- **Prompt:** Toàn bộ tài liệu dùng tiếng Việt (giữ thuật ngữ tiếng Anh); chép skill ghi log từ HW5; prompt ảnh hưởng artifact phải vào log và AI-02, prompt không ảnh hưởng artifact chỉ vào log; chú ý trường hợp sinh viên yêu cầu không chép.
+- **Kết quả:** Chép skill ghi log thành HW06, tạo AI-02 form sạch/working copy, chuẩn hóa main report tiếng Việt và thay audit log cũ bằng prompt log/audit register. Báo cáo G1.2/G1.3 sẽ được dịch riêng để không trộn bản dịch với cơ chế audit.
+- **Đường dẫn / review:** `skills/hw06-ai-session-log/`, `ai/`, `report/main_report.md`; PENDING HUMAN REVIEW.
