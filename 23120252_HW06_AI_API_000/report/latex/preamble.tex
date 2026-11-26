@@ -1,0 +1,35 @@
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.2cm,bottom=2.2cm,headheight=25pt,headsep=12pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage[english,vietnamese]{babel}
+\usepackage{graphicx,amsmath,booktabs,longtable,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem,float,fancyhdr,titlesec}
+\usepackage[labelfont={bf,color=universityblue},textfont=small]{caption}
+\usepackage{url,hyperref}
+\Urlmuskip=0mu plus 1mu
+\definecolor{universityblue}{HTML}{0055A5}
+\definecolor{deepblue}{HTML}{003A70}
+\hypersetup{colorlinks=true,linkcolor=universityblue,urlcolor=blue,citecolor=deepblue,pdfborder={0 0 0},pdftitle={HW06 -- API Testing},pdfauthor={Nguyen Phuc Hau -- 23120252}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.8em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\titleformat{\chapter}[display]{\normalfont\color{universityblue}}{\filleft\large\bfseries\MakeUppercase{\chaptername}\ \thechapter}{0.35ex}{\raggedright\Huge\bfseries}
+\titlespacing*{\chapter}{0pt}{0pt}{1.35em}
+\titleformat{name=\chapter,numberless}[display]{\normalfont\color{universityblue}\Huge\bfseries}{}{0pt}{\raggedright}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{1.35em}
+\titleformat{\section}{\normalfont\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{deepblue}}{\thesubsection}{0.8em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{deepblue}HW06 -- API Testing}
+\fancyhead[R]{\small\color{deepblue}\nouppercase{\leftmark}}
+\fancyfoot[C]{\color{universityblue}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{universityblue}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small\color{deepblue}HW06 -- API Testing}\fancyhead[R]{\small\color{deepblue}\nouppercase{\leftmark}}\fancyfoot[C]{\color{universityblue}\thepage}\renewcommand{\headrulewidth}{0.4pt}}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{}
+\captionsetup{justification=centering,singlelinecheck=true}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
