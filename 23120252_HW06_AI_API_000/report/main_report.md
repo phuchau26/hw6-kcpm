@@ -7,7 +7,21 @@
 
 ## 1. Assignment scope and environment
 
-TODO: Describe the selected APIs, SUT version, environment, tools, and scope after they are decided.
+### 1.1 Selected APIs
+
+The student has officially selected the following backend APIs:
+
+| Pool / requirement | API |
+| --- | --- |
+| Pool A — FR-02 | `POST /api/login` |
+| Pool B — FR-08 | `POST /api/checkout` |
+| Pool C — FR-18 | `PUT /api/admin/orders/:id/status` |
+
+### 1.2 G1.2 — API Specification Analysis
+
+The specification-only contract analysis is in [api_specification_analysis.md](api_specification_analysis.md). It distinguishes SPECIFIED, AMBIGUOUS, and UNSPECIFIED material and does not derive expected behaviour from the current SUT implementation.
+
+No test case, API execution, test data, result, or evidence has been created in this step.
 
 ## 2. API selection and test design
 
@@ -35,4 +49,4 @@ TODO.
 
 ## 8. AI critique, AI audit, and references
 
-TODO: Attach the mandatory AI Audit Report and write the required critique after the work is performed.
+The current interaction is recorded in [../ai/AI_Audit_Log.md](../ai/AI_Audit_Log.md). TODO: complete the mandatory AI Audit Report and critique as subsequent work is performed.
