@@ -29,3 +29,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Prompt:** Kế thừa G1.2/G1.3, xây Test Coverage Matrix cho ba API theo EP/Domain, BVA, State Transition, Security và Schema; allocation tối thiểu 35 test case AI-generated/API; cập nhật report và audit; không sinh test case chi tiết, chạy API, sửa SUT hay tạo evidence.
 - **Kết quả:** Tạo Test Coverage Matrix bằng tiếng Việt, 35 test case dự kiến cho từng API (105 tổng), Requirement Coverage Summary, allocation, coverage gaps/oracle limitations và Quality Gate; không tạo test case chi tiết hoặc thực thi API.
 - **Đường dẫn / review:** `report/test_coverage_matrix.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I005 — G2.1.1 Login EP & BVA
+
+- **Công cụ / thời gian:** OpenAI Codex; 2026-11-26, Asia/Ho_Chi_Minh.
+- **Prompt:** Xác định input domains, equivalence partitions, BVA có căn cứ và sinh khoảng 14 AI-generated test cases chỉ cho `POST /api/login`; không áp password complexity Registration vào Login, không tự đặt response schema/status, không chạy API hoặc Human Audit.
+- **Kết quả:** Tạo 9 partitions, BVA-L01 cho ngưỡng 3 failed attempts và 14 test cases `L-EPBVA-01`…`L-EPBVA-14`; mọi case là PENDING Human Audit, không có API execution.
+- **Đường dẫn / review:** `test-cases/23120252_login_ep_bva_ai_generated.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.

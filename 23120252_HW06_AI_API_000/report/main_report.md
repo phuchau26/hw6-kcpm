@@ -34,6 +34,10 @@ Hai bước phân tích này chưa tạo test case, chưa thực thi API, chưa 
 
 Test Coverage Matrix, Requirement Coverage Summary, allocation 105 AI-generated test cases dự kiến và các oracle limitations nằm tại [test_coverage_matrix.md](test_coverage_matrix.md). Đây là Test Conditions, không phải test case chi tiết.
 
+### 1.5 G2.1.1 — AI Test Case Generation: EP & BVA cho Login
+
+Phân tích input domains, equivalence partitions, boundary values và 14 AI-generated Login test cases nằm tại [../test-cases/23120252_login_ep_bva_ai_generated.md](../test-cases/23120252_login_ep_bva_ai_generated.md). Tất cả giữ `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
