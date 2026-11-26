@@ -21,7 +21,11 @@ The student has officially selected the following backend APIs:
 
 The specification-only contract analysis is in [api_specification_analysis.md](api_specification_analysis.md). It distinguishes SPECIFIED, AMBIGUOUS, and UNSPECIFIED material and does not derive expected behaviour from the current SUT implementation.
 
-No test case, API execution, test data, result, or evidence has been created in this step.
+### 1.3 G1.3 — Business Rules and Security Analysis
+
+The rules, state-transition, security-requirement mapping, and ambiguity register are in [business_rules_security_analysis.md](business_rules_security_analysis.md). It inherits G1.2 and preserves every unresolved item for student review.
+
+No test case, API execution, test data, result, or evidence has been created in these analysis steps.
 
 ## 2. API selection and test design
 
@@ -49,4 +53,4 @@ TODO.
 
 ## 8. AI critique, AI audit, and references
 
-The current interaction is recorded in [../ai/AI_Audit_Log.md](../ai/AI_Audit_Log.md). TODO: complete the mandatory AI Audit Report and critique as subsequent work is performed.
+The recorded AI interactions are in [../ai/AI_Audit_Log.md](../ai/AI_Audit_Log.md). TODO: complete the mandatory AI Audit Report and critique as subsequent work is performed.
