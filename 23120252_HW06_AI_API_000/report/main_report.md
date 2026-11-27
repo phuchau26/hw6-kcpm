@@ -46,6 +46,10 @@ Phân tích Login/account lockout state model, State Transition Table, duplicate
 
 Security Requirements Identification, Security Risk Analysis, duplicate analysis với G2.1.1/G2.1.2 và 8 AI-generated security test cases nằm tại [../test-cases/23120252_login_security_ai_generated.md](../test-cases/23120252_login_security_ai_generated.md). SEC-01/SEC-05 được mapping, SEC-02 giữ `AMBIGUOUS`; không có API execution hay kết luận lỗ hổng. Tất cả vẫn `Human Audit Verdict: PENDING`.
 
+### 1.8 G2.1.4 — AI Test Case Generation: Schema Validation cho Login
+
+Response Contract Analysis, partial JSON Schema, coverage/duplicate analysis và 3 AI-generated schema test cases nằm tại [../test-cases/23120252_login_schema_validation_ai_generated.md](../test-cases/23120252_login_schema_validation_ai_generated.md). Specification chỉ hỗ trợ `200 OK`, JWT `token` và user information ở mức high-level; error schema, content type, nested user schema và JWT claims giữ `UNSPECIFIED`. Tất cả vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
