@@ -1015,7 +1015,7 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 
 > STATUS: PASS
 >
-> Đã hoàn tất G2.2.4 cho `POST /api/checkout` và sẽ commit/push checkpoint riêng sau khi validation.
+> Đã hoàn tất G2.2.4 cho `POST /api/checkout`; checkpoint nội dung đã commit/push: `d8cc051`.
 >
 > - Schema constraints: `SC-C-01`…`SC-C-06` đều không có executable response-schema oracle; `SC-C-07` là cart-clear postcondition, thuộc State Transition chứ không phải schema.
 > - JSON Schema / partial schema: không tạo, vì specification không định nghĩa response root, status, fields, types, requiredness, headers hoặc error schema.
