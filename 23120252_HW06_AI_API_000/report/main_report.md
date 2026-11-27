@@ -62,6 +62,10 @@ Checkout state model, 7 transition entries, 7 AI-generated sequence test cases, 
 
 Security Requirements Mapping, 10 security risks, price-tampering analysis, 9 AI-generated security cases và duplicate analysis nằm tại [../test-cases/23120252_checkout_security_ai_generated.md](../test-cases/23120252_checkout_security_ai_generated.md). SEC-02/05 áp dụng, SEC-04 giữ `AMBIGUOUS`; price tampering/replay được cross-map để không duplicate test case. Toàn bộ vẫn `Human Audit Verdict: PENDING`.
 
+### 1.12 G2.2.4 — AI Test Case Generation: Schema Validation cho Checkout
+
+Response Contract Analysis, Schema Constraint Matrix, duplicate analysis và Checkout Generation Summary nằm tại [../test-cases/23120252_checkout_schema_validation_ai_generated.md](../test-cases/23120252_checkout_schema_validation_ai_generated.md). Specification không định nghĩa Checkout response structure, status, headers, content type hay response fields; vì vậy không tạo JSON Schema hình thức và không sinh `C-SCH-*` test case thiếu oracle. Tổng Checkout vẫn 30 test case; chênh 5 so với allocation 35 được giữ là coverage gap, không được lấp bằng assertion tự suy diễn. Toàn bộ vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
