@@ -58,6 +58,10 @@ Input-domain analysis, 14 equivalence partitions, BVA analysis không có bounda
 
 Checkout state model, 7 transition entries, 7 AI-generated sequence test cases, isolation strategy và duplicate analysis nằm tại [../test-cases/23120252_checkout_state_transition_ai_generated.md](../test-cases/23120252_checkout_state_transition_ai_generated.md). Chỉ cart clear sau observed successful checkout là postcondition có oracle; order creation/initial status, failure effects và replay giữ `UNSPECIFIED`. Toàn bộ vẫn `Human Audit Verdict: PENDING`.
 
+### 1.11 G2.2.3 — AI Test Case Generation: Security Testing cho Checkout
+
+Security Requirements Mapping, 10 security risks, price-tampering analysis, 9 AI-generated security cases và duplicate analysis nằm tại [../test-cases/23120252_checkout_security_ai_generated.md](../test-cases/23120252_checkout_security_ai_generated.md). SEC-02/05 áp dụng, SEC-04 giữ `AMBIGUOUS`; price tampering/replay được cross-map để không duplicate test case. Toàn bộ vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
