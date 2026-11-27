@@ -66,6 +66,10 @@ Security Requirements Mapping, 10 security risks, price-tampering analysis, 9 AI
 
 Response Contract Analysis, Schema Constraint Matrix, duplicate analysis và Checkout Generation Summary nằm tại [../test-cases/23120252_checkout_schema_validation_ai_generated.md](../test-cases/23120252_checkout_schema_validation_ai_generated.md). Specification không định nghĩa Checkout response structure, status, headers, content type hay response fields; vì vậy không tạo JSON Schema hình thức và không sinh `C-SCH-*` test case thiếu oracle. Tổng Checkout vẫn 30 test case; chênh 5 so với allocation 35 được giữ là coverage gap, không được lấp bằng assertion tự suy diễn. Toàn bộ vẫn `Human Audit Verdict: PENDING`.
 
+### 1.13 G2.3.1 — AI Test Case Generation: EP & BVA cho Admin Update Order Status
+
+Input-domain analysis, 16 equivalence partitions, BVA not applicable và 10 AI-generated test cases cho `PUT /api/admin/orders/:id/status` nằm tại [../test-cases/23120252_admin_order_status_ep_bva_ai_generated.md](../test-cases/23120252_admin_order_status_ep_bva_ai_generated.md). Phân tích tách status ngoài enum khỏi invalid state transition; `:id` không bị giả định là positive integer. Không có boundary có căn cứ specification. Mọi status/schema/error handling chưa đặc tả, `shipping → canceled` và same-state/replay vẫn được giữ cho các bước sau; toàn bộ vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
