@@ -42,6 +42,10 @@ Phân tích input domains, equivalence partitions, boundary values và 14 AI-gen
 
 Phân tích Login/account lockout state model, State Transition Table, duplicate analysis với G2.1.1 và 9 AI-generated sequence test cases nằm tại [../test-cases/23120252_login_state_transition_ai_generated.md](../test-cases/23120252_login_state_transition_ai_generated.md). Các oracle về reset counter, request trong lockout và sau lockout expiration được giữ `AMBIGUOUS`/`UNSPECIFIED`; toàn bộ vẫn `Human Audit Verdict: PENDING`.
 
+### 1.7 G2.1.3 — AI Test Case Generation: Security Testing cho Login
+
+Security Requirements Identification, Security Risk Analysis, duplicate analysis với G2.1.1/G2.1.2 và 8 AI-generated security test cases nằm tại [../test-cases/23120252_login_security_ai_generated.md](../test-cases/23120252_login_security_ai_generated.md). SEC-01/SEC-05 được mapping, SEC-02 giữ `AMBIGUOUS`; không có API execution hay kết luận lỗ hổng. Tất cả vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
