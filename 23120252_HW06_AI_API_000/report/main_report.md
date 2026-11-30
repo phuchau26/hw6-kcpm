@@ -94,6 +94,10 @@ Independent contract review, feasibility matrix, proposed-contract register, cha
 
 Gap-filling review trực tiếp 94 case, đối chiếu 11 candidate, duplicate/oracle verification và inventory sau review nằm tại [gap_filling_review.md](gap_filling_review.md) và [artifact quyết định](../test-cases/23120252_gap_filling_ai_generated.md). Không có case mới được sinh vì mọi candidate đều trùng mục tiêu với case hiện có, thiếu fixture/observability hoặc thiếu specification-based oracle. Tổng vẫn 94; checkpoint có trạng thái `PARTIAL`, không dùng số lượng để thay thế chất lượng oracle.
 
+### 1.20 Final G2 Checkpoint — Consolidation, Generation Freeze & Automation Readiness
+
+Final bounded generation pass, workbook consolidation, readiness, oracle/coverage gaps và generation freeze nằm tại [final_g2_checkpoint.md](final_g2_checkpoint.md). Không có Test Case ID mới sau Decision Table/condition-combination review; 94 source cases được bảo toàn, với cột Human Audit/Correction và execution/evidence riêng trong workbook để G3 không ghi đè original expected result.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.

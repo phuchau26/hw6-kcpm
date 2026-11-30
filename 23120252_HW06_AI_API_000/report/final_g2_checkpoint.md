@@ -1,0 +1,58 @@
+# Final G2 Checkpoint — Test Case Consolidation, Generation Freeze & Automation Readiness
+
+## 1. Final bounded generation pass
+
+Đã thực hiện đúng một lượt rà soát bổ sung bằng Decision Table Testing, Condition Combination Testing, interaction giữa input/authentication/business state và multi-step sequence. Lượt này đối chiếu trực tiếp 94 case gốc, không thay thế hoặc suy diễn specification từ implementation.
+
+| API | Decision conditions đã xét | Kết quả bounded pass | Lý do không sinh thêm case |
+| --- | --- | --- | --- |
+| Login | credential pair; failed counter `<3`/`≥3`; lockout-time context; success/failure sequence | 0 mới | Các tổ hợp meaningful đã nằm trong `L-EPBVA-01…14` và `L-ST-01…09`; reset counter, in-lockout và post-expiry vẫn thiếu oracle. |
+| Checkout | authentication; cart empty/non-empty; client `total_amount`; shipping data; success/failure/replay context | 0 mới | Các decision row đã nằm trong `C-EPBVA-01…14`, `C-ST-01…07`, `C-SEC-01…09`; accepted total, failure/replay/ownership outcomes không có contract/observability. |
+| Admin Update Order Status | JWT/role; order existence; lexical status; current-to-target state; replay context | 0 mới | Các combination valid/invalid/undetermined đã nằm trong `O-EPBVA-01…10`, `O-ST-01…14`, `O-SEC-01…06`; state setup, `shipping → canceled`, same-state/replay và response contract vẫn unresolved. |
+
+**Kết quả:** không có Test Case ID mới. Không sinh biến thể chỉ khác representative value hay tổ hợp nhiều input invalid khi không tạo assertion độc lập. Mục tiêu 35/API không đạt nhưng generation bị đóng băng theo yêu cầu, thay vì tiếp tục tạo case thiếu giá trị.
+
+## 2. Consolidation và integrity check
+
+Workbook [23120252_HW06_Test_Case_Consolidation.xlsx](../test-cases/23120252_HW06_Test_Case_Consolidation.xlsx) tổng hợp 94 source records trong các worksheet `Summary`, `Login`, `Checkout`, `Admin Order Status`, `Requirement Traceability` và `Oracle & Automation Readiness`.
+
+| API | EP/BVA | State | Security | Schema | Unique | Target | Gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Login | 14 | 9 | 8 | 3 | 34 | 35 | 1 |
+| Checkout | 14 | 7 | 9 | 0 | 30 | 35 | 5 |
+| Admin Update Order Status | 10 | 14 | 6 | 0 | 30 | 35 | 5 |
+| **Tổng** | **38** | **30** | **23** | **3** | **94** | **105** | **11** |
+
+Workbook giữ source extract và original expected result riêng với các cột `Human Correction`, `Actual Result`, `Evidence Reference`, `Bug ID` để trống; `Human Audit Verdict` là `PENDING`, `Execution Status` là `NOT RUN`. Không có PASS/FAIL hay evidence được tự điền.
+
+## 3. Oracle và automation readiness
+
+Baseline từ G2.4.1 được giữ nguyên: 29 `DEFINITIVE`, 33 `PARTIAL`, 24 `EXPLORATORY`, 8 `BLOCKED`. `EXPLORATORY` không phải automated PASS assertion.
+
+| Nhóm | Hướng xử lý tại G3/G4 | Blocker giữ nguyên |
+| --- | --- | --- |
+| 24 EXPLORATORY | Human Audit để tách observation khỏi assertion; chỉ tự động hóa sau khi student xác nhận expected behavior/verification method. | Login lockout/reset; Checkout request/side effects/replay/ownership; Admin no-op/ambiguous transition/response. |
+| 8 BLOCKED | Xác nhận contract hoặc fixture/observation setup trước khi chuyển thành runnable test. | Thiếu API-only fixture/reset/observation, response schema và time/state semantics. |
+| DEFINITIVE/PARTIAL | Có thể chuẩn bị Postman/Newman sau Human Audit, setup fixture/tokens và verification request được phê duyệt. | Không có credential/token thật trong workbook; không có API execution trong G2. |
+
+Mỗi record trong worksheet `Oracle & Automation Readiness` xác định setup, target, verification, authentication, fixture/isolation, timing, API-only observability, manual verification và blocker. Đối với case có state mutation, setup/verification request không được đếm là target test case.
+
+## 4. Generation freeze
+
+- **Freeze baseline commit:** `349da3e` là baseline trước checkpoint này; sau checkpoint content commit được ghi trong Git history và phải được dùng cùng workbook khi bắt đầu G3.
+- Toàn bộ 12 AI-generated source artifacts được bảo toàn; workbook chỉ sao chép/consolidate, không ghi đè source.
+- G3 phải ghi Human Audit và Human Correction trong cột riêng; không thay original expected result hay source extract.
+- Schema limitation vẫn giữ: Login chỉ high-level partial schema; Checkout/Admin không có normative response schema, status/body/header/content-type contract.
+
+## 5. Việc sinh viên cần xử lý tại G3
+
+1. Human Audit từng case, ưu tiên 24 `EXPLORATORY` và 8 `BLOCKED`.
+2. Chốt reset/expiry Login; Checkout accepted-total/failure/replay/ownership; Admin state fixture, `shipping → canceled`, same-state/replay.
+3. Xác nhận cách lấy token, dữ liệu user/cart/order riêng và setup/cleanup/verification API trước automation.
+4. Chỉ tạo Postman/Newman assertions từ `DEFINITIVE` hoặc phần grounded của `PARTIAL`; không dùng response implementation làm specification.
+
+## AI provenance
+
+- Generated by: AI (OpenAI Codex).
+- Interaction: `HW06-I020`; audit: `ART020`.
+- Human Audit Verdict: PENDING HUMAN REVIEW.
