@@ -1719,3 +1719,27 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 > Dừng tại G2.4.1 để sinh viên review.
 
 - **Review:** PENDING HUMAN REVIEW.
+
+## HW06-I018
+
+- **Thời điểm:** 2026-11-30 13:57:26 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G2.4.2 — Schema Coverage Recovery.
+- **Prompt người dùng:** Rà soát độc lập toàn bộ specification/docs/OpenAPI nếu có; lập feasibility matrix NORMATIVE/PARTIAL/PROPOSED/UNAVAILABLE, proposed contract register, characterization strategy, recovery opportunities và recommended strategy. Không sửa/generate test case, chạy API, sửa SUT, dùng implementation làm normative specification, nâng oracle hoặc thực hiện G2.4 tiếp theo.
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PASS
+>
+> Đã hoàn tất G2.4.2. Commit nội dung: `d5261f7`.
+>
+> - Không có OpenAPI/Swagger hay common response convention normative trong EShop.
+> - Login giữ 3 high-level/partial schema cases; Checkout và Admin vẫn không có response-schema constraint executable.
+> - Response shapes từ implementation chỉ được ghi nhận là characterization candidates, không phải specification hay definitive oracle.
+> - Không thay đổi 94 test cases, không sinh 11 gap-filling cases, không nâng oracle classification và không chạy API.
+> - Đã nêu supplemental-contract decisions, characterization process G4 và recovery opportunities; tất cả cần student/instructor review.
+>
+> Files: `report/schema_recovery_analysis.md`, `report/main_report.md`, `ai/prompt_log.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`.
+>
+> Dừng tại G2.4.2.
+
+- **Review:** PENDING HUMAN REVIEW.
