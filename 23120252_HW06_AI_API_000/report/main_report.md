@@ -90,6 +90,10 @@ Global inventory xác minh 94 AI-generated test cases, duplicate analysis, requi
 
 Independent contract review, feasibility matrix, proposed-contract register, characterization strategy và recovery opportunities nằm tại [schema_recovery_analysis.md](schema_recovery_analysis.md). Không có OpenAPI/Swagger hay response convention normative; implementation được ghi nhận chỉ là characterization candidate, không được dùng làm test oracle.
 
+### 1.19 G2.4.3 — AI Test Case Gap Filling
+
+Gap-filling review trực tiếp 94 case, đối chiếu 11 candidate, duplicate/oracle verification và inventory sau review nằm tại [gap_filling_review.md](gap_filling_review.md) và [artifact quyết định](../test-cases/23120252_gap_filling_ai_generated.md). Không có case mới được sinh vì mọi candidate đều trùng mục tiêu với case hiện có, thiếu fixture/observability hoặc thiếu specification-based oracle. Tổng vẫn 94; checkpoint có trạng thái `PARTIAL`, không dùng số lượng để thay thế chất lượng oracle.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
