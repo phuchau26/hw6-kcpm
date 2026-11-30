@@ -86,6 +86,10 @@ Response Contract Investigation, Schema Constraint Matrix, duplicate analysis v�
 
 Global inventory xác minh 94 AI-generated test cases, duplicate analysis, requirement/oracle/automation review, schema-gap investigation và proposed gap-filling conditions nằm tại [global_generation_review.md](global_generation_review.md). Review không chỉnh sửa test case gốc, không tạo test case mới và không có execution evidence.
 
+### 1.18 G2.4.2 — Schema Coverage Recovery
+
+Independent contract review, feasibility matrix, proposed-contract register, characterization strategy và recovery opportunities nằm tại [schema_recovery_analysis.md](schema_recovery_analysis.md). Không có OpenAPI/Swagger hay response convention normative; implementation được ghi nhận chỉ là characterization candidate, không được dùng làm test oracle.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
