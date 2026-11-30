@@ -1720,6 +1720,34 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 
 - **Review:** PENDING HUMAN REVIEW.
 
+## HW06-I019
+
+- **Thời điểm:** 2026-11-30 14:16:24 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G2.4.3 — AI Test Case Gap Filling cho HW06 API Testing.
+- **Prompt người dùng (nguyên văn):**
+
+> tiếp tục
+
+- **Ngữ cảnh yêu cầu kế thừa:** G2.4.3 yêu cầu review trực tiếp 94 test cases và 11 gap-filling conditions từ G2.4.1/G2.4.2; chỉ sinh case mới có ý nghĩa, không trùng lặp và có specification-based oracle; cập nhật inventory, coverage summary, main report, AI Audit và AI-02; commit/push; dừng tại G2.4.3.
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PARTIAL
+>
+> Đã hoàn tất G2.4.3 và push commit nội dung `48923da` lên `master`.
+>
+> Không có Test Case ID mới: rà soát 11 candidate cho thấy chúng hoặc trùng mục tiêu/sequence với 94 case hiện có, hoặc thiếu specification-based oracle, response contract, fixture hay API-only observability. Không tạo case chỉ để đạt 35/API.
+>
+> Số lượng giữ nguyên: Login 34, Checkout 30, Admin Update Order Status 30 — tổng 94. Oracle classification cũng giữ nguyên: 29 DEFINITIVE, 33 PARTIAL, 24 EXPLORATORY, 8 BLOCKED.
+>
+> Các blocker chính: reset/expiry Login; accepted total, failure/replay/ownership và response contract Checkout; fixture state, `shipping → canceled`, same-state/replay và response contract Admin.
+>
+> Files: `test-cases/23120252_gap_filling_ai_generated.md`, `report/gap_filling_review.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
+>
+> Không chạy API, không sửa SUT, không tạo evidence, không Human Audit/Human Extension. Dừng tại G2.4.3.
+
+- **Đường dẫn / review:** `test-cases/23120252_gap_filling_ai_generated.md`, `report/gap_filling_review.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
 ## HW06-I018
 
 - **Thời điểm:** 2026-11-30 13:57:26 Asia/Saigon (UTC+07:00)
