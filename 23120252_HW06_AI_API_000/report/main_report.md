@@ -70,6 +70,10 @@ Response Contract Analysis, Schema Constraint Matrix, duplicate analysis và Che
 
 Input-domain analysis, 16 equivalence partitions, BVA not applicable và 10 AI-generated test cases cho `PUT /api/admin/orders/:id/status` nằm tại [../test-cases/23120252_admin_order_status_ep_bva_ai_generated.md](../test-cases/23120252_admin_order_status_ep_bva_ai_generated.md). Phân tích tách status ngoài enum khỏi invalid state transition; `:id` không bị giả định là positive integer. Không có boundary có căn cứ specification. Mọi status/schema/error handling chưa đặc tả, `shipping → canceled` và same-state/replay vẫn được giữ cho các bước sau; toàn bộ vẫn `Human Audit Verdict: PENDING`.
 
+### 1.14 G2.3.2 — AI Test Case Generation: State Transition Testing cho Admin Update Order Status
+
+State identification, đầy đủ ma trận 25 source-target pairs, 14 AI-generated sequence test cases, fixture/observability strategy và duplicate analysis nằm tại [../test-cases/23120252_admin_order_status_state_transition_ai_generated.md](../test-cases/23120252_admin_order_status_state_transition_ai_generated.md). Ma trận có 5 `VALID`, 14 `INVALID` và 6 `UNDETERMINED`; không suy diễn initial state, same-state/replay hay `shipping → canceled`. Tất cả 25 pairs có designed coverage, chưa có execution coverage; toàn bộ vẫn `Human Audit Verdict: PENDING`.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
