@@ -1695,3 +1695,27 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 > Dừng tại G2.3.4. Không tự động thực hiện G2.4.
 
 - **Đường dẫn / review:** `test-cases/23120252_admin_order_status_schema_validation_ai_generated.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I017
+
+- **Thời điểm:** 2026-11-30 13:53:00 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G2.4.1 — Global Coverage & Test Oracle Review cho HW06 API Testing.
+- **Prompt người dùng:** Thực hiện G2.4.1 kế thừa `3ece89e`: kiểm kê trực tiếp 94 test cases (Login 34, Checkout 30, Admin 30); duplicate/requirement/oracle/automation/schema-gap review; chỉ đề xuất gap-filling 1/5/5 case, không sinh/sửa test case, chạy API, sửa SUT hay Human Audit; cập nhật report/audit, commit/push và dừng tại G2.4.1.
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PASS
+>
+> Đã hoàn tất G2.4.1. Commit nội dung: `82f95ca`.
+>
+> - Verified inventory: 94 unique cases — Login 34, Checkout 30, Admin 30.
+> - Oracle classification: 29 DEFINITIVE, 33 PARTIAL, 24 EXPLORATORY, 8 BLOCKED.
+> - Không có duplicate hoàn toàn; các overlap được cross-map là legitimate variants.
+> - Coverage gaps chính: response contract Checkout/Admin, Checkout total/failure/replay, Admin fixture/state ambiguity, JWT lifecycle và API-only observability.
+> - Chỉ đề xuất điều kiện gap-fill 1/5/5; không sinh test case mới, không chạy API, không sửa SUT và chưa Human Audit.
+>
+> Files: `report/global_generation_review.md`, `report/main_report.md`, `ai/prompt_log.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`.
+>
+> Dừng tại G2.4.1 để sinh viên review.
+
+- **Review:** PENDING HUMAN REVIEW.
