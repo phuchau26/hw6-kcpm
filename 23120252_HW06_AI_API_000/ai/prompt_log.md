@@ -1748,6 +1748,33 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 
 - **Đường dẫn / review:** `test-cases/23120252_gap_filling_ai_generated.md`, `report/gap_filling_review.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
 
+## HW06-I020
+
+- **Thời điểm:** 2026-11-30 14:48:27 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** Final G2 Checkpoint — Test Case Consolidation, Generation Freeze & Automation Readiness.
+- **Prompt người dùng (nguyên văn):**
+
+> Thực hiện Final G2 Checkpoint – Test Case Consolidation, Generation Freeze & Automation Readiness cho HW06. Kế thừa `349da3e`, thực hiện đúng một bounded generation pass bằng Decision Table/Condition Combination/interaction/multi-step sequence; hướng tới 35/API nhưng không duplicate hay suy diễn. Consolidate 94 case vào Excel với Summary, Login, Checkout, Admin Order Status, Requirement Traceability và Oracle & Automation Readiness; giữ Human Audit/Execution/Evidence PENDING hoặc NOT RUN. Đánh giá automation cho mọi case, đặc biệt 24 EXPLORATORY và 8 BLOCKED; đóng băng generation, kiểm tra IDs/Excel/Markdown, cập nhật report/audit/AI-02, commit/push và dừng trước G3.
+
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PARTIAL
+>
+> Đã hoàn tất Final G2 Checkpoint và push freeze commit `07be604` lên `master`.
+>
+> - Final bounded generation pass: không có Test Case ID mới. Decision Table/condition-combination cho cả ba API chỉ cho ra combination đã được 94 case bao phủ hoặc không có oracle/fixture/contract độc lập; không tạo biến thể để đạt số lượng.
+> - Workbook Excel: `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx` — đã kiểm tra đủ 6 worksheet và 94 record: Login 34, Checkout 30, Admin 30.
+> - Oracle baseline giữ nguyên: 29 DEFINITIVE, 33 PARTIAL, 24 EXPLORATORY, 8 BLOCKED. Tất cả Human Audit là PENDING; Execution Status là NOT RUN; không có Actual Result, Evidence hay Bug ID tự điền.
+> - Generation freeze: `07be604`; baseline trước checkpoint: `349da3e`. G3 phải dùng cột Human Correction riêng, không ghi đè source artifact/original expected result.
+> - Blocker chính: Login reset/expiry/lockout; Checkout accepted total, failure/replay/ownership và response contract; Admin fixture state, `shipping → canceled`, same-state/replay và response contract.
+>
+> Files: `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/final_g2_checkpoint.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
+>
+> Không chạy API, không sửa SUT, không tạo evidence, không Human Audit/Human Extension và không bắt đầu G3.
+
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/final_g2_checkpoint.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
 ## HW06-I018
 
 - **Thời điểm:** 2026-11-30 13:57:26 Asia/Saigon (UTC+07:00)
