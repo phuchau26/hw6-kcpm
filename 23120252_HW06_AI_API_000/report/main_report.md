@@ -82,6 +82,10 @@ Security Requirements Identification, 10 security risks, Authorization Matrix, 6
 
 Response Contract Investigation, Schema Constraint Matrix, duplicate analysis và Admin Generation Summary nằm tại [../test-cases/23120252_admin_order_status_schema_validation_ai_generated.md](../test-cases/23120252_admin_order_status_schema_validation_ai_generated.md). Không có endpoint response example, response convention, HTTP status, response field hay schema constraint đủ căn cứ; vì vậy không tạo JSON Schema và không sinh `O-SCH-*` case. Tổng Admin vẫn 30 cases, còn gap 5 so với allocation 35; gap được giữ minh bạch, không lấp bằng assertion tự suy diễn.
 
+### 1.17 G2.4.1 — Global Coverage & Test Oracle Review
+
+Global inventory xác minh 94 AI-generated test cases, duplicate analysis, requirement/oracle/automation review, schema-gap investigation và proposed gap-filling conditions nằm tại [global_generation_review.md](global_generation_review.md). Review không chỉnh sửa test case gốc, không tạo test case mới và không có execution evidence.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
