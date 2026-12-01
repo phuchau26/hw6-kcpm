@@ -1936,3 +1936,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Xử lý AI:** Dùng documented reset/seed và isolated runtime fixtures; chạy targeted HTTP runner bao gồm login invalid/lockout/timing/concurrency, checkout unauthorized/tampering/cart state/concurrency, Admin authorization/state/parser probes. Giữ raw result redacted; không lưu secret/JWT.
 - **Kết quả:** 47 request thật, 25 check groups, 19 PASS/6 FAIL/1 exploratory. Reproduce 4 bug core và xác định thêm FR-02 lockout deviation. Reconcile 121 records with explicit non-PASS dispositions; GitHub Issues chưa tạo vì `gh auth status` trả token invalid.
 - **Affected paths:** `test-execution/g4/scripts/run_targeted_regression.js`, targeted evidence, G4 final report, workbook, main/audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I036 — G4 Final Execution Recovery & Closure
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Hoàn thành tối đa G4 tồn đọng, lập queue 77 records, mở rộng Newman, đối soát traceability PASS/FAIL, issue/screenshot/manual actions và closure không fake evidence.
+- **Kết quả:** Rà soát phát hiện số inventory PASS/FAIL trước đó là cross-map từ check groups, không đủ bằng chứng cho verdict theo từng Test Case ID. Đã tạo recovery report và single manual-actions checklist; raw evidence/confirmed defects được giữ. G4 tiếp tục PARTIAL vì 121-row per-record ledger/Newman-compatible implementation đầy đủ chưa tồn tại và GitHub token invalid.
+- **Affected paths:** G4 recovery/manual reports, main report, AI audit records. **Human review:** PENDING HUMAN REVIEW.

@@ -74,6 +74,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** GitHub CLI token remains invalid; UI screenshots/formal schema/ambiguous state and rollback cases remain NOT RUN or manual, never PASS.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART036 — G4 Execution Traceability Recovery
+
+- **Ngày:** 2026-12-01
+- **Artifacts:** `report/g4_execution_recovery.md`, `report/G4_MANUAL_ACTIONS.md`, corrected main-report interpretation.
+- **Evidence basis:** The prior 24/14 inventory values were derived by cross-mapping 25 check groups. Recovery documents why they cannot certify 38 independently completed test records, preserves raw evidence, and defines exact non-fabricated follow-up/manual controls.
+- **Controls:** No SUT change, no execution result invented, no Human Audit verdict changed. GitHub authentication remains an explicit blocker.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

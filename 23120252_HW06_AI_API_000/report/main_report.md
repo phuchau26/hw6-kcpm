@@ -180,3 +180,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G4 Final Completion
 
 **STATUS: PARTIAL.** Lượt targeted execution bổ sung fixture API độc lập, raw malformed JSON, đo thời gian lockout thực tế và concurrent request. Run ghi nhận 47 HTTP requests/25 check groups (19 PASS, 6 FAIL, 1 exploratory observation), xác nhận thêm lỗi FR-02: lockout xảy ra trước ngưỡng ba lần và không hết sau 31 giây. Bốn defect trước được reproduce. Workbook có `G4 Final Reconciliation`; 121 inventory records được phân loại không double-count, nhưng 77 record vẫn NOT RUN/needs verification/manual do thiếu oracle/fixture/UI. Xem [G4 Final Execution](g4_final_execution.md).
+
+# Cập nhật G4 Execution Recovery
+
+**STATUS: PARTIAL.** Review traceability phát hiện các số 24 PASS/14 FAIL trước đó là coverage-condition cross-map từ 25 check groups, chưa đủ để là execution verdict độc lập cho 38 inventory records. Báo cáo recovery rút lại cách diễn giải này, giữ nguyên evidence và tách defect-level findings khỏi record-level disposition. G4 chưa thể PASS vì chưa có ledger 121 hàng với từng Test Case ID, run, request, assertion và evidence riêng. Xem [G4 Execution Recovery](g4_execution_recovery.md) và [G4 Manual Actions](G4_MANUAL_ACTIONS.md).
