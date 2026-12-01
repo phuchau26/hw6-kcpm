@@ -1,9 +1,0 @@
-{
-  "run": "Login lockout threshold verification",
-  "student_header": "23120252",
-  "wrong_attempt": null,
-  "valid_after_one_failure": {
-    "status": 200,
-    "body": "{\"message\":\"Login successful\",\"token\":\"<REDACTED_JWT>\",\"user\":{\"id\":2,\"name\":\"Test User\",\"email\":\"test@eshop.com\",\"password\":\"<REDACTED_TEST_PASSWORD>\",\"role\":\"user\",\"login_attempts\":2,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
-  }
-}
