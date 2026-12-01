@@ -118,6 +118,14 @@ Admin recommendation, Global Audit Review 94 record, consolidated `AI-F01`…`AI
 
 Sinh viên đã xác nhận 94 Human Audit decisions: 20 `VALID`, 1 `INVALID` và 73 `INCOMPLETE`. Chi tiết confirmation, correction, duplicate disposition `L-SCH-01` và blockers trước execution nằm tại [human_audit_confirmation.md](human_audit_confirmation.md). Không có execution/evidence; mọi test case gốc được bảo toàn.
 
+### 1.26 G3.6.1 — Human Extension Preparation
+
+Coverage gaps, reference material và câu hỏi định hướng để sinh viên tự thiết kế Human Extension nằm tại [human_extension_preparation.md](human_extension_preparation.md). Template trong workbook chỉ chứa 15 dòng trống (5/API); không có Human test case, execution hay evidence do AI tạo.
+
+### 1.27 G3.6.2 — Human Extension Consolidation
+
+15 candidate do sinh viên đề xuất với AI-assisted discussion/critique đã được consolidated trong workbook, với provenance, oracle, duplicate disposition và automation readiness riêng. Kết quả hiện `PARTIAL`: Login và Admin có 5 candidate có giá trị; Checkout có 4 và `C-HUM-03` giữ `BLOCKED` do thiếu controlled failure/rollback oracle. Chi tiết tại [human_extension_consolidation.md](human_extension_consolidation.md).
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.

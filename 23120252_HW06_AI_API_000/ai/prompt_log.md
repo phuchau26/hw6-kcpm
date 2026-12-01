@@ -1738,6 +1738,24 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Recorded the student's 94 explicit decisions in the workbook, including corrected expected result, verification method, oracle class and duplicate disposition. `L-SCH-01` is retained and cross-mapped; no source AI-generated Markdown artifact changed. Added G3.5 confirmation summary/report and ART026. Execution stays NOT RUN with no evidence; blockers remain. Validation, commit and push are reported in the final response.
 - **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_confirmation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; student-confirmed decisions recorded; no execution evidence.
 
+## HW06-I027
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.6.1 — Human Extension Preparation.
+- **Prompt người dùng (tóm tắt có căn cứ):** Phân tích coverage gaps của 94 AI-generated cases/corrections, cung cấp reference material và guiding questions cho ba API, chuẩn hóa blank Human Extension Template; không tạo 15 case, không đổi Human Audit/baseline, không execution/SUT/evidence. Dừng để sinh viên tự thiết kế.
+- **Kết quả / phản hồi cuối:** Added reference material covering concurrency, timing, condition combinations, multi-account interactions, state/data integrity, authentication/authorization and recovery gaps. Standardized the 15-row blank template to required fields; no Human Extension case, execution result or evidence was created. ART027 remains PENDING HUMAN REVIEW.
+- **Đường dẫn / review:** `report/human_extension_preparation.md`, `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I028
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.6.2 — Human Extension Consolidation.
+- **Prompt người dùng (tóm tắt có căn cứ):** Consolidate 15 candidates do sinh viên đề xuất với AI-assisted discussion/critique; đối chiếu 94 baseline/corrections, classify oracle/overlap/provenance/readiness, add X-Student-Id rule, preserve baselines and Human Audit, commit/push if validation succeeds. Không chạy API/SUT/evidence hoặc tạo replacement case.
+- **Kết quả / phản hồi cuối:** Consolidated all 15 student-proposed, AI-assisted candidates in the workbook. Login and Admin each have five meaningful candidates; Checkout has four plus retained blocked `C-HUM-03`, because no controlled failure mechanism or normative rollback oracle exists. Therefore status is PARTIAL; no replacement was generated. No execution/evidence or baseline modification occurred. Commit/push and validation are reported in the final response.
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_extension_consolidation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
 ## HW06-I025
 
 - **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
