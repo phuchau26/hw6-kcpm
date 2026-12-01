@@ -98,6 +98,22 @@ Gap-filling review trực tiếp 94 case, đối chiếu 11 candidate, duplicate
 
 Final bounded generation pass, workbook consolidation, readiness, oracle/coverage gaps và generation freeze nằm tại [final_g2_checkpoint.md](final_g2_checkpoint.md). Không có Test Case ID mới sau Decision Table/condition-combination review; 94 source cases được bảo toàn, với cột Human Audit/Correction và execution/evidence riêng trong workbook để G3 không ghi đè original expected result.
 
+### 1.21 G3.1 — Human Audit Preparation
+
+Human Audit workspace, tiêu chí review và Login Audit Batch 01 nằm tại [human_audit_preparation.md](human_audit_preparation.md) và workbook consolidation. Các field verdict/reason/correction vẫn do sinh viên quyết định; không có Human Audit, execution hay evidence do AI thực hiện.
+
+### 1.22 G3.2 — Final Login AI-assisted Audit Recommendations
+
+Đề xuất AI cho đủ 34 Login case, duplicate re-analysis và sáu AI limitations được lưu trong [human_audit_preparation.md](human_audit_preparation.md) và các worksheet `AI Login Recommendations`/`AI Login Limitations` của workbook consolidation. Mọi đề xuất vẫn `PENDING STUDENT CONFIRMATION`, không ghi vào Human Audit Verdict và không phải execution result.
+
+### 1.23 G3.3 — Checkout AI-assisted Audit Recommendations
+
+Đề xuất AI cho 30 Checkout case, cross-mapping duplicate và bốn limitations mới được lưu trong [human_audit_preparation.md](human_audit_preparation.md) và worksheet `AI Checkout Recommendations`/`AI Checkout Limitations`. Human Audit fields vẫn `PENDING`; không có API execution, evidence hoặc thay đổi AI-generated baseline.
+
+### 1.24 G3.4 — Final Admin AI-assisted Audit và Global Consolidation
+
+Admin recommendation, Global Audit Review 94 record, consolidated `AI-F01`…`AI-F13` và Human Extension Template nằm trong workbook consolidation; tóm tắt/mọi thay đổi duplicate disposition tại [human_audit_preparation.md](human_audit_preparation.md). Đây là AI-assisted review, không phải Human Audit, Human Extension, execution hay evidence.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.

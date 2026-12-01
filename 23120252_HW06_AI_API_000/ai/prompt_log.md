@@ -1720,6 +1720,24 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 
 - **Review:** PENDING HUMAN REVIEW.
 
+## HW06-I023
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.2 — Final Login AI-assisted Audit Recommendations và chuẩn bị review Checkout.
+- **Prompt người dùng (tóm tắt có căn cứ):** Tổng hợp đề xuất AI-assisted cho 34 Login case (4 VALID, 2 INVALID–suspected duplicate, 28 INCOMPLETE), đề xuất correction theo FR-02/SEC, phân tích ba cặp duplicate, cập nhật worksheet recommendations cùng sáu AI limitations, rồi trích xuất trực tiếp đủ 30 Checkout test case. Không chạy API, sửa SUT/baseline, tạo evidence hay điền Human Audit chính thức.
+- **Kết quả / phản hồi cuối:** Updated worksheet `AI Login Recommendations` for all 34 Login records, added `AI Login Limitations`, documented the proposals/re-analysis, and presented direct source-based Checkout review records for `C-EPBVA-01`…`14`, `C-ST-01`…`07`, and `C-SEC-01`…`09`. All proposals remain `PENDING STUDENT CONFIRMATION`; official Human Audit/execution/evidence fields are untouched. No API was run and no SUT or AI-generated source artifact was changed.
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I025
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.4 — Final Admin AI-assisted Audit & Global Audit Consolidation.
+- **Prompt người dùng (tóm tắt có căn cứ):** Tạo Admin AI-assisted recommendations (13 VALID, 17 INCOMPLETE), correction/duplicate review, global consolidation 94 record, AI-F11…AI-F13 và Human Extension Template trống; validate freeze baseline, giữ Human Audit PENDING, xóa script tạm; commit/push artifacts sau validation. Không chạy API/sửa SUT/baseline/tạo evidence.
+- **Kết quả / phản hồi cuối:** Added separate Admin recommendations, Global Audit Review, Global AI Limitations and blank Human Extension Template. Re-analysis keeps `L-SCH-01` as suspected complete duplicate and reclassifies `L-ST-09` as a legitimate time-guard variant, so recommendation counts move from 20/2/72 to 20/1/73 (VALID/INVALID/INCOMPLETE). Baseline test-case artifacts remain unchanged; all official Human Audit values remain PENDING. Validation, commit and push are reported in the final response.
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
 ## HW06-I019
 
 - **Thời điểm:** 2026-11-30 14:16:24 Asia/Saigon (UTC+07:00)
@@ -1774,6 +1792,45 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 > Không chạy API, không sửa SUT, không tạo evidence, không Human Audit/Human Extension và không bắt đầu G3.
 
 - **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/final_g2_checkpoint.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I021
+
+- **Thời điểm:** 2026-11-30 15:25:40 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.1 — Human Audit Preparation.
+- **Prompt người dùng (nguyên văn):** Chuẩn bị Human Audit workspace trên workbook hiện có, bảo toàn AI baseline, bổ sung field verdict/reason/correction/corrected expected result/oracle/review status nhưng không điền Human Audit; định nghĩa tiêu chí audit; hiển thị trực tiếp đầy đủ `L-EPBVA-01`…`L-EPBVA-07` cùng specification citation; cập nhật AI Audit Log và dừng.
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PASS — chỉ là chuẩn bị Human Audit, chưa có Human Audit hoặc API execution.
+>
+> Workbook đã thêm field corrected/review trống, worksheet `Human Audit Criteria` và `Login Audit Batch 01` (7 case). Baseline AI-generated và original expected result được giữ nguyên; Human Audit Verdict là PENDING, Execution Status là NOT RUN. Đã hiển thị trực tiếp bảy case Login kèm API Specification dòng 23–32 và FR-02 dòng 38–44, không tự gán verdict/correction.
+
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I024
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.3 — Checkout AI-assisted Audit Recommendations và chuẩn bị review Admin.
+- **Prompt người dùng (tóm tắt có căn cứ):** Lưu đề xuất AI-assisted cho 30 Checkout case (3 VALID, 27 INCOMPLETE), correction/duplicate analysis, worksheet recommendation + automation readiness + AI-F07…AI-F10, rồi trích xuất trực tiếp đủ 30 Admin test case. Không Human Audit chính thức, API execution, SUT/baseline change hoặc evidence.
+- **Kết quả / phản hồi cuối:** Added separate `AI Checkout Recommendations` and `AI Checkout Limitations` worksheets; official Human Audit values remain PENDING. Documented cross-mapping, automation blockers and the four limitations, then provided direct source-based Admin review records for `O-EPBVA-01`…`10`, `O-ST-01`…`14`, `O-SEC-01`…`06`. No API ran, no SUT/source case was changed, and no evidence was created.
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
+
+## HW06-I022
+
+- **Thời điểm:** 2026-11-30 15:29:45 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.2 — Login Human Audit, AI-assisted recommendations and Batch 02 preparation.
+- **Prompt người dùng (nguyên văn):** G3.1 được phê duyệt về mặt chuẩn bị workspace. Tiếp tục G3.2 – Login Human Audit. Ghi nhận AI-assisted review đề xuất Batch 01: `L-EPBVA-01` VALID; `L-EPBVA-02`…`07` INCOMPLETE. Bổ sung authentication-security invariant, không exact status/schema, verification/isolation; lưu là recommendation chưa phải Human Audit; giữ baseline và trích xuất trực tiếp Batch 02 `L-EPBVA-08`…`14`; không chạy API/SUT/evidence.
+- **Kết quả / phản hồi cuối (nguyên văn):**
+
+> STATUS: PASS — đã chuẩn bị recommendation và Batch 02; chưa ghi Human Audit verdict chính thức hoặc chạy API.
+>
+> `AI Login Recommendations` tách riêng đề xuất: `L-EPBVA-01` VALID (proposal), `L-EPBVA-02`…`07` INCOMPLETE (proposal), toàn bộ PENDING STUDENT CONFIRMATION. Không thay Human Audit fields. Correction đề xuất kiểm tra invariant: credential invalid/incomplete không successful authentication và không cấp usable token; không đặt HTTP status/schema/API-side validation.
+>
+> Workbook có `Login Audit Batch 02` với bảy case `L-EPBVA-08`…`14`; nội dung case và căn cứ FR-02/API Specification được hiển thị trực tiếp trong phản hồi. Không chạy API, không sửa SUT, không evidence giả.
+
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
 
 ## HW06-I018
 
