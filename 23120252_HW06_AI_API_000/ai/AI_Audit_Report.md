@@ -36,3 +36,13 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 | ART026 | `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`; `report/human_audit_confirmation.md`; `report/main_report.md` | Recorded the student's explicit confirmation of all 94 reviewed verdicts/reasoning/corrections, preserving baseline records and unresolved blockers. Xem `HW06-I026` trong `prompt_log.md`. | VALID | Artifact ghi nhận confirmation đã được sinh viên xác nhận. Verdict từng case vẫn là 20 VALID, 1 INVALID và 73 INCOMPLETE; không phải API execution/evidence. |
 | ART027 | `report/human_extension_preparation.md`; `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`; `report/main_report.md` | Prepared specification-based Human Extension reference material and standardized the blank template columns without generating student cases. Xem `HW06-I027` trong `prompt_log.md`. | PENDING HUMAN REVIEW | Sinh viên cần tự chọn/design/enter Human Extension cases. Không có AI-generated Human case, execution hoặc evidence. |
 | ART028 | `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`; `report/human_extension_consolidation.md`; `report/main_report.md` | Consolidated 15 student-proposed, AI-assisted Human Extension candidates with honest provenance, oracle/overlap/readiness classifications; retained one blocked Checkout candidate without replacement. Xem `HW06-I028` trong `prompt_log.md`. | PENDING HUMAN REVIEW | Sinh viên cần resolve/supplement `C-HUM-03` before claiming five meaningful Checkout extensions; no execution/evidence was created. |
+
+## ART029 — Final G3 Checkpoint: Human Extension Completion & Test Suite Freeze
+
+- **Ngày:** 2026-12-01
+- **Input:** Student-confirmed Human Audit (`199dcd3`), AI baseline (`07be604`), Human Extension consolidation (`1f3298b`).
+- **Artifact cập nhật:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_extension_consolidation.md`, `report/final_g3_checkpoint.md`, `report/main_report.md`.
+- **Traceability:** `C-HUM-06` dựa trên `SEC-02`, `FR-08`; cross-map `C-EPBVA-03`, `C-ST-04`, `C-ST-06` nhưng retained như legitimate recovery-sequence variant.
+- **Freeze inventory:** 94 AI-generated source records, 94 student-confirmed Human Audit records cùng ID, 16 Human Extension candidates = 15 accepted design cases + `C-HUM-03` supplementary BLOCKED; 110 inventory records, không phải 110 executable cases.
+- **Kiểm soát:** Không sửa original AI-generated artifacts, không chạy API, không sửa SUT, không tạo evidence. `READY=0`; cần fixture/oracle/verification trước G4.
+- **Audit verdict:** PENDING HUMAN REVIEW (checkpoint documentation; không thay thế execution hoặc evidence review).

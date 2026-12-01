@@ -1882,3 +1882,12 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 > Dừng tại G2.4.2.
 
 - **Review:** PENDING HUMAN REVIEW.
+
+## I029 — Final G3 Checkpoint: Human Extension Completion & Test Suite Freeze
+
+- **Thời điểm:** 2026-12-01
+- **Yêu cầu:** Bổ sung `C-HUM-06`, hoàn tất Human Extension, freeze G3, đồng bộ workbook/tài liệu và chuẩn bị kế hoạch G4 Postman/Newman; không chạy API hoặc sửa SUT.
+- **Nguồn quyết định:** Sinh viên xác nhận invariant recovery Checkout theo `SEC-02`, `FR-08` và yêu cầu giữ `C-HUM-03` là supplementary candidate BLOCKED.
+- **Xử lý AI:** Đối chiếu `C-HUM-06` với `C-EPBVA-03`, `C-ST-04`, `C-ST-06`; cập nhật Human Extension Template và tạo snapshot `Final G3 Freeze` 110 inventory records; lập kế hoạch G4 ở mức tài liệu.
+- **Kết quả:** `C-HUM-06` là legitimate recovery-sequence variant với oracle PARTIAL; Human Extension đạt 15 accepted design cases (5/API) và 1 blocked supplementary candidate. Không có execution/evidence.
+- **Giới hạn:** Không suy diễn HTTP status, schema, idempotency, rollback/atomicity hay API-visible representation chưa được đặc tả.

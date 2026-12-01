@@ -153,3 +153,9 @@ TODO.
 ## 8. AI Critique, AI Audit và tài liệu tham khảo
 
 Các AI interaction được ghi trong [../ai/prompt_log.md](../ai/prompt_log.md) và [../ai/AI_Audit_Report.md](../ai/AI_Audit_Report.md). TODO: hoàn thiện AI Audit Report và AI Critique bắt buộc khi các bước sau được thực hiện.
+
+## 1.28. Final G3 Checkpoint — Human Extension Completion & Test Suite Freeze
+
+G3 hoàn tất ở mức thiết kế/audit freeze: 94 AI-generated records được bảo toàn, cùng 94 Human Audit decisions đã được sinh viên xác nhận (cùng các ID, không double-count). Human Extension có 16 candidates, gồm 15 accepted design cases (5/API) và `C-HUM-03` supplementary BLOCKED. `C-HUM-06` được chấp nhận là recovery-sequence variant theo `SEC-02`, `FR-08`, cross-map với `C-EPBVA-03`, `C-ST-04`, `C-ST-06` nhưng không phải duplicate hoàn toàn.
+
+Workbook có worksheet `Final G3 Freeze` với 110 inventory records và các nhãn readiness. Không có record nào `READY`: 13 cần fixture, 72 cần oracle/verification, 22 exploratory, 2 blocked và 1 duplicate/cross-mapped. Đây không phải execution result và không suy ra số executable coverage. Kế hoạch G4 dùng collection Postman/Newman theo setup/target/verification, fixture isolation và mọi request mang `X-Student-Id: 23120252`. Chi tiết xem `report/final_g3_checkpoint.md`.
