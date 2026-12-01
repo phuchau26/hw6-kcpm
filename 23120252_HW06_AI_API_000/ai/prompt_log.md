@@ -1891,3 +1891,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Xử lý AI:** Đối chiếu `C-HUM-06` với `C-EPBVA-03`, `C-ST-04`, `C-ST-06`; cập nhật Human Extension Template và tạo snapshot `Final G3 Freeze` 110 inventory records; lập kế hoạch G4 ở mức tài liệu.
 - **Kết quả:** `C-HUM-06` là legitimate recovery-sequence variant với oracle PARTIAL; Human Extension đạt 15 accepted design cases (5/API) và 1 blocked supplementary candidate. Không có execution/evidence.
 - **Giới hạn:** Không suy diễn HTTP status, schema, idempotency, rollback/atomicity hay API-visible representation chưa được đặc tả.
+## I030 — G4.1 Environment Setup & Smoke Testing
+
+- **Thời điểm:** 2026-12-01
+- **Yêu cầu:** Khảo sát environment, khởi động EShop SUT theo tài liệu, tạo Postman/Newman infrastructure, chạy smoke thực tế, ghi evidence redacted và cập nhật readiness.
+- **Xử lý:** Đọc setup guide/SRS/API spec; cài backend dependencies; chạy `node server.js`; chạy Newman collection gồm Login User, Cart protected, Login Admin, Admin orders.
+- **Kết quả:** SUT `85af3ba`, `http://localhost:3000`; evidence-capture run 4 requests / 9 PASS / 0 fail. Không chạy Checkout/Admin mutation. `L-EPBVA-01` được đánh dấu READY for implementation.
+- **Bảo mật:** Header `X-Student-Id: 23120252` đặt collection-level; JWT, credential và raw report bị redaction/xóa trước commit. Observed response không được coi là normative schema.

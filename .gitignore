@@ -9,6 +9,7 @@ desktop.ini
 .env
 .env.*
 !.env.example
+23120252_HW06_AI_API_000/test-execution/**/*.local.*
 *.pem
 *.key
 *.p12

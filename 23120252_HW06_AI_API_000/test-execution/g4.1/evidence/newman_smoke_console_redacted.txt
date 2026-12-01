@@ -1,0 +1,46 @@
+(node:12492) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 G4.1 — Infrastructure Smoke
+
+→ 01 Login — documented test user
+  POST http://localhost:3000/api/login [200 OK, 635B, 21ms]
+  √  FR-02 documented successful-login status is 200
+  √  API specification success response contains a non-empty JWT token
+  √  API specification success response contains user information
+
+→ 02 Cart — authenticated accessibility
+  GET http://localhost:3000/api/cart [200 OK, 267B, 6ms]
+  √  Authenticated Cart request is reachable for smoke infrastructure
+  √  Cart response is parseable JSON for observability discovery
+
+→ 03 Login — documented Admin account
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  Admin login smoke status is 200
+  √  Admin login returns token for protected smoke request
+
+→ 04 Admin orders — authenticated accessibility
+  GET http://localhost:3000/api/admin/orders [200 OK, 267B, 3ms]
+  √  Authenticated Admin orders request is reachable for smoke infrastructure
+  √  Admin orders response is parseable JSON for observability discovery
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               4 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               4 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               4 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               9 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 392ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 741B (approx)                          │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 3ms, max: 21ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

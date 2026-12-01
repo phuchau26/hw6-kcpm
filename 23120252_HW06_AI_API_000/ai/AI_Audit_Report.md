@@ -46,3 +46,12 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Freeze inventory:** 94 AI-generated source records, 94 student-confirmed Human Audit records cùng ID, 16 Human Extension candidates = 15 accepted design cases + `C-HUM-03` supplementary BLOCKED; 110 inventory records, không phải 110 executable cases.
 - **Kiểm soát:** Không sửa original AI-generated artifacts, không chạy API, không sửa SUT, không tạo evidence. `READY=0`; cần fixture/oracle/verification trước G4.
 - **Audit verdict:** PENDING HUMAN REVIEW (checkpoint documentation; không thay thế execution hoặc evidence review).
+## ART030 — G4.1 Environment Setup & Smoke Testing
+
+- **Ngày:** 2026-12-01
+- **Input:** Final G3 Freeze `641a632`; setup guide, SRS README, API specification; SUT `85af3ba`.
+- **Artifacts:** G4.1 collection/environment template, redacted Newman JSON/HTML/console evidence, environment/smoke/observability reports và workbook smoke sheet.
+- **Thực thi:** `POST /api/login` (User/Admin), `GET /api/cart`, `GET /api/admin/orders`; 4 requests, 9 assertions PASS, 0 failed trong evidence run.
+- **Kiểm soát:** Không Checkout/Admin mutation; no secrets/JWT/raw local report committed; every collection request receives `X-Student-Id: 23120252`.
+- **Readiness:** Chỉ `L-EPBVA-01` chuyển READY for implementation. Cart/order fixture và API-visible state/total oracle vẫn unresolved.
+- **Audit verdict:** PENDING HUMAN REVIEW — execution evidence có thật, nhưng chưa thay thế Human Audit hay official suite execution.
