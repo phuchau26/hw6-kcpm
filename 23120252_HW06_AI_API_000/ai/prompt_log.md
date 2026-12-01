@@ -1729,6 +1729,15 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Updated worksheet `AI Login Recommendations` for all 34 Login records, added `AI Login Limitations`, documented the proposals/re-analysis, and presented direct source-based Checkout review records for `C-EPBVA-01`…`14`, `C-ST-01`…`07`, and `C-SEC-01`…`09`. All proposals remain `PENDING STUDENT CONFIRMATION`; official Human Audit/execution/evidence fields are untouched. No API was run and no SUT or AI-generated source artifact was changed.
 - **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_preparation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; PENDING HUMAN REVIEW.
 
+## HW06-I026
+
+- **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)
+- **Công cụ / mô hình:** OpenAI Codex
+- **Phạm vi:** G3.5 — Human Audit Confirmation.
+- **Prompt người dùng (tóm tắt có căn cứ):** Sinh viên xác nhận toàn bộ 94 AI-assisted recommendations tại `1a5144a`, gồm verdict/reasoning/correction: Login 4 VALID/1 INVALID/29 INCOMPLETE; Checkout 3/0/27; Admin 13/0/17. Xác nhận `L-SCH-01` duplicate coverage với `L-EPBVA-01`; yêu cầu ghi Human Audit fields, đồng bộ tài liệu, giữ blockers, commit/push, không execution/SUT/evidence/Human Extension.
+- **Kết quả / phản hồi cuối:** Recorded the student's 94 explicit decisions in the workbook, including corrected expected result, verification method, oracle class and duplicate disposition. `L-SCH-01` is retained and cross-mapped; no source AI-generated Markdown artifact changed. Added G3.5 confirmation summary/report and ART026. Execution stays NOT RUN with no evidence; blockers remain. Validation, commit and push are reported in the final response.
+- **Đường dẫn / review:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, `report/human_audit_confirmation.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`; student-confirmed decisions recorded; no execution evidence.
+
 ## HW06-I025
 
 - **Thời điểm:** 2026-12-01 Asia/Saigon (UTC+07:00)

@@ -114,6 +114,10 @@ Human Audit workspace, tiêu chí review và Login Audit Batch 01 nằm tại [h
 
 Admin recommendation, Global Audit Review 94 record, consolidated `AI-F01`…`AI-F13` và Human Extension Template nằm trong workbook consolidation; tóm tắt/mọi thay đổi duplicate disposition tại [human_audit_preparation.md](human_audit_preparation.md). Đây là AI-assisted review, không phải Human Audit, Human Extension, execution hay evidence.
 
+### 1.25 G3.5 — Human Audit Confirmation
+
+Sinh viên đã xác nhận 94 Human Audit decisions: 20 `VALID`, 1 `INVALID` và 73 `INCOMPLETE`. Chi tiết confirmation, correction, duplicate disposition `L-SCH-01` và blockers trước execution nằm tại [human_audit_confirmation.md](human_audit_confirmation.md). Không có execution/evidence; mọi test case gốc được bảo toàn.
+
 ## 2. Chọn API và thiết kế kiểm thử
 
 TODO: Hoàn thiện thiết kế kiểm thử sau khi sinh viên review G1.2 và G1.3.
