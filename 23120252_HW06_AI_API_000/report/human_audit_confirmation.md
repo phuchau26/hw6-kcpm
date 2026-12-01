@@ -38,3 +38,6 @@ Workbook ghi Human Audit Reason, Human Correction, Corrected Expected Result, Co
 ## 5. Giới hạn
 
 G3.5 chỉ xác nhận Human Audit; không chạy API, không sửa SUT, không sinh Human Extension, không tạo evidence và không thay đổi 94 Markdown AI-generated source artifacts.
+# Addendum — Final G3 Closure V2 (2026-12-01)
+
+Sinh viên đã xác nhận toàn bộ 11 supplementary Human Audit recommendations. Các verdict chính thức là `VALID`: `C-REM-02`, `O-REM-03`; `INVALID`: `C-REM-03`; `INCOMPLETE`: 8 case còn lại. `C-REM-03` được giữ trong lịch sử, cross-map với `C-SEC-07` và không double-count. Tổng Human Audit confirmed là **105/105**. Corrected designs và G4 blockers xem [Final G3 Closure V2](final_g3_closure_v2.md).

@@ -1905,3 +1905,19 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả:** Tạo 11 draft cases `L-REM-01`, `C-REM-01…05`, `O-REM-01…05`, all PENDING/NOT RUN; workbook có Supplementary AI Cases, G2 Remediation Audit và Traceability; AI-generated count đạt 35/35/35.
 - **Giới hạn:** 8 PARTIAL, 3 EXPLORATORY; không có normative Checkout/Admin schema mới, không có evidence/execution, và `C-HUM-03` vẫn BLOCKED.
 - **Affected paths:** supplementary artifact, workbook, G2 remediation/main reports, AI audit records. **Human review:** PENDING for 11 new cases.
+
+## I032 — Final G3 Closure: Supplementary Audit Recommendations
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Review 11 supplementary AI-generated cases; đề xuất verdict/correction, xử lý overlap, hiển thị bảng cho sinh viên xác nhận; không giả lập student confirmation, không chạy official suite hoặc sửa SUT.
+- **Xử lý AI:** Đối chiếu từng case với API specification/SRS, baseline 94 cases và Human Extension candidates; lập một bảng recommendation cùng corrected design và G4 backlog.
+- **Kết quả:** Đề xuất `VALID=2`, `INVALID=1` (complete duplicate `C-REM-03` ↔ `C-SEC-07`), `INCOMPLETE=8`. Mọi Human Audit field của 11 case vẫn `PENDING`; 94 confirmation cũ không thay đổi.
+- **Affected paths:** `report/supplementary_audit_recommendations.md`. **Human review:** cần xác nhận tổng hợp của sinh viên trước Freeze V2/commit/push.
+
+## I033 — Final G3 Closure: Student-confirmed Supplementary Audit & Freeze V2
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu / quyết định của sinh viên:** Xác nhận toàn bộ 11 supplementary audit recommendations: `VALID` `C-REM-02`, `O-REM-03`; `INVALID` `C-REM-03`; `INCOMPLETE` tám case còn lại. Giữ `C-REM-03`, cross-map `C-SEC-07`, không double-count; hoàn tất Freeze V2, validation, commit/push; dừng trước G4.2.
+- **Xử lý AI:** Ghi Human Audit confirmation/correction/disposition vào workbook và reports; tạo Freeze V2/G4 backlog; bảo toàn 94 baseline audit decisions, V1 freeze, G4.1 smoke và source artifacts.
+- **Kết quả:** 105 AI-generated cases (35/API), 105/105 Human Audit confirmed, 15 accepted Human Extension, 1 BLOCKED supplementary candidate, 121 inventory records. Không có official API-suite execution, SUT change hay evidence mới.
+- **Affected paths:** workbook consolidation; Final G3 Closure V2, Human Audit/G2 remediation/final checkpoint/main reports; audit records. **Human review:** student confirmation đã được cung cấp trực tiếp.

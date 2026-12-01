@@ -64,3 +64,21 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** No API execution, SUT change, evidence or change to 94 Human Audit decisions. Each case retains `PENDING` Human Audit and `NOT RUN` execution.
 - **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
 - **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART032 — Final G3 Closure: Supplementary Audit Recommendations
+
+- **Ngày:** 2026-12-01
+- **Input:** 11 cases tại `test-cases/23120252_g2_remediation_ai_generated.md`; API specification/SRS; 94 baseline records; 16 Human Extension candidates.
+- **Artifact:** `report/supplementary_audit_recommendations.md`.
+- **Output:** Bảng AI-assisted recommendation cho đúng 11 supplementary cases, corrected designs đầy đủ và G4 backlog. Đề xuất `VALID=2`, `INVALID=1` (duplicate/cross-map) và `INCOMPLETE=8`.
+- **Controls:** Không thay đổi 94 Human Audit decisions, không thay Human Audit của sinh viên, không chạy API/SUT, không tạo evidence. Các Human Audit field của 11 case giữ `PENDING` cho đến student confirmation thực tế.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART033 — Final G3 Closure: Student-confirmed Supplementary Audit & Freeze V2
+
+- **Ngày:** 2026-12-01
+- **Input:** Student confirmation của 11 supplementary recommendations; baseline `07be604`, confirmed audit `199dcd3`, Freeze V1 `641a632`, G4.1 `07109f0`, remediation `16a14d4`.
+- **Artifacts:** workbook consolidation (`Final G3 Freeze V2`, `G4 Implementation Backlog`, updated audit/traceability/readiness sheets); `report/final_g3_closure_v2.md`; Human Audit, remediation, checkpoint and main reports.
+- **Output:** Ghi 2 VALID, 1 INVALID và 8 INCOMPLETE theo quyết định thật của sinh viên; `C-REM-03` cross-map `C-SEC-07`. Freeze V2: 105 AI-generated/105 confirmed; 15 accepted Human Extension + 1 BLOCKED candidate; 121 inventory records.
+- **Controls:** Không thay đổi original AI-generated baseline, không sửa SUT, không chạy official test suite và không tạo evidence giả. Runtime blockers được chuyển G4 backlog.
+- **Audit verdict:** VALID — dựa trên student confirmation trực tiếp trong interaction này; không phải execution verdict.

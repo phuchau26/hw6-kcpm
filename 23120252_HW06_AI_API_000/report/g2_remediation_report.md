@@ -43,6 +43,10 @@ Original baseline `07be604`, G3 freeze `641a632`, Human Audit decisions and Huma
 4. Treat duplicate-key, unexpected-property and encoded-path outcomes as characterization/exploratory observations unless a supplemental contract is approved.
 5. `C-HUM-03` remains the sole Human Extension supplementary candidate BLOCKED; remediation does not conceal or replace it.
 
+## Final Human Audit disposition (G3 Closure V2)
+
+Sinh viên đã xác nhận 11 supplementary records: `VALID=2`, `INVALID=1`, `INCOMPLETE=8`. `C-REM-03` là duplicate hoàn toàn của `C-SEC-07`, được giữ record/cross-map và không double-count executable coverage. Human Audit của 105 AI-generated records hiện confirmed; runtime fixture/oracle blockers được chuyển sang G4, không làm giảm quality gate của thiết kế G3.
+
 ## Artifact updates
 
 - `test-cases/23120252_g2_remediation_ai_generated.md`

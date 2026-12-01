@@ -59,3 +59,6 @@ Do đó số executable test case **READY hiện là 0**. Có 110 design records
 ## Freeze baseline
 
 Baseline cho giai đoạn G4 là commit freeze của checkpoint này (được ghi sau khi validation và push). Student Human Audit history tại `199dcd3`, AI-generated source baseline tại `07be604` và tất cả original artifacts đều được bảo toàn.
+# Freeze V2 addendum — 2026-12-01
+
+Freeze V1 (`641a632`) được bảo toàn. Sau student confirmation của 11 supplementary remediation cases, Freeze V2 có **105 AI-generated records (35/API), 105/105 Human Audit confirmed, 15 accepted Human Extension cases và 1 BLOCKED supplementary candidate**, tổng 121 inventory records. Chi tiết audit, duplicate disposition và G4 backlog: [final_g3_closure_v2.md](final_g3_closure_v2.md).
