@@ -1928,3 +1928,11 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Triển khai/execute G4.2–G4.7, evidence, bugs, workbook/report sync, commit/push; không sửa SUT hoặc tạo evidence giả.
 - **Kết quả thực tế:** Reset fixture bằng documented seed; Newman core collection chạy 9 requests, 9 assertions, 5 PASS/4 FAIL. Header Student ID verified 9/9. Confirmed FR-08 total/cart-clear, FR-12/SEC-03 authorization và FR-10 terminal-state deviations. Không thể hoàn tất 121-record suite hoặc GitHub Issues do fixture scope và invalid GitHub CLI token.
 - **Affected paths:** G4 collection/template/README/redacted reports; G4 execution/bug-draft/main report. **Human review:** PENDING HUMAN REVIEW.
+
+## I035 — G4 Final Completion: Targeted execution and reconciliation
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Hoàn tất tối đa G4: fixture, feasible API execution, evidence, reconciliation 121 records, bug reporting, workbook/report/audit update, commit/push; không sửa SUT hoặc tạo evidence giả.
+- **Xử lý AI:** Dùng documented reset/seed và isolated runtime fixtures; chạy targeted HTTP runner bao gồm login invalid/lockout/timing/concurrency, checkout unauthorized/tampering/cart state/concurrency, Admin authorization/state/parser probes. Giữ raw result redacted; không lưu secret/JWT.
+- **Kết quả:** 47 request thật, 25 check groups, 19 PASS/6 FAIL/1 exploratory. Reproduce 4 bug core và xác định thêm FR-02 lockout deviation. Reconcile 121 records with explicit non-PASS dispositions; GitHub Issues chưa tạo vì `gh auth status` trả token invalid.
+- **Affected paths:** `test-execution/g4/scripts/run_targeted_regression.js`, targeted evidence, G4 final report, workbook, main/audit records. **Human review:** PENDING HUMAN REVIEW.

@@ -176,3 +176,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G4 core execution
 
 **STATUS: PARTIAL.** Đã triển khai Newman core regression collection và thực thi thật 9 requests/9 assertions: 5 PASS, 4 FAIL xác minh được theo FR-08, FR-10 và FR-12/SEC-03. Evidence đã redact và bug drafts không có GitHub Issue URL vì CLI authentication không hợp lệ. Xem [G4 execution report](g4_execution_report.md).
+
+# Cập nhật G4 Final Completion
+
+**STATUS: PARTIAL.** Lượt targeted execution bổ sung fixture API độc lập, raw malformed JSON, đo thời gian lockout thực tế và concurrent request. Run ghi nhận 47 HTTP requests/25 check groups (19 PASS, 6 FAIL, 1 exploratory observation), xác nhận thêm lỗi FR-02: lockout xảy ra trước ngưỡng ba lần và không hết sau 31 giây. Bốn defect trước được reproduce. Workbook có `G4 Final Reconciliation`; 121 inventory records được phân loại không double-count, nhưng 77 record vẫn NOT RUN/needs verification/manual do thiếu oracle/fixture/UI. Xem [G4 Final Execution](g4_final_execution.md).

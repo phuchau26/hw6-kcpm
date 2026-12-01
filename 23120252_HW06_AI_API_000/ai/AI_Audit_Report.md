@@ -65,6 +65,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART035 — G4 Final Targeted Execution & Reconciliation
+
+- **Ngày:** 2026-12-01
+- **Artifacts:** targeted runner, redacted execution JSON, G4 final execution report and workbook `G4 Final Reconciliation` sheet.
+- **Evidence:** 47 actual HTTP requests, Student-ID header set by every wrapper request, 25 check groups with 19 PASS, 6 FAIL and one exploratory observation. No credential/JWT is stored in the artifact.
+- **Finding scope:** Reproduced FR-08, FR-10 and FR-12/SEC-03 deviations and observed a separate FR-02 lockout threshold/duration deviation. The old `40/46/45` per-API G3 arithmetic is identified as a documentation inconsistency; coherent 121 inventory is 40/41/40.
+- **Limitations:** GitHub CLI token remains invalid; UI screenshots/formal schema/ambiguous state and rollback cases remain NOT RUN or manual, never PASS.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

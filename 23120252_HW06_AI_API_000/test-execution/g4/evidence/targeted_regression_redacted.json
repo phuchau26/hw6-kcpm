@@ -1,0 +1,382 @@
+{
+  "run_type": "targeted independent execution",
+  "started_at": "2026-12-01T15:12:51.005Z",
+  "sut_base_url": "http://localhost:3000",
+  "student_id": "23120252",
+  "actual_request_count": 47,
+  "requests_with_student_header": 47,
+  "results": [
+    {
+      "ids": [
+        "L-EPBVA-01",
+        "L-SCH-02"
+      ],
+      "title": "Login valid credential and token presence",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "JWT returned for successful login",
+      "actual": {
+        "status": 200,
+        "token_present": true
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-02"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-03"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-04"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-05"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-06"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-07"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-08"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 401,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-09"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 403,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-10"
+      ],
+      "title": "Invalid/incomplete credential does not authenticate",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "no successful authentication and no usable token",
+      "actual": {
+        "status": 403,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-11"
+      ],
+      "title": "One failed login must not lock account",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-02 threshold is three consecutive failures",
+      "actual": {
+        "first_failure": 401,
+        "valid_after_second_failure": 403
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-EPBVA-12",
+        "L-ST-03",
+        "L-HUM-01"
+      ],
+      "title": "Third consecutive failed login triggers 30-second lockout",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "FR-02 lock at three failures; exact duration separately checked",
+      "actual": {
+        "second_failure": 401,
+        "valid_during_threshold_probe": 403
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-ST-04",
+        "L-REM-01",
+        "L-HUM-02"
+      ],
+      "title": "Valid login after 30-second lockout expiry",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-02 temporary lock duration is 30 seconds",
+      "actual": {
+        "elapsed_ms": 31008,
+        "status": 403,
+        "token_present": false
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-SEC-06",
+        "C-SEC-01",
+        "O-SEC-01"
+      ],
+      "title": "Malformed bearer token cannot access protected resource",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "SEC-02 valid authentication required",
+      "actual": {
+        "status": 403
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-SEC-04"
+      ],
+      "title": "Usable token accesses documented protected API",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "FR-02 JWT used for authenticated requests",
+      "actual": {
+        "status": 200
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "C-EPBVA-03",
+        "C-HUM-06"
+      ],
+      "title": "Unauthorized checkout has no cart side effect",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "SEC-02 and FR-08",
+      "actual": {
+        "status": 403,
+        "cart_unchanged": true
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "C-EPBVA-05",
+        "C-SEC-07",
+        "C-HUM-04"
+      ],
+      "title": "Checkout uses server-derived total",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-08 backend recalculates and does not accept client total",
+      "actual": {
+        "checkout_status": 200,
+        "accepted_total": 1,
+        "cart_total": 30000000
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "C-EPBVA-06",
+        "C-ST-07",
+        "C-HUM-06"
+      ],
+      "title": "Cart clears after successful checkout",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-08",
+      "actual": {
+        "cart_items_after": 1,
+        "items_before": 1
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "O-SEC-03",
+        "O-HUM-04"
+      ],
+      "title": "Normal user cannot mutate order via Admin API",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-12 requires role='admin'",
+      "actual": {
+        "status": 200
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "O-EPBVA-03"
+      ],
+      "title": "Nonexistent order does not report a successful mutation",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "FR-18 updates an existing order only",
+      "actual": {
+        "status": 404
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "O-ST-13",
+        "O-REM-03",
+        "O-HUM-05"
+      ],
+      "title": "Canceled order remains terminal",
+      "outcome": "FAIL",
+      "category": "specification-based",
+      "expected": "FR-10 canceled is terminal",
+      "actual": {
+        "cancel_status": 200,
+        "delivered_after_cancel": 200
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "O-EPBVA-05",
+        "O-EPBVA-06",
+        "O-EPBVA-07"
+      ],
+      "title": "Invalid status value does not mutate a terminal fixture",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "FR-10 enum/state transition restrictions",
+      "actual": {
+        "status": 400
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "O-REM-04"
+      ],
+      "title": "Malformed JSON does not succeed as an order update",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "malformed request must not cause successful state mutation",
+      "actual": {
+        "status": 400
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "L-HUM-03"
+      ],
+      "title": "Concurrent failed-login observation",
+      "outcome": "PASS",
+      "category": "specification-based",
+      "expected": "FR-02 lockout invariant; concurrent counter behavior is exploratory",
+      "actual": {
+        "parallel_failure_statuses": [
+          401,
+          401,
+          401
+        ],
+        "valid_after_parallel_failures": 403
+      },
+      "header_verified": true
+    },
+    {
+      "ids": [
+        "C-HUM-01",
+        "C-ST-05"
+      ],
+      "title": "Concurrent/repeated checkout observation",
+      "outcome": "PASS",
+      "category": "exploratory observation",
+      "expected": "No normative idempotency/duplicate-order oracle; observation only",
+      "actual": {
+        "source_order_id": 7,
+        "parallel_statuses": [
+          200,
+          200
+        ],
+        "order_count_delta": 2
+      },
+      "header_verified": true
+    }
+  ]
+}
