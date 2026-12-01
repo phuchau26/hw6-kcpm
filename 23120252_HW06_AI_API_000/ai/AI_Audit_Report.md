@@ -82,3 +82,12 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Output:** Ghi 2 VALID, 1 INVALID và 8 INCOMPLETE theo quyết định thật của sinh viên; `C-REM-03` cross-map `C-SEC-07`. Freeze V2: 105 AI-generated/105 confirmed; 15 accepted Human Extension + 1 BLOCKED candidate; 121 inventory records.
 - **Controls:** Không thay đổi original AI-generated baseline, không sửa SUT, không chạy official test suite và không tạo evidence giả. Runtime blockers được chuyển G4 backlog.
 - **Audit verdict:** VALID — dựa trên student confirmation trực tiếp trong interaction này; không phải execution verdict.
+
+## ART034 — G4 Core Automation & Execution
+
+- **Ngày:** 2026-12-01
+- **Artifacts:** G4 Postman collection/environment template/README; redacted Newman JSON/HTML/summary; G4 execution report and bug drafts.
+- **Evidence:** Newman run: 9 requests, 9 assertions, 5 PASS, 4 FAIL; Student-ID header verified 9/9. Raw local reports were redacted before storage.
+- **Finding scope:** Four confirmed specification deviations are documented; no GitHub Issue URL because `gh auth status` showed invalid local token.
+- **Limitations:** Not all 121 inventory records executed; remaining fixture/observability/concurrency/UI blockers are explicit. No SUT modification or fake evidence.
+- **Audit verdict:** PENDING HUMAN REVIEW.

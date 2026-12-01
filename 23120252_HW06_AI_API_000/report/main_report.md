@@ -172,3 +172,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật Final G3 Closure V2
 
 **STATUS: PASS.** Final G3 Closure đã hoàn tất sau khi sinh viên xác nhận toàn bộ 11 supplementary Human Audit recommendations: 105 AI-generated cases/105 Human Audit confirmed (35/API), 15 accepted Human Extension cases và 1 BLOCKED supplementary candidate. Không chạy official suite, không tạo execution evidence mới và không sửa SUT. Xem [Final G3 Closure V2](final_g3_closure_v2.md) và workbook consolidation để biết duplicate disposition cùng G4 implementation backlog.
+
+# Cập nhật G4 core execution
+
+**STATUS: PARTIAL.** Đã triển khai Newman core regression collection và thực thi thật 9 requests/9 assertions: 5 PASS, 4 FAIL xác minh được theo FR-08, FR-10 và FR-12/SEC-03. Evidence đã redact và bug drafts không có GitHub Issue URL vì CLI authentication không hợp lệ. Xem [G4 execution report](g4_execution_report.md).

@@ -1921,3 +1921,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Xử lý AI:** Ghi Human Audit confirmation/correction/disposition vào workbook và reports; tạo Freeze V2/G4 backlog; bảo toàn 94 baseline audit decisions, V1 freeze, G4.1 smoke và source artifacts.
 - **Kết quả:** 105 AI-generated cases (35/API), 105/105 Human Audit confirmed, 15 accepted Human Extension, 1 BLOCKED supplementary candidate, 121 inventory records. Không có official API-suite execution, SUT change hay evidence mới.
 - **Affected paths:** workbook consolidation; Final G3 Closure V2, Human Audit/G2 remediation/final checkpoint/main reports; audit records. **Human review:** student confirmation đã được cung cấp trực tiếp.
+
+## I034 — Complete G4: Core Automation & Execution (partial)
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Triển khai/execute G4.2–G4.7, evidence, bugs, workbook/report sync, commit/push; không sửa SUT hoặc tạo evidence giả.
+- **Kết quả thực tế:** Reset fixture bằng documented seed; Newman core collection chạy 9 requests, 9 assertions, 5 PASS/4 FAIL. Header Student ID verified 9/9. Confirmed FR-08 total/cart-clear, FR-12/SEC-03 authorization và FR-10 terminal-state deviations. Không thể hoàn tất 121-record suite hoặc GitHub Issues do fixture scope và invalid GitHub CLI token.
+- **Affected paths:** G4 collection/template/README/redacted reports; G4 execution/bug-draft/main report. **Human review:** PENDING HUMAN REVIEW.
