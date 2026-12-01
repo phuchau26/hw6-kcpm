@@ -1898,3 +1898,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Xử lý:** Đọc setup guide/SRS/API spec; cài backend dependencies; chạy `node server.js`; chạy Newman collection gồm Login User, Cart protected, Login Admin, Admin orders.
 - **Kết quả:** SUT `85af3ba`, `http://localhost:3000`; evidence-capture run 4 requests / 9 PASS / 0 fail. Không chạy Checkout/Admin mutation. `L-EPBVA-01` được đánh dấu READY for implementation.
 - **Bảo mật:** Header `X-Student-Id: 23120252` đặt collection-level; JWT, credential và raw report bị redaction/xóa trước commit. Observed response không được coi là normative schema.
+## I031 — G2 Remediation & Final Closure
+
+- **Thời điểm:** 2026-12-01 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Bổ sung 1 Login, 5 Checkout, 5 Admin supplementary AI-generated cases; giữ 94 baseline/Human Audit/Extension; chuẩn bị targeted audit và đạt 35 AI-generated/API; không chạy API hoặc sửa SUT.
+- **Kết quả:** Tạo 11 draft cases `L-REM-01`, `C-REM-01…05`, `O-REM-01…05`, all PENDING/NOT RUN; workbook có Supplementary AI Cases, G2 Remediation Audit và Traceability; AI-generated count đạt 35/35/35.
+- **Giới hạn:** 8 PARTIAL, 3 EXPLORATORY; không có normative Checkout/Admin schema mới, không có evidence/execution, và `C-HUM-03` vẫn BLOCKED.
+- **Affected paths:** supplementary artifact, workbook, G2 remediation/main reports, AI audit records. **Human review:** PENDING for 11 new cases.

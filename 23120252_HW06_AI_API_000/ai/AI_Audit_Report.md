@@ -55,3 +55,12 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Kiểm soát:** Không Checkout/Admin mutation; no secrets/JWT/raw local report committed; every collection request receives `X-Student-Id: 23120252`.
 - **Readiness:** Chỉ `L-EPBVA-01` chuyển READY for implementation. Cart/order fixture và API-visible state/total oracle vẫn unresolved.
 - **Audit verdict:** PENDING HUMAN REVIEW — execution evidence có thật, nhưng chưa thay thế Human Audit hay official suite execution.
+## ART031 — G2 Remediation & Final Closure
+
+- **Ngày:** 2026-12-01
+- **Input:** AI baseline `07be604`, Final G3 freeze `641a632`, API specification/SRS, coverage/business-rule artifacts, confirmed corrections và Human Extension inventory.
+- **Artifact:** `test-cases/23120252_g2_remediation_ai_generated.md`; workbook supplementary/audit/traceability sheets; `report/g2_remediation_report.md`; `report/main_report.md`.
+- **Output:** 11 supplementary AI-generated draft cases: Login 1, Checkout 5, Admin 5; target reaches 35 AI-generated cases/API.
+- **Controls:** No API execution, SUT change, evidence or change to 94 Human Audit decisions. Each case retains `PENDING` Human Audit and `NOT RUN` execution.
+- **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
+- **Audit verdict:** PENDING HUMAN REVIEW.
