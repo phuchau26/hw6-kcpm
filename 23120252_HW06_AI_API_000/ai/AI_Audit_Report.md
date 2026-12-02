@@ -148,6 +148,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** Mandatory self-drawn diagram, real console/Issue screenshots, actual remote CI links/screenshots and student review of critique remain pending. Draft ZIP is not claimed submission-ready.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART045 — GitHub Integration Recheck & Manual Closure Guidance
+
+- **Ngày:** 2026-12-02
+- **Input:** Student-provided repository status; G4/G5 manual actions; workflow definitions; current-tree sensitive-data scan.
+- **Output:** Repository is documented as private with student Admin/Push permission and no known Issues. This environment still cannot authenticate or access GitHub API because its keyring token is invalid and proxy `127.0.0.1:9` refuses connections. Workflow-required secret names and exact student actions are documented without exposing values.
+- **Controls:** No secret, Issue, repository visibility, remote run, screenshot or evidence was created/claimed. Current-tree scan found no GitHub token pattern; historical deep scan was blocked by sandbox process limits and is retained as a student public-readiness check.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

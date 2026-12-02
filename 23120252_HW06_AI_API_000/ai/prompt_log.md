@@ -1999,3 +1999,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Audit nghiêm ngặt theo đề gốc, hoàn thiện report/PDF/AI Critique/audit/README/git log/self-assessment/manual actions và tạo draft ZIP, không giả lập evidence còn thiếu.
 - **Kết quả:** Đã đối chiếu rubric, ledger 121 records, G4--G6 artifacts và PDF source; tạo Final Rubric Audit, AI-assisted critique 231 từ để sinh viên review, self-assessment 078/100, manual action list tập trung, Git log và ba PDFs. Manual screenshot, Issue, remote CI and student-drawn diagram vẫn PENDING; pre-submission ZIP được gắn rõ DRAFT.
 - **Affected paths:** final reports, LaTeX/PDF, README, git log, audit records và draft ZIP. **Human review:** PENDING HUMAN REVIEW.
+
+## I045 — Final student assistance: GitHub access, CI, Issues and public-readiness checks
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Tiếp tục closure sau khi sinh viên xác minh repository private/admin/push/no Issues; kiểm tra CLI/network, secrets/CI/Issues, sensitive data và cập nhật manual actions/rubric.
+- **Kết quả:** CLI keyring token vẫn invalid và API bị proxy `127.0.0.1:9` chặn, nên không truy xuất/ghi secrets, Issues hay Actions từ sandbox. Đã đọc workflow, xác nhận names/required secrets, scan current tree không thấy token `ghp_`/`github_pat_`, và cập nhật exact external- PowerShell/browser steps. Không claim remote run, Issue hay screenshot.
+- **Affected paths:** `FINAL_STUDENT_ACTIONS.md`, `report/FINAL_RUBRIC_AUDIT.md`, audit records. **Human review:** PENDING HUMAN REVIEW.

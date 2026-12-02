@@ -25,7 +25,7 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 | CI/CD two remote runs/screenshots/links | `.github/workflows/`, `report/g5_ci_cd_integration.md` | PENDING STUDENT ACTION |
 | Generator diagram/pseudocode | `ai-test-generator/` | PARTIALLY SATISFIED: pseudocode exists; diagram pending student-drawn |
 | AI Critique 200--300 words | `report/AI_Critique.md` | PARTIALLY SATISFIED pending student review |
-| AI Audit appendix | `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md` | PARTIALLY SATISFIED: Markdown/DOCX exists; standalone audit PDF not yet produced |
+| AI Audit appendix | `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`, `report/23120252_HW06_AI_Audit_Report.pdf` | PARTIALLY SATISFIED: Markdown/DOCX/PDF exists; final student review remains required |
 | Git log (text) | `git_log.txt` | FULLY SATISFIED |
 
 ## Evidence integrity finding
@@ -35,3 +35,9 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 ## Potential after manual actions
 
 **93/100 (estimate, not official):** only if the student creates the diagram, captures genuine console/UI/Issue/Actions evidence, posts/reviews Issues, records real CI URLs and revises the final report/audit accordingly. Remaining specification ambiguity and the blocked failure/rollback candidate still prevent a guaranteed 100.
+
+## G7 follow-up status (student-provided / agent-verified)
+
+- Student verified repository `phuchau26/hw6-kcpm` is **PRIVATE**, default branch `master`, with Admin/Push permission and no existing Issues.
+- Sandbox GitHub CLI remains unusable: keyring token invalid and API requests are directed to unavailable proxy `127.0.0.1:9`. Consequently, this audit cannot claim secret presence, Actions runs, Issue URLs or remote visibility checks from this environment.
+- Current-tree sensitive-data scan found no `ghp_` or `github_pat_` token. Matches for `Authorization` and `HW06_CI_ADMIN_PASSWORD` are documented placeholders/specification text/environment-variable names, not values. Historical scan could not be completed because the sandbox prevents Git's POSIX helper from creating its signal pipe; the student must perform a final GitHub secret/history review before publicizing.
