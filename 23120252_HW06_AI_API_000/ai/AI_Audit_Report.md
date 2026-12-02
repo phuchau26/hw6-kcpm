@@ -121,6 +121,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** Every generated request sent `X-Student-Id: 23120252`; raw Newman reports were redacted before retention; no SUT source was changed. Exploratory and blocked records are not reported as PASS.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART042 — G5 CI/CD Integration
+
+- **Ngày:** 2026-12-02
+- **Input:** `HW06-I042`; G4 baseline `ec64c79`; assignment CI/CD requirement.
+- **Artifacts:** two GitHub Actions workflows, CI fixture/redaction/header/preflight helpers, CI/CD report, manual-action instructions and synchronized main report.
+- **Output:** Local CI-equivalent execution verified a passing Login scope and failing Checkout/Admin normative assertions. Commits `2f6d47d` and `4dcfd2c` were pushed to trigger workflows.
+- **Limitations:** GitHub Actions logs/API cannot be accessed with the current authorization/network; official regression requires two repository secrets not provisionable by this agent. No actual workflow conclusion, URL, screenshot or artifact upload is claimed.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

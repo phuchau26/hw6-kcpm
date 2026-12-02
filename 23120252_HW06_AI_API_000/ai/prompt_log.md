@@ -1978,3 +1978,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Thực thi toàn bộ backlog khả thi từ `d55213d`, đối soát 121 records, giữ duplicate/cross-map, tạo Newman evidence cho ba API và không tạo evidence giả.
 - **Kết quả:** Chạy `G4-CLOSE-BACKLOG-001` với 387 HTTP requests thật; 74 record backlog được đối soát theo từng ID. Ledger cuối: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED, 0 NOT RUN. Chạy Newman final cho Login/Checkout/Admin và lưu JSON/HTML/console đã redact. Không sửa SUT, không lưu credentials/JWT.
 - **Affected paths:** `test-execution/g4/scripts/close_remaining_backlog.js`, evidence/ledgers, `report/g4_closure_execution.md`, `report/main_report.md`, audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I042 — Complete G5 CI/CD integration
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Implement G5 CI/CD, actual passing/failing demonstration, evidence, report, screenshots and push without fabricating Actions results.
+- **Kết quả:** Created and pushed a passing-scope CI workflow (`2f6d47d`) and official normative regression workflow (`4dcfd2c`). Local CI-equivalent runs verified Login exit 0, Checkout exit 1 and Admin exit 1 with a real fixture. GitHub Actions run metadata/logs cannot be accessed from this environment; repository secrets for Admin CI cannot be provisioned. No run URL, conclusion, screenshot or uploaded-artifact claim was fabricated.
+- **Affected paths:** `.github/workflows/`, `test-execution/ci/`, G5 reports, main report and audit records. **Human review:** PENDING HUMAN REVIEW.

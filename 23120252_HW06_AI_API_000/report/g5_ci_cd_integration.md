@@ -23,11 +23,11 @@ Mọi request của fixture helper và collection-level pre-request script mang 
 
 ## Passing vs failing scope
 
-Passing demonstration commit `2f6d47d` chạy Login collection với fixture runtime. Nó không chứng minh toàn bộ SUT không lỗi. Official regression commit sẽ chạy Login, Checkout và Admin; Checkout/Admin normative assertions dự kiến phát hiện verified defects and therefore fail the workflow truthfully. Không dùng `continue-on-error`, `|| true`, `--suppress-exit-code` hoặc conditional skip để làm xanh workflow.
+Passing demonstration commit `2f6d47d` chạy Login collection với fixture runtime. Nó không chứng minh toàn bộ SUT không lỗi. Official regression commit `4dcfd2c` chạy Login, Checkout và Admin; Checkout/Admin normative assertions dự kiến phát hiện verified defects and therefore fail the workflow truthfully. Không dùng `continue-on-error`, `|| true`, `--suppress-exit-code` hoặc conditional skip để làm xanh workflow.
 
 ## Actual GitHub execution status
 
-Commit passing đã được push để trigger GitHub Actions. Tuy nhiên, environment hiện tại không có quyền đọc private Actions runs/logs: REST API unauthenticated trả `404`; `gh run list` không kết nối được proxy/auth. Vì vậy chưa có actual run URL, conclusion, uploaded artifact reference hoặc screenshot nào được tuyên bố. Các thao tác xác minh chính xác nằm trong [G5 Manual Actions](G5_MANUAL_ACTIONS.md).
+Hai commits đã được push để trigger GitHub Actions. Tuy nhiên, environment hiện tại không có quyền đọc private Actions runs/logs: REST API unauthenticated trả `404`; `gh run list` không kết nối được proxy/auth. Ngoài ra, official Admin regression cần hai repository secrets chưa thể provision qua quyền hiện có. Vì vậy chưa có actual run URL, conclusion, uploaded artifact reference hoặc screenshot nào được tuyên bố. Các thao tác xác minh chính xác nằm trong [G5 Manual Actions](G5_MANUAL_ACTIONS.md).
 
 ## Reproduction
 

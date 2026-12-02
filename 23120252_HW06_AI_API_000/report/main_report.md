@@ -187,3 +187,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G4 Closure (2026-12-02)
 
 Đã thực thi và đối soát đủ 121 record: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED và 0 NOT RUN. Chi tiết evidence và giới hạn ở [G4 Closure](g4_closure_execution.md). Trạng thái tổng thể G4 vẫn PARTIAL vì `C-HUM-03` và các tác vụ manual còn lại.
+
+# Cập nhật G5 CI/CD (2026-12-02)
+
+Đã tạo và push passing demonstration commit `2f6d47d` và official regression commit `4dcfd2c`. Local CI-equivalent validation xác nhận Login `exit=0`, Checkout `exit=1`, Admin `exit=1` với fixture order thật. Actual Actions run URL/conclusion/screenshots chưa xác minh được vì thiếu quyền truy cập Actions logs và provisioning repository secrets; xem [G5 CI/CD report](g5_ci_cd_integration.md).
