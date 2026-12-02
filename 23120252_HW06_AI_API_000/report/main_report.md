@@ -144,7 +144,7 @@ TODO: Ghi nhận pipeline đã triển khai, các run thực tế, screenshot v�
 
 ## 6. AI-driven API test generator
 
-TODO: Bổ sung diagram do sinh viên tự thiết kế, pseudocode và video minh họa (nếu có) sau khi hoàn thành.
+G6 đã hoàn thành phần kỹ thuật: reusable algorithm/pseudocode, Agent Skill generic, templates và validation design-only trên một EShop excerpt cùng một synthetic REST API. Sơ đồ do sinh viên tự vẽ vẫn `PENDING STUDENT-DRAWN`; không có sơ đồ/video giả. Chi tiết tại [G6 AI Test Generator](g6_ai_test_generator.md) và [G6 Manual Actions](G6_MANUAL_ACTIONS.md).
 
 ## 7. Giới hạn và tự đánh giá
 
@@ -191,3 +191,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G5 CI/CD (2026-12-02)
 
 Đã tạo và push passing demonstration commit `2f6d47d` và official regression commit `4dcfd2c`. Local CI-equivalent validation xác nhận Login `exit=0`, Checkout `exit=1`, Admin `exit=1` với fixture order thật. Actual Actions run URL/conclusion/screenshots chưa xác minh được vì thiếu quyền truy cập Actions logs và provisioning repository secrets; xem [G5 CI/CD report](g5_ci_cd_integration.md).
+
+# Cập nhật G6 AI Test Generator (2026-12-02)
+
+**STATUS: PARTIAL (technical work COMPLETE).** Đã có algorithm/pseudocode, reusable generic Agent Skill, references/templates và validation design-only với EShop excerpt + synthetic Library API. Sơ đồ bắt buộc do sinh viên tự vẽ chưa tồn tại; không claim video hay execution evidence. Xem [G6 report](g6_ai_test_generator.md).

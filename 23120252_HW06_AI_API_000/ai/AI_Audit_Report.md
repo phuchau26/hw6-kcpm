@@ -130,6 +130,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** GitHub Actions logs/API cannot be accessed with the current authorization/network; official regression requires two repository secrets not provisionable by this agent. No actual workflow conclusion, URL, screenshot or artifact upload is claimed.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART043 — G6 AI Test Generator & Reusable Agent Skill
+
+- **Ngày:** 2026-12-02
+- **Input:** Đề HW06 mục 6/7; methodology và limitations đã ghi nhận từ G1–G5.
+- **Artifacts:** `ai-test-generator/algorithm_pseudocode.md`, reusable `api-test-generation` Skill (references/templates), two-scenario validation input/output, `validation_report.md`, G6 report và manual actions.
+- **Output:** Structure validator xác nhận Skill hợp lệ. Harness design-only sinh 8 candidate Login excerpt (1 `EXPLORATORY`) và 8 candidate Library API (2 `EXPLORATORY`), đồng thời chặn việc biến `format unspecified` thành format oracle. Không gọi SUT/API, không thay đổi inventory 121 và không tạo execution evidence.
+- **Limitations:** Sơ đồ bắt buộc phải do sinh viên tự vẽ vẫn `PENDING STUDENT-DRAWN`; video chưa tạo và chỉ thực hiện nếu cần. Validation không chứng minh specification conformance hay API execution.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

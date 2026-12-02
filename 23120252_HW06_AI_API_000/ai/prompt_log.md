@@ -1985,3 +1985,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Implement G5 CI/CD, actual passing/failing demonstration, evidence, report, screenshots and push without fabricating Actions results.
 - **Kết quả:** Created and pushed a passing-scope CI workflow (`2f6d47d`) and official normative regression workflow (`4dcfd2c`). Local CI-equivalent runs verified Login exit 0, Checkout exit 1 and Admin exit 1 with a real fixture. GitHub Actions run metadata/logs cannot be accessed from this environment; repository secrets for Admin CI cannot be provisioned. No run URL, conclusion, screenshot or uploaded-artifact claim was fabricated.
 - **Affected paths:** `.github/workflows/`, `test-execution/ci/`, G5 reports, main report and audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I043 — Complete G6 AI Test Generator & reusable Agent Skill
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Hoàn thành technical G6: thuật toán/pseudocode, reusable Agent Skill, validation trên EShop excerpt và unseen REST API, tài liệu/audit; không tạo sơ đồ/video giả và không bắt đầu G7.
+- **Kết quả:** Tạo `ai-test-generator/` gồm algorithm/pseudocode, guide để sinh viên tự vẽ diagram, reusable generic `api-test-generation` Skill với references/templates, và harness validation. Hai scenario design-only thực tế tạo 8 candidate cho Login excerpt (1 exploratory) và 8 cho Library REST API (2 exploratory); structure validator PASS. Không gọi HTTP, không thêm execution record và không làm thay Human Audit.
+- **Affected paths:** `ai-test-generator/`, `report/g6_ai_test_generator.md`, `report/G6_MANUAL_ACTIONS.md`, main report, README và audit records. **Human review:** PENDING HUMAN REVIEW.
