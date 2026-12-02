@@ -33,13 +33,26 @@ Hai commits đã được push để trigger GitHub Actions. Tuy nhiên, environ
 
 Sau khi sinh viên xác thực GitHub CLI, infrastructure defect được xác minh: workflows ban đầu tham chiếu SUT chưa tồn tại trong runner. Commit `ee68069` clone pinned SUT revision `85af3ba` trước khi cài dependencies. Run pass demo [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) tại `ee68069` kết thúc **success**. Run regression [46892087538](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087538) kết thúc **failure** vì `HW06_CI_ADMIN_EMAIL` và `HW06_CI_ADMIN_PASSWORD` đang rỗng; log xác nhận nó chưa chạy assertion suite. Đây không phải failing-test demonstration. Sinh viên phải provision hai secrets và re-run regression để thu assertion-failure URL/artifacts/screenshots thật.
 
+## Actual regression after secret provisioning (2026-12-02)
+
+Sau khi sinh viên provision hai repository secrets, workflow dispatch trên `master` tại commit `2d2e65aa3659255fd9deb2c676b6bd3ef4bb99d1` tạo run [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552). Kết quả workflow là **failure có chủ đích do normative assertions**, không phải infrastructure:
+
+- Các bước checkout, Node 20, clone pinned SUT `85af3ba`, `npm ci`, cài Newman/reporter, reset database, khởi động SUT, readiness check, tạo fixture CI và upload artifact đều **success**.
+- `Setup Admin Login` trong Admin suite trả `200 OK`; xác nhận Admin fixture/secrets được dùng thành công, nhưng không ghi giá trị credential vào log hay artifact.
+- Ba Newman suites đều đã chạy và tạo đầy đủ JSON/HTML/console artifacts: Login `15 requests`, `17 assertions`, `0 failed`; Checkout `6 requests`, `6 assertions`, `2 failed`; Admin `4 requests`, `2 assertions`, `1 failed`.
+- Exit code được workflow giữ riêng: `login_exit=0`, `checkout_exit=1`, `admin_exit=1`. Job chỉ fail tại bước cuối `Fail workflow when a required regression assertion failed`, sau khi artifact đã upload.
+- Các assertion fail thực tế là `FR-08 server total` (observed `1`, expected `30000000`), `FR-08 cart clear` (observed 2 cart items, expected 0), và `FR-12 normal user prohibited` (normal user update trả `200`). Đây là các observations/defects normative đã được collection assert, không phải kết quả do thiếu secret, startup hay dependency.
+- `verify_ci_evidence.js` hoàn tất thành công trong bước regression; collection-level pre-request script đã upsert `X-Student-Id: 23120252` cho mọi request và verifier không báo lỗi thiếu header. Đây là xác minh evidence thực tế, không thay thế screenshot console do sinh viên chụp.
+
+Artifact GitHub Actions `hw06-ci-regression-2d2e65aa3659255fd9deb2c676b6bd3ef4bb99d1` chứa `login.json/html/console.log`, `checkout.json/html/console.log`, `admin.json/html/console.log`, suite exits và SUT log đã được redact trước upload. Không dùng output này để suy ra normative schema ngoài assertions đã ghi rõ.
+
 ## Reproduction
 
-1. Configure two GitHub Secrets cho Admin demo account.
-2. Push workflow commit hoặc chọn `workflow_dispatch` từ GitHub Actions.
-3. Mở Actions run, tải artifact đã redact, rồi ghi actual URL/conclusion/screenshot theo `G5_MANUAL_ACTIONS.md`.
-4. Passing workflow phải xanh; official regression phải fail vì assertion SUT thực tế, không phải startup/dependency failure.
+1. Mở run pass [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) và regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) khi đăng nhập GitHub.
+2. Tải/download hoặc mở artifact regression đã redact; đối chiếu ba JSON/HTML/console log và suite exits.
+3. Chụp ảnh thật theo `G5_MANUAL_ACTIONS.md`; không thêm credential/JWT vào screenshot hay Git.
+4. Passing demonstration ở commit `ee68069` phải xanh; regression assertion demonstration ở commit `2d2e65a` phải đỏ do assertions nêu trên, không phải startup/dependency failure.
 
 ## Status
 
-CI configuration và local CI-equivalent execution đã được validated. G5 chưa thể được PASS cho đến khi student xác minh actual GitHub Actions passing/failing runs, URLs và screenshots.
+**STATUS: PARTIAL.** Hai remote runs có URL/conclusion thật và regression đã được xác minh bằng log/artifact thật. Các screenshot Actions/Newman do sinh viên chụp, sơ đồ sinh viên tự vẽ, UI-only verification và final packaging vẫn là manual deliverables; vì vậy không tuyên bố G5/submission PASS hoàn toàn.

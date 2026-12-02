@@ -2012,3 +2012,12 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
 - **Kết quả:** GitHub CLI remote access xác nhận repo private/Admin. Remote logs chứng minh initial CI failure là missing SUT checkout; commit `ee68069` clone pinned SUT. Passing demo run `46892087410` SUCCESS. Regression `46892087538` still infrastructure failure because two secrets are empty. Six verified, redacted Issues #1--#6 were published; screenshots remain student action.
 - **Affected paths:** CI workflows, G4 bug report, G5/manual actions, audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I047 — Remote regression execution after repository-secret provisioning
+
+- **Thời điểm:** 2026-12-02 20:42:53 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng (đã lược bỏ secret):** Sinh viên xác nhận đã cấu hình `HW06_CI_ADMIN_EMAIL` và `HW06_CI_ADMIN_PASSWORD`; yêu cầu trigger `HW06 CI Official Regression` trên `master`, kiểm tra run/log/artifact thật, xác minh Admin fixture, ba Newman suites, Student-ID header, phân biệt infrastructure với normative assertion failure, cập nhật report/audit/rubric, commit/push và tiếp tục manual deliverables. Ràng buộc: không đọc/in/ghi secrets, không sửa SUT/vô hiệu hóa assertions/Issue trùng lặp và không làm lại G0--G7.
+- **Công cụ:** Codex terminal + GitHub CLI; GitHub Actions API/artifact download; không gửi secret đến AI tool.
+- **Kết quả / phản hồi cuối:** Triggered regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) at `2d2e65a`. All infrastructure steps, fixture creation, seeded Admin login and artifact upload succeeded. All three Newman suites ran: Login 17/17 assertions pass; Checkout 4/6 pass; Admin 1/2 pass. Workflow failure is the final normative assertion gate with `login_exit=0`, `checkout_exit=1`, `admin_exit=1`, not infrastructure. Reports/manual screenshot instructions were updated without secret/JWT values; pending items remain student screenshots, diagram, UI-only checks and final packaging.
+- **Affected paths:** `report/g5_ci_cd_integration.md`, `FINAL_STUDENT_ACTIONS.md`, `report/FINAL_RUBRIC_AUDIT.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
+- **Human review:** PENDING HUMAN REVIEW; real CI observations do not change Human Audit decisions or formal specification oracles.

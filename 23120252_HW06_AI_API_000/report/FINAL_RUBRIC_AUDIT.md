@@ -22,7 +22,7 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 | >=5 Human Extension/API | `report/human_extension_consolidation.md`, Freeze V2 | FULLY SATISFIED |
 | Postman/Newman & X-Student-Id | collections + `test-execution/g4/evidence/` + `report/g4_closure_execution.md` | PARTIALLY SATISFIED: raw redacted evidence exists; required real console screenshot absent |
 | Bug reports + GitHub Issues screenshots | `report/g4_bug_report_drafts.md` | PARTIALLY SATISFIED: drafts/evidence exist; Issues/screenshots absent |
-| CI/CD two remote runs/screenshots/links | `.github/workflows/`, `report/g5_ci_cd_integration.md` | PENDING STUDENT ACTION |
+| CI/CD two remote runs/screenshots/links | `.github/workflows/`, `report/g5_ci_cd_integration.md` | PARTIALLY SATISFIED: remote pass [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) and assertion-failure regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) verified; student screenshots remain required |
 | Generator diagram/pseudocode | `ai-test-generator/` | PARTIALLY SATISFIED: pseudocode exists; diagram pending student-drawn |
 | AI Critique 200--300 words | `report/AI_Critique.md` | PARTIALLY SATISFIED pending student review |
 | AI Audit appendix | `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`, `report/23120252_HW06_AI_Audit_Report.pdf` | PARTIALLY SATISFIED: Markdown/DOCX/PDF exists; final student review remains required |
@@ -39,5 +39,6 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 ## G7 follow-up status (student-provided / agent-verified)
 
 - Student verified repository `phuchau26/hw6-kcpm` is **PRIVATE**, default branch `master`, with Admin/Push permission and no existing Issues.
-- Sandbox GitHub CLI remains unusable: keyring token invalid and API requests are directed to unavailable proxy `127.0.0.1:9`. Consequently, this audit cannot claim secret presence, Actions runs, Issue URLs or remote visibility checks from this environment.
+- GitHub CLI is now authenticated as repository owner; remote Actions runs and Issues can be verified. Repository remains private; no visibility change is implied.
 - Current-tree sensitive-data scan found no `ghp_` or `github_pat_` token. Matches for `Authorization` and `HW06_CI_ADMIN_PASSWORD` are documented placeholders/specification text/environment-variable names, not values. Historical scan could not be completed because the sandbox prevents Git's POSIX helper from creating its signal pipe; the student must perform a final GitHub secret/history review before publicizing.
+- Actual regression run [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) at `2d2e65a` is a valid failing demonstration: all setup/fixture/artifact steps succeeded, Admin login returned `200`, and the final workflow gate received `login_exit=0`, `checkout_exit=1`, `admin_exit=1`. Newman totals were Login 17/17 assertions passed, Checkout 4/6 passed, Admin 1/2 passed. Required screenshots are still not present in the repository.

@@ -163,6 +163,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Output:** CI now clones pinned SUT; pass demo is remotely successful. Regression remains blocked on missing approved Admin secrets and is not claimed as assertion failure. Six redacted defects were published without credentials/JWT/plaintext values.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART047 — Remote CI Regression Verification After Secret Provisioning
+
+- **Ngày:** 2026-12-02
+- **Input:** Student-confirmed GitHub repository secrets; workflow dispatch on `master`; remote run/log/artifact evidence.
+- **Artifacts:** `report/g5_ci_cd_integration.md`, `FINAL_STUDENT_ACTIONS.md`, `report/FINAL_RUBRIC_AUDIT.md`, `report/main_report.md`; prompt-log `HW06-I047`.
+- **Output:** Verified pass run `46892087410` at `ee68069` and regression run `46894041552` at `2d2e65a`. Regression completed infrastructure/fixture setup, authenticated seeded Admin successfully, executed all Login/Checkout/Admin Newman suites, uploaded redacted artifacts and failed only on 3 normative assertions. No secret/JWT was read, written or retained.
+- **Limitations:** GitHub screenshots, student-drawn diagram, UI-only checks, final review and packaging remain manual. Remote observations do not expand the formal response contract.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

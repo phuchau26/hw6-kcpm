@@ -190,7 +190,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 
 # Cập nhật G5 CI/CD (2026-12-02)
 
-Đã tạo và push passing demonstration commit `2f6d47d` và official regression commit `4dcfd2c`. Local CI-equivalent validation xác nhận Login `exit=0`, Checkout `exit=1`, Admin `exit=1` với fixture order thật. Actual Actions run URL/conclusion/screenshots chưa xác minh được vì thiếu quyền truy cập Actions logs và provisioning repository secrets; xem [G5 CI/CD report](g5_ci_cd_integration.md).
+Đã xác minh hai GitHub Actions runs thật: passing demonstration [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) tại commit `ee68069` là **success**; official regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) tại `2d2e65a` là **failure do normative assertions**, sau khi tất cả setup/fixture/artifact steps thành công. Admin fixture login trả `200`; Login suite có 17/17 assertions pass, Checkout 4/6 pass và Admin 1/2 pass. Workflow đã xác minh `X-Student-Id: 23120252` qua Newman JSON verifier. Screenshot Actions/Newman thật vẫn là manual deliverable; xem [G5 CI/CD report](g5_ci_cd_integration.md).
 
 # Cập nhật G6 AI Test Generator (2026-12-02)
 
