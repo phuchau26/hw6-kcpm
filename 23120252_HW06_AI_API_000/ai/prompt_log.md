@@ -2021,3 +2021,12 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Triggered regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) at `2d2e65a`. All infrastructure steps, fixture creation, seeded Admin login and artifact upload succeeded. All three Newman suites ran: Login 17/17 assertions pass; Checkout 4/6 pass; Admin 1/2 pass. Workflow failure is the final normative assertion gate with `login_exit=0`, `checkout_exit=1`, `admin_exit=1`, not infrastructure. Reports/manual screenshot instructions were updated without secret/JWT values; pending items remain student screenshots, diagram, UI-only checks and final packaging.
 - **Affected paths:** `report/g5_ci_cd_integration.md`, `FINAL_STUDENT_ACTIONS.md`, `report/FINAL_RUBRIC_AUDIT.md`, `report/main_report.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
 - **Human review:** PENDING HUMAN REVIEW; real CI observations do not change Human Audit decisions or formal specification oracles.
+
+## I048 — Follow-up public-readiness token pattern scan
+
+- **Thời điểm:** 2026-12-02 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng (ngữ cảnh tiếp tục):** Tiếp tục xử lý các manual deliverables độc lập sau khi CI remote đã được xác minh, không tạo evidence giả hoặc tự chuyển repository sang public.
+- **Công cụ:** Codex terminal; read-only Git history/current-tree regex scan.
+- **Kết quả / phản hồi cuối:** Đã quét mọi reachable Git commit và submission tree hiện tại; không có match GitHub token, AWS key hay JWT-shaped value. Đây chỉ là pattern scan; repository vẫn private và việc review Settings/đổi visibility thuộc sinh viên.
+- **Affected paths:** `report/FINAL_RUBRIC_AUDIT.md`, `FINAL_STUDENT_ACTIONS.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
+- **Human review:** PENDING HUMAN REVIEW.

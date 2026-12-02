@@ -8,7 +8,7 @@
 4. **Remote CI screenshots** — rubric §6 CI/CD. Secrets đã provision và hai remote runs đã xác minh: [passing demonstration SUCCESS](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) tại commit `ee68069`, và [official regression FAILURE](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) tại commit `2d2e65a` do 3 normative assertions (không phải infrastructure). Khi đăng nhập GitHub, chụp: (a) trang run pass có commit/conclusion; (b) trang run regression có commit/conclusion; (c) job summary với steps setup/fixture success và bước fail cuối; (d) artifact listing; (e) console/HTML Newman của Login, Checkout, Admin. Lưu dưới `test-execution/g5/screenshots/`; không hiển thị credential/JWT.
 5. **Review AI Critique** — rubric §10. Read/edit/confirm `report/AI_Critique.md` (231 words) and preserve the AI-assistance declaration.
 6. **Inspect rendered PDFs** — rubric §9/14. Main report, AI Audit and AI Critique PDFs now exist under `report/`. Review their final content after evidence is integrated; do not claim a screenshot/action is included until it exists.
-7. **Repository accessibility** — rubric §14. Before submission, decide whether to make the repository public. First inspect Settings → General → Danger Zone and confirm no secret history, then change visibility manually only if you authorize it. Verify the URL while logged out.
+7. **Repository accessibility** — rubric §14. A read-only local Git-history/current-tree pattern scan found no GitHub token, AWS-key or JWT-shaped value. Before submission, still inspect Settings → General → Danger Zone and confirm the intended visibility; change it manually only if you authorize it, then verify the URL while logged out.
 
 ## Optional
 

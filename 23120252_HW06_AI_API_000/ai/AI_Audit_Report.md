@@ -172,6 +172,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** GitHub screenshots, student-drawn diagram, UI-only checks, final review and packaging remain manual. Remote observations do not expand the formal response contract.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART048 — Repository Sensitive-Data Pattern Scan
+
+- **Ngày:** 2026-12-02
+- **Input:** Reachable Git history and current HW06 submission tree after CI-report commit.
+- **Artifacts:** `report/FINAL_RUBRIC_AUDIT.md`, `FINAL_STUDENT_ACTIONS.md`; prompt-log `HW06-I048`.
+- **Output:** Read-only scan found 0 matches for GitHub-token, AWS-key and JWT-shaped patterns in reachable commits/current submission tree. No secret was printed, written, removed or rotated; this result does not alter repository visibility.
+- **Limitations:** Pattern scanning cannot prove absence of every sensitive datum. The student still owns GitHub Settings review and any public-visibility decision.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01
