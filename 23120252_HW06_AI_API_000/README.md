@@ -16,3 +16,15 @@ GitHub Actions workflows nằm tại `.github/workflows/`. Hướng dẫn fixtur
 # AI Test Generator (G6)
 
 Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, reusable Agent Skill, templates và hai validation design-only. Báo cáo tại [G6 report](report/g6_ai_test_generator.md). Sơ đồ tự vẽ của sinh viên vẫn chưa được thêm; xem [manual actions](report/G6_MANUAL_ACTIONS.md).
+
+# Tổng kết nộp bài (G7)
+
+- Ba API: `POST /api/login`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`.
+- SUT: EShop commit `85af3ba`; base URL thực thi: `http://localhost:3000`.
+- Inventory: 105 AI-generated cases (35/API), 105 Human Audit confirmed, 15 accepted Human Extension cases và 1 blocked supplementary candidate; 121 records tổng.
+- Execution ledger: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED.
+- Current self-assessment: **078/100**, xem [self-assessment](SELF_ASSESSMENT_REPORT.md) và [final rubric audit](report/FINAL_RUBRIC_AUDIT.md).
+- Public repository URL: `https://github.com/phuchau26/hw6-kcpm` (sinh viên phải tự xác minh khả năng truy cập public trước khi nộp).
+- Lệnh chạy Newman và setup: [G4 README](test-execution/g4/README.md). CI workflows: `.github/workflows/`.
+- AI declaration: AI được dùng cho analysis, generation, audit assistance, automation và documentation; Human Audit đã được sinh viên xác nhận. Chi tiết: [AI Audit](ai/AI_Audit_Report.md), [Prompt Log](ai/prompt_log.md).
+- Các deliverable/manual evidence còn thiếu được tập trung tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md). Vì diagram, screenshots, GitHub Issues và remote Actions evidence chưa có, đây chưa phải final submission ready.

@@ -195,3 +195,7 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G6 AI Test Generator (2026-12-02)
 
 **STATUS: PARTIAL (technical work COMPLETE).** Đã có algorithm/pseudocode, reusable generic Agent Skill, references/templates và validation design-only với EShop excerpt + synthetic Library API. Sơ đồ bắt buộc do sinh viên tự vẽ chưa tồn tại; không claim video hay execution evidence. Xem [G6 report](g6_ai_test_generator.md).
+
+# Cập nhật G7 Final Audit (2026-12-02)
+
+Audit độc lập đối chiếu đề gốc, G1--G6, ledger và evidence đưa ra **current verified self-assessment 078/100**; potential 093/100 chỉ là estimate sau khi hoàn tất evidence manual. Xem [Final Rubric Audit](FINAL_RUBRIC_AUDIT.md), [AI Critique](AI_Critique.md), [self-assessment](../SELF_ASSESSMENT_REPORT.md), [Git log](../git_log.txt) và [final student actions](../FINAL_STUDENT_ACTIONS.md). Không có claim rằng sơ đồ tự vẽ, screenshot, GitHub Issue hay remote Actions run đã tồn tại.

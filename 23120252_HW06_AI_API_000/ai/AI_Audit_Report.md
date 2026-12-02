@@ -139,6 +139,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** Sơ đồ bắt buộc phải do sinh viên tự vẽ vẫn `PENDING STUDENT-DRAWN`; video chưa tạo và chỉ thực hiện nếu cần. Validation không chứng minh specification conformance hay API execution.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART044 — G7 Final Audit & Pre-submission Documentation
+
+- **Ngày:** 2026-12-02
+- **Input:** Đề HW06 gốc; G1--G6 reports; unified execution ledger; collections, redacted evidence, CI and generator artifacts.
+- **Artifacts:** Final Rubric Audit, AI-assisted critique draft, self-assessment, consolidated student actions, Git log, updated main report/README and rendered PDFs.
+- **Output:** Current verified self-assessment là 078/100; potential 093/100 chỉ là estimate sau manual evidence. PDFs được XeLaTeX render thành công. Không thay đổi SUT, execution results, Human Audit history hay provenance.
+- **Limitations:** Mandatory self-drawn diagram, real console/Issue screenshots, actual remote CI links/screenshots and student review of critique remain pending. Draft ZIP is not claimed submission-ready.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

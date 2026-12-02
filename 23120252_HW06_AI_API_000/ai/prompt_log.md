@@ -1992,3 +1992,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Hoàn thành technical G6: thuật toán/pseudocode, reusable Agent Skill, validation trên EShop excerpt và unseen REST API, tài liệu/audit; không tạo sơ đồ/video giả và không bắt đầu G7.
 - **Kết quả:** Tạo `ai-test-generator/` gồm algorithm/pseudocode, guide để sinh viên tự vẽ diagram, reusable generic `api-test-generation` Skill với references/templates, và harness validation. Hai scenario design-only thực tế tạo 8 candidate cho Login excerpt (1 exploratory) và 8 cho Library REST API (2 exploratory); structure validator PASS. Không gọi HTTP, không thêm execution record và không làm thay Human Audit.
 - **Affected paths:** `ai-test-generator/`, `report/g6_ai_test_generator.md`, `report/G6_MANUAL_ACTIONS.md`, main report, README và audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I044 — Complete G7 final audit, report and pre-submission package
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Audit nghiêm ngặt theo đề gốc, hoàn thiện report/PDF/AI Critique/audit/README/git log/self-assessment/manual actions và tạo draft ZIP, không giả lập evidence còn thiếu.
+- **Kết quả:** Đã đối chiếu rubric, ledger 121 records, G4--G6 artifacts và PDF source; tạo Final Rubric Audit, AI-assisted critique 231 từ để sinh viên review, self-assessment 078/100, manual action list tập trung, Git log và ba PDFs. Manual screenshot, Issue, remote CI and student-drawn diagram vẫn PENDING; pre-submission ZIP được gắn rõ DRAFT.
+- **Affected paths:** final reports, LaTeX/PDF, README, git log, audit records và draft ZIP. **Human review:** PENDING HUMAN REVIEW.

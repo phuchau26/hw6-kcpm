@@ -1,0 +1,10 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\begin{document}
+\chapter*{HW06 -- AI Critique}
+AI hỗ trợ tôi tăng tốc specification analysis, traceability và test design theo EP/BVA, state transition, security và schema. Tuy nhiên, kết quả ban đầu cho thấy AI không phải test oracle: có case gần trùng, assertion có điều kiện và expected result vượt specification. Checkout/Admin có response contract thiếu, state ambiguity và fixture/verification route chưa đủ để quan sát side effect. Nếu chỉ tin HTTP status hoặc số lượng case, các lỗi client-controlled total, cart không clear, normal-user Admin update và canceled-to-delivered transition có thể bị diễn giải sai.
+
+Human Audit là quality gate quyết định: 105 AI records được sinh viên xác nhận, correction tách khỏi baseline, duplicate được cross-map thay vì xóa. Evidence phải gắn với Test Case ID, fixture, target request, assertion và actual result; defect-level observation không thể nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn. Bài học là dùng AI như trợ lý có traceability, còn sinh viên chịu trách nhiệm về requirement, oracle, evidence và quyết định nghiệp vụ.
+
+\vspace{1em}\textit{Bản AI-assisted draft; sinh viên cần review/xác nhận trước khi nộp. Markdown nguồn:} \url{report/AI_Critique.md}.
+\end{document}
