@@ -29,6 +29,10 @@ Passing demonstration commit `2f6d47d` chạy Login collection với fixture run
 
 Hai commits đã được push để trigger GitHub Actions. Tuy nhiên, environment hiện tại không có quyền đọc private Actions runs/logs: REST API unauthenticated trả `404`; `gh run list` không kết nối được proxy/auth. Ngoài ra, official Admin regression cần hai repository secrets chưa thể provision qua quyền hiện có. Vì vậy chưa có actual run URL, conclusion, uploaded artifact reference hoặc screenshot nào được tuyên bố. Các thao tác xác minh chính xác nằm trong [G5 Manual Actions](G5_MANUAL_ACTIONS.md).
 
+## Actual remote verification update (2026-12-02)
+
+Sau khi sinh viên xác thực GitHub CLI, infrastructure defect được xác minh: workflows ban đầu tham chiếu SUT chưa tồn tại trong runner. Commit `ee68069` clone pinned SUT revision `85af3ba` trước khi cài dependencies. Run pass demo [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) tại `ee68069` kết thúc **success**. Run regression [46892087538](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087538) kết thúc **failure** vì `HW06_CI_ADMIN_EMAIL` và `HW06_CI_ADMIN_PASSWORD` đang rỗng; log xác nhận nó chưa chạy assertion suite. Đây không phải failing-test demonstration. Sinh viên phải provision hai secrets và re-run regression để thu assertion-failure URL/artifacts/screenshots thật.
+
 ## Reproduction
 
 1. Configure two GitHub Secrets cho Admin demo account.

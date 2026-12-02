@@ -2006,3 +2006,9 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Tiếp tục closure sau khi sinh viên xác minh repository private/admin/push/no Issues; kiểm tra CLI/network, secrets/CI/Issues, sensitive data và cập nhật manual actions/rubric.
 - **Kết quả:** CLI keyring token vẫn invalid và API bị proxy `127.0.0.1:9` chặn, nên không truy xuất/ghi secrets, Issues hay Actions từ sandbox. Đã đọc workflow, xác nhận names/required secrets, scan current tree không thấy token `ghp_`/`github_pat_`, và cập nhật exact external- PowerShell/browser steps. Không claim remote run, Issue hay screenshot.
 - **Affected paths:** `FINAL_STUDENT_ACTIONS.md`, `report/FINAL_RUBRIC_AUDIT.md`, audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I046 — Remote CI repair and verified GitHub bug publication
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Kết quả:** GitHub CLI remote access xác nhận repo private/Admin. Remote logs chứng minh initial CI failure là missing SUT checkout; commit `ee68069` clone pinned SUT. Passing demo run `46892087410` SUCCESS. Regression `46892087538` still infrastructure failure because two secrets are empty. Six verified, redacted Issues #1--#6 were published; screenshots remain student action.
+- **Affected paths:** CI workflows, G4 bug report, G5/manual actions, audit records. **Human review:** PENDING HUMAN REVIEW.

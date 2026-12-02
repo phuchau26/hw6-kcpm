@@ -156,6 +156,13 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** No secret, Issue, repository visibility, remote run, screenshot or evidence was created/claimed. Current-tree scan found no GitHub token pattern; historical deep scan was blocked by sandbox process limits and is retained as a student public-readiness check.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART046 — Remote CI Infrastructure Repair & Verified Issue Publication
+
+- **Ngày:** 2026-12-02
+- **Evidence:** Actual Actions pass run `46892087410`; regression infrastructure run `46892087538`; GitHub Issues #1--#6.
+- **Output:** CI now clones pinned SUT; pass demo is remotely successful. Regression remains blocked on missing approved Admin secrets and is not claimed as assertion failure. Six redacted defects were published without credentials/JWT/plaintext values.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01
