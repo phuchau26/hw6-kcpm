@@ -21,8 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: eshop-sut/backend/package-lock.json
+      - name: Clone pinned EShop SUT revision
+        run: |
+          git clone https://github.com/ttbhanh/eshop-sut.git eshop-sut
+          git -C eshop-sut checkout 85af3ba875c88283615e22cb108f13e2fccaf0e9
       - name: Install SUT and test dependencies
         working-directory: eshop-sut/backend
         run: npm ci
