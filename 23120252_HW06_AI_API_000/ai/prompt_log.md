@@ -1971,3 +1971,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Data-driven pipeline, remaining Login/Checkout/Admin execution, unified validated ledger and truthful closure.
 - **Kết quả:** Added Checkout/Admin fixture runner and executed 37 real requests; generated API ledgers and a unified ledger of 121 unique IDs. Automated coverage remains incomplete: 74 IDs are explicitly NOT RUN, not claimed complete.
 - **Affected paths:** execution runner/evidence/ledgers/unified report and audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I041 — Close G4: execute all remaining test cases
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Thực thi toàn bộ backlog khả thi từ `d55213d`, đối soát 121 records, giữ duplicate/cross-map, tạo Newman evidence cho ba API và không tạo evidence giả.
+- **Kết quả:** Chạy `G4-CLOSE-BACKLOG-001` với 387 HTTP requests thật; 74 record backlog được đối soát theo từng ID. Ledger cuối: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED, 0 NOT RUN. Chạy Newman final cho Login/Checkout/Admin và lưu JSON/HTML/console đã redact. Không sửa SUT, không lưu credentials/JWT.
+- **Affected paths:** `test-execution/g4/scripts/close_remaining_backlog.js`, evidence/ledgers, `report/g4_closure_execution.md`, `report/main_report.md`, audit records. **Human review:** PENDING HUMAN REVIEW.

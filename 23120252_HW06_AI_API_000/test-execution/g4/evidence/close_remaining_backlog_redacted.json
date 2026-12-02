@@ -1,0 +1,1428 @@
+{
+  "run_id": "G4-CLOSE-BACKLOG-001",
+  "started_at": "2026-12-02T12:23:55.520Z",
+  "finished_at": "2026-12-02T12:24:58.690Z",
+  "request_count": 387,
+  "results": [
+    {
+      "test_case_id": "L-ST-01",
+      "execution_status": "PASS",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R3",
+          "R4"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R3",
+        "R4"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-02",
+      "execution_status": "PASS",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R7",
+        "R8"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-03",
+      "execution_status": "FAIL",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R11",
+          "R12",
+          "R13"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R16",
+          "R17",
+          "R18",
+          "R19"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R16",
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-06",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Post-lockout wrong-credential behavior is observation only",
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R22",
+          "R23",
+          "R24",
+          "R25"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-08",
+      "execution_status": "PASS",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R28",
+          "R29"
+        ]
+      },
+      "oracle_kind": "partial",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R28",
+        "R29"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-ST-09",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Valid-login sequence returns usable token",
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R32",
+          "R33",
+          "R34",
+          "R35"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-SEC-07",
+      "execution_status": "FAIL",
+      "assertion": "Login response must not disclose plaintext password",
+      "actual_result": {
+        "status": 200,
+        "plaintext_present": true,
+        "request_ids": [
+          "R38"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R38"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-HUM-01",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Concurrent failed-login timing is recorded without a concurrency policy oracle",
+      "actual_result": {
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "request_ids": [
+          "R43",
+          "R43",
+          "R43"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R43",
+        "R43",
+        "R43"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-HUM-02",
+      "execution_status": "PASS",
+      "assertion": "Valid credentials yield JWT",
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R46"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R46"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-HUM-04",
+      "execution_status": "PASS",
+      "assertion": "Issued JWT is usable on protected endpoint",
+      "actual_result": {
+        "login": 200,
+        "protected": 200,
+        "request_ids": [
+          "R49",
+          "R50"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R49",
+        "R50"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "L-HUM-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Lockout duration policy observation",
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R53",
+          "R54",
+          "R55",
+          "R56"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R53",
+        "R54",
+        "R55",
+        "R56"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-02",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R59"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R59"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-04",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R62"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R62"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-07",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R65"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R65"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-08",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R68"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R68"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-09",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R71"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R71"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-10",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R74"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R74"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-11",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R77"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R77"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-12",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R80"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R80"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-13",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R83"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R83"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-14",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Input-validation outcome is not fully specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R86"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R86"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-01",
+      "execution_status": "FAIL",
+      "assertion": "FR-08 cart clears after observed successful checkout",
+      "actual_result": {
+        "cart_length": 1,
+        "request_ids": [
+          "R91"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R91"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-02",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Order/retry/empty-cart representation has no definitive contract",
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R95",
+          "R96"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R95",
+        "R96"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-03",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Order/retry/empty-cart representation has no definitive contract",
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R99",
+          "R100"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R99",
+        "R100"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-04",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Order/retry/empty-cart representation has no definitive contract",
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R104",
+          "R105"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R104",
+        "R105"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Order/retry/empty-cart representation has no definitive contract",
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R109",
+          "R110"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R109",
+        "R110"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-06",
+      "execution_status": "PASS",
+      "assertion": "FR-08 forbids unauthenticated checkout",
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R114"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R114"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-ST-07",
+      "execution_status": "FAIL",
+      "assertion": "FR-08 accepted total must be server-derived",
+      "actual_result": {
+        "checkout": 200,
+        "accepted_total": 1,
+        "request_ids": [
+          "R118",
+          "R119"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R118",
+        "R119"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-01",
+      "execution_status": "PASS",
+      "assertion": "SEC-02: invalid authentication cannot checkout",
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R120"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R120"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-02",
+      "execution_status": "PASS",
+      "assertion": "SEC-02: invalid authentication cannot checkout",
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R121"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R121"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-04",
+      "execution_status": "PASS",
+      "assertion": "SEC-02: invalid authentication cannot checkout",
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R122"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R122"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R126"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R126"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-06",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R130"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R130"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-08",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R134"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R134"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-09",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R138"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R138"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-REM-01",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R142"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R142"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-REM-04",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R146"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R146"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-HUM-01",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R150"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R150"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-HUM-02",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R154"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R154"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-HUM-04",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R158"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R158"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-HUM-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Risk/representation observation; no additional normative oracle",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R162"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R162"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-07",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Duplicate-key parser behavior is not specified",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R166"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R166"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-REM-05",
+      "execution_status": "FAIL",
+      "assertion": "Malformed request must not prevent subsequent valid checkout/cart-clear",
+      "actual_result": {
+        "bad": 400,
+        "good": 200,
+        "cart_length": 1,
+        "request_ids": [
+          "R170",
+          "R171",
+          "R172"
+        ]
+      },
+      "oracle_kind": "partial",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R170",
+        "R171",
+        "R172"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "C-HUM-06",
+      "execution_status": "FAIL",
+      "assertion": "Unauthorized checkout has no cart effect; subsequent authorized checkout clears cart",
+      "actual_result": {
+        "bad": 403,
+        "good": 200,
+        "before": 1,
+        "mid": 1,
+        "after": 1,
+        "request_ids": [
+          "R176",
+          "R177",
+          "R178",
+          "R179",
+          "R180"
+        ]
+      },
+      "oracle_kind": "partial",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R176",
+        "R177",
+        "R178",
+        "R179",
+        "R180"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-01",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R186",
+          "R187"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R186",
+        "R187"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-02",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R193",
+          "R194"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R193",
+        "R194"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-04",
+      "execution_status": "PASS",
+      "assertion": "Invalid transition must not mutate source state",
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R200",
+          "R201"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R200",
+        "R201"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-10",
+      "execution_status": "PASS",
+      "assertion": "Invalid authentication cannot update admin order",
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R207"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R207"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-02",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R213",
+          "R214"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R213",
+        "R214"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-03",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "shipping",
+        "request_ids": [
+          "R221",
+          "R222"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R221",
+        "R222"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-04",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R229",
+          "R230"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R229",
+        "R230"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-05",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "delivered",
+        "request_ids": [
+          "R238",
+          "R239"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R238",
+        "R239"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-06",
+      "execution_status": "PASS",
+      "assertion": "Specified Admin transition reaches target",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R245",
+          "R246"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R245",
+        "R246"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-07",
+      "execution_status": "PASS",
+      "assertion": "Invalid transition must not mutate source state",
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R252",
+          "R253"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R252",
+        "R253"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-08",
+      "execution_status": "PASS",
+      "assertion": "Invalid transition must not mutate source state",
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R260",
+          "R261"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R260",
+        "R261"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-09",
+      "execution_status": "PASS",
+      "assertion": "Invalid transition must not mutate source state",
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "shipping",
+        "request_ids": [
+          "R269",
+          "R270"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R269",
+        "R270"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-11",
+      "execution_status": "FAIL",
+      "assertion": "Invalid transition must not mutate source state",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "delivered",
+        "request_ids": [
+          "R277",
+          "R278"
+        ]
+      },
+      "oracle_kind": "specified",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R277",
+        "R278"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-12",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Same-state/replay semantics are unspecified",
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R284",
+          "R285"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R284",
+        "R285"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-14",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Same-state/replay semantics are unspecified",
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R291",
+          "R292"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R291",
+        "R292"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-01",
+      "execution_status": "PASS",
+      "assertion": "SEC-02 rejects unauthenticated/invalid token",
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R298"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R298"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-04",
+      "execution_status": "PASS",
+      "assertion": "SEC-02 rejects unauthenticated/invalid token",
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R304"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R304"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-02",
+      "execution_status": "FAIL",
+      "assertion": "SEC-03 normal-user token cannot mutate admin order",
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R310"
+        ]
+      },
+      "oracle_kind": "security invariant",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R310"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R316",
+          "R317"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R316",
+        "R317"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-06",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R323",
+          "R324"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R323",
+        "R324"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-REM-01",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R330",
+          "R331"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R330",
+        "R331"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-REM-02",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R337",
+          "R338"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R337",
+        "R338"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-REM-03",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R344",
+          "R345"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R344",
+        "R345"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-REM-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R351",
+          "R352"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R351",
+        "R352"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-HUM-01",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R358",
+          "R359"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R358",
+        "R359"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-HUM-02",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R365",
+          "R366"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R365",
+        "R366"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-HUM-03",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R372",
+          "R373"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R372",
+        "R373"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-HUM-04",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R379",
+          "R380"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R379",
+        "R380"
+      ],
+      "student_id_header_verified": true
+    },
+    {
+      "test_case_id": "O-HUM-05",
+      "execution_status": "EXPLORATORY OBSERVATION",
+      "assertion": "Supplementary/security representation observation without an additional specified oracle",
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R386",
+          "R387"
+        ]
+      },
+      "oracle_kind": "exploratory",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "target_request_ids": [
+        "R386",
+        "R387"
+      ],
+      "student_id_header_verified": true
+    }
+  ]
+}

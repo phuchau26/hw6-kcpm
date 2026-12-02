@@ -184,3 +184,6 @@ Coverage mới gồm Login timing boundary, Checkout metamorphic/robustness/reco
 # Cập nhật G4 Execution Recovery
 
 **STATUS: PARTIAL.** Review traceability phát hiện các số 24 PASS/14 FAIL trước đó là coverage-condition cross-map từ 25 check groups, chưa đủ để là execution verdict độc lập cho 38 inventory records. Báo cáo recovery rút lại cách diễn giải này, giữ nguyên evidence và tách defect-level findings khỏi record-level disposition. G4 chưa thể PASS vì chưa có ledger 121 hàng với từng Test Case ID, run, request, assertion và evidence riêng. Xem [G4 Execution Recovery](g4_execution_recovery.md) và [G4 Manual Actions](G4_MANUAL_ACTIONS.md).
+# Cập nhật G4 Closure (2026-12-02)
+
+Đã thực thi và đối soát đủ 121 record: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED và 0 NOT RUN. Chi tiết evidence và giới hạn ở [G4 Closure](g4_closure_execution.md). Trạng thái tổng thể G4 vẫn PARTIAL vì `C-HUM-03` và các tác vụ manual còn lại.

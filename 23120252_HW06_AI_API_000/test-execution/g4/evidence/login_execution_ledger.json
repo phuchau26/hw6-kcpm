@@ -284,35 +284,84 @@
     {
       "test_case_id": "L-ST-01",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R3, R4",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R3",
+          "R4"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-02",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R7, R8",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-03",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R11, R12, R13",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R11",
+          "R12",
+          "R13"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-04",
@@ -336,24 +385,60 @@
     {
       "test_case_id": "L-ST-05",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R16, R17, R18, R19",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R16",
+          "R17",
+          "R18",
+          "R19"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-06",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R22, R23, R24, R25",
+      "assertions": [
+        {
+          "assertion": "Post-lockout wrong-credential behavior is observation only",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R22",
+          "R23",
+          "R24",
+          "R25"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-07",
@@ -376,24 +461,58 @@
     {
       "test_case_id": "L-ST-08",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R28, R29",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R28",
+          "R29"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-08]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-ST-09",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R32, R33, R34, R35",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R32",
+          "R33",
+          "R34",
+          "R35"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-09]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-SEC-01",
@@ -510,13 +629,28 @@
     {
       "test_case_id": "L-SEC-07",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R38",
+      "assertions": [
+        {
+          "assertion": "Login response must not disclose plaintext password",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "plaintext_present": true,
+        "request_ids": [
+          "R38"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-SEC-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-SEC-08",
@@ -541,21 +675,15 @@
     {
       "test_case_id": "L-SCH-01",
       "source": "AI-generated",
-      "run_id": "G4.3-LOGIN-AUX-002",
-      "target_request": "L-SCH-01",
-      "assertions": [
-        {
-          "expected": "Duplicate-key raw-body characterization",
-          "pass": true
-        }
-      ],
-      "actual_result": {
-        "status": 401,
-        "token": false
-      },
-      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
-      "final_execution_status": "EXPLORATORY OBSERVATION",
-      "remaining_limitations": "See oracle classification in original/corrected design."
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "DUPLICATE/CROSS-MAPPED",
+      "remaining_limitations": "Confirmed G3 duplicate; execution is cross-mapped to L-EPBVA-01 and is not independently counted.",
+      "canonical_test_case_id": "L-EPBVA-01",
+      "evidence_locator": null
     },
     {
       "test_case_id": "L-SCH-02",
@@ -622,24 +750,59 @@
     {
       "test_case_id": "L-HUM-01",
       "source": "Human Extension",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R43, R43, R43",
+      "assertions": [
+        {
+          "assertion": "Concurrent failed-login timing is recorded without a concurrency policy oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "request_ids": [
+          "R43",
+          "R43",
+          "R43"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-HUM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-HUM-02",
       "source": "Human Extension",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R46",
+      "assertions": [
+        {
+          "assertion": "Valid credentials yield JWT",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R46"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-HUM-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-HUM-03",
@@ -675,24 +838,64 @@
     {
       "test_case_id": "L-HUM-04",
       "source": "Human Extension",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R49, R50",
+      "assertions": [
+        {
+          "assertion": "Issued JWT is usable on protected endpoint",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "login": 200,
+        "protected": 200,
+        "request_ids": [
+          "R49",
+          "R50"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-HUM-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     },
     {
       "test_case_id": "L-HUM-05",
       "source": "Human Extension",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R53, R54, R55, R56",
+      "assertions": [
+        {
+          "assertion": "Lockout duration policy observation",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R53",
+          "R54",
+          "R55",
+          "R56"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-HUM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
     }
-  ]
+  ],
+  "statistics": {
+    "PASS": 27,
+    "FAIL": 5,
+    "EXPLORATORY OBSERVATION": 7,
+    "DUPLICATE/CROSS-MAPPED": 1
+  },
+  "last_reconciled_at": "2026-12-02T12:24:58.690Z"
 }

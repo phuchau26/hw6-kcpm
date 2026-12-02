@@ -112,6 +112,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Evidence:** 37 actual requests and 18 per-ID results; unified count validated at 121 unique IDs. PASS/FAIL remains evidence-linked only.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART041 — G4 Backlog Execution Closure
+
+- **Ngày:** 2026-12-02
+- **Input:** `HW06-I041`; baseline `d55213d`; SUT `85af3ba` on localhost.
+- **Artifacts:** per-ID close-out runner, redacted execution evidence, three reconciled API ledgers, unified 121-record ledger, final Newman JSON/HTML/console reports, G4 closure and main-report update.
+- **Output:** 387 real HTTP requests reconciled the 74 former NOT RUN records. Final ledger is 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED and 0 NOT RUN. `L-SCH-01` and `C-REM-03` follow the confirmed cross-map disposition.
+- **Controls:** Every generated request sent `X-Student-Id: 23120252`; raw Newman reports were redacted before retention; no SUT source was changed. Exploratory and blocked records are not reported as PASS.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01
