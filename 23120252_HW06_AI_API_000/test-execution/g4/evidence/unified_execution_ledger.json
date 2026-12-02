@@ -1,0 +1,1555 @@
+{
+  "ledger_id": "G4-UNIFIED-001",
+  "inventory_count": 121,
+  "statistics": {
+    "BLOCKED": 1,
+    "EXPLORATORY OBSERVATION": 5,
+    "FAIL": 7,
+    "NOT RUN": 74,
+    "PASS": 34
+  },
+  "records": [
+    {
+      "test_case_id": "L-EPBVA-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-01 â€” Valid credentials",
+      "assertions": [
+        {
+          "assertion": "FR-02 token is present for successful authentication",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Response contains user information",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-02 â€” Invalid email format",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-03 â€” Email omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-04 â€” Empty email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-05",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-05 â€” Null email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-06",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-06 â€” Numeric email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-07",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-07 â€” Password omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-08 â€” Empty password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-09",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-09 â€” Null password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-10",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-10 â€” Numeric password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-11",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-11",
+      "assertions": [
+        {
+          "expected": "FR-02: fewer than 3 failures remains available",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_one_failure": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-12",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-12",
+      "assertions": [
+        {
+          "expected": "FR-02: lock starts at 3 consecutive failures",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "after_two_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-13",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-13",
+      "assertions": [
+        {
+          "expected": "Account is locked at threshold; response contract unspecified",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_three_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-14",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-14 â€” Wrong password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-ST-01",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-02",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-03",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-04",
+      "assertions": [
+        {
+          "expected": "FR-02 expiry behavior",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-ST-05",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-06",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-07",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-07",
+      "assertions": [
+        {
+          "expected": "Failed attempts are isolated per account",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "other_account_status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-ST-08",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-09",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-01 â€” SQL-injection-shaped email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SEC-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-02",
+      "assertions": [
+        {
+          "expected": "Injection-shaped password does not authenticate",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 401,
+        "token": false
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-03",
+      "assertions": [
+        {
+          "expected": "Account-enumeration characterization only",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "unknown_error": "Invalid email or password",
+        "wrong_error": "Invalid email or password"
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-04",
+      "assertions": [
+        {
+          "expected": "FR-02 token usable on protected API",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-05",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-05",
+      "assertions": [
+        {
+          "expected": "Tampered token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-06",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-06",
+      "assertions": [
+        {
+          "expected": "Malformed token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-07",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-08 â€” Credential-like property does not bypass authentication",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SCH-01",
+      "assertions": [
+        {
+          "expected": "Duplicate-key raw-body characterization",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 401,
+        "token": false
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SCH-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SCH-02 â€” Success response token type",
+      "assertions": [
+        {
+          "assertion": "Token is present before type assertion",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Specified token is a non-empty string",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SCH-03",
+      "assertions": [
+        {
+          "expected": "Success response contains user information",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "user_present": true
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-REM-01",
+      "source": "AI-generated remediation",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-REM-01",
+      "assertions": [
+        {
+          "expected": "FR-02: 30-second temporary lockout",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-HUM-01",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-02",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-03",
+      "source": "Human Extension",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-HUM-03",
+      "assertions": [
+        {
+          "expected": "Concurrent behavior observation",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "request_ids": [
+          1,
+          2,
+          3
+        ],
+        "start_ms": 1796173183039,
+        "end_ms": 1796173183044,
+        "overlap_ms": 5,
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "followup": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-HUM-04",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-05",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "C-EPBVA-01",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Empty-cart behavior observed; no formal status oracle",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "SEC-02: unauthenticated checkout not accepted",
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-05",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 server-derived total",
+      "actual_result": {
+        "accepted_total": 1,
+        "cart_total": 100
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-06",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 cart clear",
+      "actual_result": {
+        "cart_length": 1
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-08",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-09",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-10",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-11",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-12",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-13",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-14",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Cross-account cart isolation",
+      "actual_result": {
+        "cart_B_unchanged": true
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-SEC-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-08",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-09",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-02",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Malformed body cannot checkout",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-REM-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Duplicate key characterization; cross-mapped",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-REM-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "BLOCKED",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-EPBVA-01",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-EPBVA-02",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-EPBVA-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Nonexistent order not mutation",
+      "actual_result": {
+        "status": 404
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-04",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-EPBVA-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-06",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-07",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-08",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-09",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-10",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 valid lifecycle",
+      "actual_result": {
+        "pending_confirmed": 200,
+        "confirmed_shipping": 200,
+        "shipping_delivered": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-02",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-03",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-04",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-05",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-06",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-07",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-08",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-09",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-10",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 terminal delivered cannot transition",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-11",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-12",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-ST-13",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 canceled terminal",
+      "actual_result": {
+        "cancel": 200,
+        "revive": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-14",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-SEC-01",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-SEC-02",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-SEC-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-12 Admin role required",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-SEC-04",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-SEC-05",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-SEC-06",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-REM-01",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-REM-02",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-REM-03",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-REM-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Malformed body cannot mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-REM-05",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-HUM-01",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-HUM-02",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-HUM-03",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-HUM-04",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "O-HUM-05",
+      "api": "Admin Order Status",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    }
+  ]
+}

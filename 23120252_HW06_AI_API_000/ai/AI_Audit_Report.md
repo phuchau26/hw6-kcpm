@@ -105,6 +105,13 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Evidence:** 36 real requests; independent threshold and 31,010-ms expiry measurements. `L-EPBVA-12`, `L-REM-01`, `L-ST-04` failed their FR-02 assertions; exploratory records remain non-PASS.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART040 — G4 Checkout/Admin Auxiliary Execution & Unified Ledger
+
+- **Ngày:** 2026-12-02
+- **Artifacts:** checkout/admin runner, redacted evidence, Checkout/Admin ledgers and unified 121-record ledger.
+- **Evidence:** 37 actual requests and 18 per-ID results; unified count validated at 121 unique IDs. PASS/FAIL remains evidence-linked only.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

@@ -1,0 +1,190 @@
+{
+  "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+  "requests": 37,
+  "results": [
+    {
+      "test_case_id": "C-EPBVA-01",
+      "pass": true,
+      "actual": {
+        "status": 200
+      },
+      "expected": "Empty-cart behavior observed; no formal status oracle",
+      "kind": "exploratory",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-03",
+      "pass": true,
+      "actual": {
+        "status": 403
+      },
+      "expected": "SEC-02: unauthenticated checkout not accepted",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-05",
+      "pass": false,
+      "actual": {
+        "accepted_total": 1,
+        "cart_total": 100
+      },
+      "expected": "FR-08 server-derived total",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-EPBVA-06",
+      "pass": false,
+      "actual": {
+        "cart_length": 1
+      },
+      "expected": "FR-08 cart clear",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-SEC-03",
+      "pass": true,
+      "actual": {
+        "cart_B_unchanged": true
+      },
+      "expected": "Cross-account cart isolation",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-REM-02",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Malformed body cannot checkout",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "C-REM-03",
+      "pass": true,
+      "actual": {
+        "status": 200
+      },
+      "expected": "Duplicate key characterization; cross-mapped",
+      "kind": "exploratory",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-SEC-03",
+      "pass": false,
+      "actual": {
+        "status": 200
+      },
+      "expected": "FR-12 Admin role required",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-03",
+      "pass": true,
+      "actual": {
+        "status": 404
+      },
+      "expected": "Nonexistent order not mutation",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-01",
+      "pass": true,
+      "actual": {
+        "pending_confirmed": 200,
+        "confirmed_shipping": 200,
+        "shipping_delivered": 200
+      },
+      "expected": "FR-10 valid lifecycle",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-10",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "FR-10 terminal delivered cannot transition",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-ST-13",
+      "pass": false,
+      "actual": {
+        "cancel": 200,
+        "revive": 200
+      },
+      "expected": "FR-10 canceled terminal",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-05",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Invalid/missing status must not mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-06",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Invalid/missing status must not mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-07",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Invalid/missing status must not mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-08",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Invalid/missing status must not mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-EPBVA-09",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Invalid/missing status must not mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    },
+    {
+      "test_case_id": "O-REM-04",
+      "pass": true,
+      "actual": {
+        "status": 400
+      },
+      "expected": "Malformed body cannot mutate order",
+      "kind": "assertion",
+      "header_verified": true
+    }
+  ]
+}

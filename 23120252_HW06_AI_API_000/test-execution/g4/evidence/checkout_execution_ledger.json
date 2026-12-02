@@ -1,0 +1,431 @@
+{
+  "api": "Checkout",
+  "inventory_count": 41,
+  "records": [
+    {
+      "test_case_id": "C-EPBVA-01",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Empty-cart behavior observed; no formal status oracle",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "SEC-02: unauthenticated checkout not accepted",
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-05",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 server-derived total",
+      "actual_result": {
+        "accepted_total": 1,
+        "cart_total": 100
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-06",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 cart clear",
+      "actual_result": {
+        "cart_length": 1
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-08",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-09",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-10",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-11",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-12",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-13",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-EPBVA-14",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-ST-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Cross-account cart isolation",
+      "actual_result": {
+        "cart_B_unchanged": true
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-SEC-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-07",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-08",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-SEC-09",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-02",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Malformed body cannot checkout",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-REM-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Duplicate key characterization; cross-mapped",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-REM-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-REM-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-01",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-02",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "BLOCKED",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-04",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-05",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-06",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    }
+  ]
+}

@@ -1964,3 +1964,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Hoàn thành tối đa G4 với actual automation, per-ID evidence, redaction và truthful disposition.
 - **Kết quả:** Chạy thêm Login state/timing/security/concurrency auxiliary run 36 requests; update 40-record ledger bằng per-ID evidence. Không suy diễn các case còn lại từ cross-map.
 - **Affected paths:** Login auxiliary runner/evidence/ledger/report and audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I040 — Finish G4 completely
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Data-driven pipeline, remaining Login/Checkout/Admin execution, unified validated ledger and truthful closure.
+- **Kết quả:** Added Checkout/Admin fixture runner and executed 37 real requests; generated API ledgers and a unified ledger of 121 unique IDs. Automated coverage remains incomplete: 74 IDs are explicitly NOT RUN, not claimed complete.
+- **Affected paths:** execution runner/evidence/ledgers/unified report and audit records. **Human review:** PENDING HUMAN REVIEW.
