@@ -82,6 +82,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** No SUT change, no execution result invented, no Human Audit verdict changed. GitHub authentication remains an explicit blocker.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART037 — G4.3 Login Newman Implementation & Ledger
+
+- **Ngày:** 2026-12-02
+- **Artifacts:** Login Postman collection/generator, redacted Newman JSON/HTML/console evidence, 40-record machine-readable Login ledger, G4.3 report.
+- **Evidence:** 15 real Newman requests, 17 passing assertions, Student-ID header present in 15/15 actual request metadata. Raw reporter output was redacted then deleted.
+- **Limitations:** Only 15 records have direct per-case PASS evidence; a concurrent observation is exploratory and remaining 24 records are explicitly NOT RUN, not inferred from prior cross-maps.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

@@ -1943,3 +1943,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Hoàn thành tối đa G4 tồn đọng, lập queue 77 records, mở rộng Newman, đối soát traceability PASS/FAIL, issue/screenshot/manual actions và closure không fake evidence.
 - **Kết quả:** Rà soát phát hiện số inventory PASS/FAIL trước đó là cross-map từ check groups, không đủ bằng chứng cho verdict theo từng Test Case ID. Đã tạo recovery report và single manual-actions checklist; raw evidence/confirmed defects được giữ. G4 tiếp tục PARTIAL vì 121-row per-record ledger/Newman-compatible implementation đầy đủ chưa tồn tại và GitHub token invalid.
 - **Affected paths:** G4 recovery/manual reports, main report, AI audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I037 — G4.3 Complete Login API Implementation & Execution
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Implement/execute Login scope only, Newman suite, fixtures/timing/concurrency, per-ID ledger/evidence, no SUT change.
+- **Kết quả:** Implemented Login collection and ran 15 requests/17 passing assertions; generated redacted JSON/HTML/console and a 40-record ledger. Only directly evidenced IDs are PASS; combined prior state/timing evidence was not used to inflate per-case completion.
+- **Affected paths:** Login collection/generator/evidence/ledger/report and audit records. **Human review:** PENDING HUMAN REVIEW.

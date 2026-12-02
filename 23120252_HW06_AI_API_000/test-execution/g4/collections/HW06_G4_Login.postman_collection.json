@@ -1,0 +1,462 @@
+{
+  "info": {
+    "name": "HW06 G4 — Login API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id',value:pm.environment.get('student_id')});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "EP, security invariant and schema",
+      "item": [
+        {
+          "name": "L-EPBVA-01 — Valid credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b=pm.response.json();",
+                  "pm.test('FR-02 token is present for successful authentication',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                  "pm.test('Response contains user information',()=>pm.expect(b.user).to.exist);",
+                  "pm.environment.set('login_token',b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-02 — Invalid email format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"invalid-email\",\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-03 — Email omitted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-04 — Empty email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"\",\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-05 — Null email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":null,\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-06 — Numeric email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":123,\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-07 — Password omitted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-08 — Empty password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":\"\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-09 — Null password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":null}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-10 — Numeric password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":123}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-EPBVA-14 — Wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":\"Wrong!1\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-SEC-01 — SQL-injection-shaped email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"' OR '1'='1\",\"password\":\"x\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-SEC-02 — Additional JSON property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":\"x\",\"role\":\"admin\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-SEC-08 — Credential-like property does not bypass authentication",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hw06-login-unknown@example.test\",\"password\":\"x\",\"token\":\"forged\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b={}; try { b=pm.response.json(); } catch(e) {}",
+                  "pm.test('Authentication invariant: request must not yield usable token',()=>pm.expect(b.token).to.not.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L-SCH-02 — Success response token type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b=pm.response.json();",
+                  "pm.test('Token is present before type assertion',()=>pm.expect(b).to.have.property('token'));",
+                  "pm.test('Specified token is a non-empty string',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

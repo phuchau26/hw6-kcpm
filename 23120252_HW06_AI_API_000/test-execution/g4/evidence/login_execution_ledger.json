@@ -1,0 +1,591 @@
+{
+  "ledger_id": "G4.3-LOGIN-EXECUTION-LEDGER-001",
+  "inventory_count": 40,
+  "records": [
+    {
+      "test_case_id": "L-EPBVA-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-01 — Valid credentials",
+      "assertions": [
+        {
+          "assertion": "FR-02 token is present for successful authentication",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Response contains user information",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-02 — Invalid email format",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-03 — Email omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-04 — Empty email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-05",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-05 — Null email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-06",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-06 — Numeric email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-07",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-07 — Password omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-08 — Empty password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-09",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-09 — Null password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-10",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-10 — Numeric password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-11",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Prior targeted check combined two failures; it did not establish this case exact n=1 precondition."
+    },
+    {
+      "test_case_id": "L-EPBVA-12",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-EPBVA-13",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-EPBVA-14",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-14 — Wrong password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-ST-01",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-02",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-03",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-04",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-05",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-06",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-07",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-08",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-ST-09",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-01 — SQL-injection-shaped email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SEC-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-02 — Additional JSON property",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SEC-03",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-04",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-05",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-06",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-07",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SEC-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-08 — Credential-like property does not bypass authentication",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-01",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-SCH-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SCH-02 — Success response token type",
+      "assertions": [
+        {
+          "assertion": "Token is present before type assertion",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Specified token is a non-empty string",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-03",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-REM-01",
+      "source": "AI-generated remediation",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Prior 31-second probe cross-mapped several cases but did not execute corrected case independently."
+    },
+    {
+      "test_case_id": "L-HUM-01",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-02",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-03",
+      "source": "Human Extension",
+      "run_id": "G4-TARGETED-LOGIN-CONCURRENCY-001",
+      "target_request": "parallel failed logins",
+      "assertions": [],
+      "actual_result": "Recorded only as concurrent observation; no per-case final-state assertion.",
+      "evidence": "test-execution/g4/evidence/targeted_regression_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "Corrected case-specific fixture/final-state assertion not implemented."
+    },
+    {
+      "test_case_id": "L-HUM-04",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    },
+    {
+      "test_case_id": "L-HUM-05",
+      "source": "Human Extension",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "NOT RUN",
+      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+    }
+  ]
+}
