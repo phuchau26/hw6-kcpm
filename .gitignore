@@ -47,3 +47,6 @@ pnpm-debug.log*
 
 # Upstream SUT checkout: retained locally as its own Git repository, not as a gitlink
 eshop-sut/
+
+# Local pre-submission archives are intentionally not versioned
+submission-drafts/
