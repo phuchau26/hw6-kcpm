@@ -1,0 +1,40 @@
+{
+  "run_id": "G4-ADMIN-NEWMAN-001",
+  "executions": [
+    {
+      "request_name": "Setup User Login",
+      "status": 200,
+      "student_header": true,
+      "assertions": []
+    },
+    {
+      "request_name": "Setup Admin Login",
+      "status": 200,
+      "student_header": true,
+      "assertions": []
+    },
+    {
+      "request_name": "O-SEC-03 \u00e2\u20ac\u201d Normal user prohibited",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "FR-12 normal user prohibited",
+          "error": "expected 200 to not deeply equal 200"
+        }
+      ]
+    },
+    {
+      "request_name": "O-EPBVA-03 \u00e2\u20ac\u201d Nonexistent ID",
+      "status": 404,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "nonexistent order not mutation",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "failures": 1
+}

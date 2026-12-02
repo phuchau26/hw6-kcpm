@@ -90,6 +90,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** Only 15 records have direct per-case PASS evidence; a concurrent observation is exploratory and remaining 24 records are explicitly NOT RUN, not inferred from prior cross-maps.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART038 — G4 Checkout/Admin Newman Expansion
+
+- **Ngày:** 2026-12-02
+- **Artifacts:** Checkout/Admin Postman collections, redacted Newman JSON evidence and execution report.
+- **Evidence:** Checkout 6 requests (6/6 Student-ID headers; 3 passing and 2 failing assertions); Admin 4 requests (4/4 headers; 1 passing and 1 failing assertion).
+- **Controls:** Failures remain SUT findings; unimplemented cases are not cross-mapped to PASS/FAIL. No SUT source or secret artifact changed.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

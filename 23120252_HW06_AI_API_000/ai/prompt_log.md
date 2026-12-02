@@ -1950,3 +1950,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Implement/execute Login scope only, Newman suite, fixtures/timing/concurrency, per-ID ledger/evidence, no SUT change.
 - **Kết quả:** Implemented Login collection and ran 15 requests/17 passing assertions; generated redacted JSON/HTML/console and a 40-record ledger. Only directly evidenced IDs are PASS; combined prior state/timing evidence was not used to inflate per-case completion.
 - **Affected paths:** Login collection/generator/evidence/ledger/report and audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I038 — Remaining G4 execution mission
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Complete all remaining G4 implementation/execution across three APIs without fake evidence.
+- **Kết quả:** Expanded Newman with real Checkout/Admin collections and executed isolated runs. Direct SUT findings were preserved; full 121 per-case closure remains incomplete and is not claimed.
+- **Affected paths:** Checkout/Admin collections, redacted evidence, remaining-execution report, audit records. **Human review:** PENDING HUMAN REVIEW.
