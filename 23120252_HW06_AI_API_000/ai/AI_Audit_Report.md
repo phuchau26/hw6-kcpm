@@ -98,6 +98,13 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** Failures remain SUT findings; unimplemented cases are not cross-mapped to PASS/FAIL. No SUT source or secret artifact changed.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART039 — G4 Login State/Timing/Concurrency Execution
+
+- **Ngày:** 2026-12-02
+- **Artifacts:** auxiliary Login runner, redacted per-ID evidence, updated Login ledger/report.
+- **Evidence:** 36 real requests; independent threshold and 31,010-ms expiry measurements. `L-EPBVA-12`, `L-REM-01`, `L-ST-04` failed their FR-02 assertions; exploratory records remain non-PASS.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

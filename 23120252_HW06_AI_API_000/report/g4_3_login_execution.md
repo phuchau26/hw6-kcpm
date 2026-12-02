@@ -28,3 +28,15 @@ Files:
 The auxiliary timing/concurrency evidence from `targeted_regression_redacted.json` remains preserved but is not used to promote individual state/timing IDs in this ledger, because its combined setup did not satisfy every corrected per-case precondition. This is why G4.3 remains PARTIAL rather than claiming 40 completed tests.
 
 No SUT source was modified; JSON/HTML were redacted before storage and raw reports deleted.
+
+## Auxiliary state, timing and concurrency run
+
+`G4.3-LOGIN-AUX-002` executed 36 real requests with `X-Student-Id` header metadata for every wrapper request. It added individual evidence for 14 IDs. Ledger disposition is now **22 PASS, 3 FAIL, 3 EXPLORATORY OBSERVATION, 12 NOT RUN**.
+
+- `L-EPBVA-11` passes: one failed attempt still permitted valid login.
+- `L-EPBVA-12` fails: after two failures, valid login returned 403 although FR-02 locks at three consecutive failures.
+- `L-REM-01` and `L-ST-04` fail independently: after measured 31,010 ms, valid login still returned 403 rather than recovering from the specified 30-second temporary lock.
+- `L-ST-07`, token usability/malformed/tampered checks and injection-shaped password check have direct results.
+- Enumeration, duplicate-key and true parallel request runs are retained as exploratory observations, not PASS.
+
+Evidence: `test-execution/g4/evidence/login_remaining_aux_redacted.json`.

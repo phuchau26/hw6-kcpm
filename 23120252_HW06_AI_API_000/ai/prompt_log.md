@@ -1957,3 +1957,10 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Yêu cầu:** Complete all remaining G4 implementation/execution across three APIs without fake evidence.
 - **Kết quả:** Expanded Newman with real Checkout/Admin collections and executed isolated runs. Direct SUT findings were preserved; full 121 per-case closure remains incomplete and is not claimed.
 - **Affected paths:** Checkout/Admin collections, redacted evidence, remaining-execution report, audit records. **Human review:** PENDING HUMAN REVIEW.
+
+## I039 — Complete remaining G4 work
+
+- **Thời điểm:** 2026-12-02 (Asia/Saigon, UTC+07:00)
+- **Yêu cầu:** Hoàn thành tối đa G4 với actual automation, per-ID evidence, redaction và truthful disposition.
+- **Kết quả:** Chạy thêm Login state/timing/security/concurrency auxiliary run 36 requests; update 40-record ledger bằng per-ID evidence. Không suy diễn các case còn lại từ cross-map.
+- **Affected paths:** Login auxiliary runner/evidence/ledger/report and audit records. **Human review:** PENDING HUMAN REVIEW.

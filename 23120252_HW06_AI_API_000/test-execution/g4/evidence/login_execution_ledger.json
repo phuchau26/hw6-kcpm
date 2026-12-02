@@ -210,35 +210,56 @@
     {
       "test_case_id": "L-EPBVA-11",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Prior targeted check combined two failures; it did not establish this case exact n=1 precondition."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-11",
+      "assertions": [
+        {
+          "expected": "FR-02: fewer than 3 failures remains available",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_one_failure": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-EPBVA-12",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-12",
+      "assertions": [
+        {
+          "expected": "FR-02: lock starts at 3 consecutive failures",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "after_two_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-EPBVA-13",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-13",
+      "assertions": [
+        {
+          "expected": "Account is locked at threshold; response contract unspecified",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_three_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-EPBVA-14",
@@ -296,13 +317,21 @@
     {
       "test_case_id": "L-ST-04",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-04",
+      "assertions": [
+        {
+          "expected": "FR-02 expiry behavior",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-ST-05",
@@ -329,13 +358,20 @@
     {
       "test_case_id": "L-ST-07",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-07",
+      "assertions": [
+        {
+          "expected": "Failed attempts are isolated per account",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "other_account_status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-ST-08",
@@ -382,66 +418,94 @@
     {
       "test_case_id": "L-SEC-02",
       "source": "AI-generated",
-      "run_id": "G4.3-LOGIN-NEWMAN-001",
-      "target_request": "L-SEC-02 — Additional JSON property",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-02",
       "assertions": [
         {
-          "assertion": "Authentication invariant: request must not yield usable token",
-          "skipped": false,
-          "error": null
+          "expected": "Injection-shaped password does not authenticate",
+          "pass": true
         }
       ],
       "actual_result": {
-        "http_status": 401,
-        "student_id_header_sent": true
+        "status": 401,
+        "token": false
       },
-      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
       "final_execution_status": "PASS",
-      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SEC-03",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-03",
+      "assertions": [
+        {
+          "expected": "Account-enumeration characterization only",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "unknown_error": "Invalid email or password",
+        "wrong_error": "Invalid email or password"
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SEC-04",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-04",
+      "assertions": [
+        {
+          "expected": "FR-02 token usable on protected API",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SEC-05",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-05",
+      "assertions": [
+        {
+          "expected": "Tampered token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SEC-06",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-06",
+      "assertions": [
+        {
+          "expected": "Malformed token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SEC-07",
@@ -477,13 +541,21 @@
     {
       "test_case_id": "L-SCH-01",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SCH-01",
+      "assertions": [
+        {
+          "expected": "Duplicate-key raw-body characterization",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 401,
+        "token": false
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-SCH-02",
@@ -513,24 +585,39 @@
     {
       "test_case_id": "L-SCH-03",
       "source": "AI-generated",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Requires independently prepared fixture and corrected case-specific assertion; not inferred from related evidence."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SCH-03",
+      "assertions": [
+        {
+          "expected": "Success response contains user information",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "user_present": true
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-REM-01",
       "source": "AI-generated remediation",
-      "run_id": null,
-      "target_request": null,
-      "assertions": [],
-      "actual_result": null,
-      "evidence": null,
-      "final_execution_status": "NOT RUN",
-      "remaining_limitations": "Prior 31-second probe cross-mapped several cases but did not execute corrected case independently."
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-REM-01",
+      "assertions": [
+        {
+          "expected": "FR-02: 30-second temporary lockout",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-HUM-01",
@@ -557,13 +644,33 @@
     {
       "test_case_id": "L-HUM-03",
       "source": "Human Extension",
-      "run_id": "G4-TARGETED-LOGIN-CONCURRENCY-001",
-      "target_request": "parallel failed logins",
-      "assertions": [],
-      "actual_result": "Recorded only as concurrent observation; no per-case final-state assertion.",
-      "evidence": "test-execution/g4/evidence/targeted_regression_redacted.json",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-HUM-03",
+      "assertions": [
+        {
+          "expected": "Concurrent behavior observation",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "request_ids": [
+          1,
+          2,
+          3
+        ],
+        "start_ms": 1796173183039,
+        "end_ms": 1796173183044,
+        "overlap_ms": 5,
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "followup": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
       "final_execution_status": "EXPLORATORY OBSERVATION",
-      "remaining_limitations": "Corrected case-specific fixture/final-state assertion not implemented."
+      "remaining_limitations": "See oracle classification in original/corrected design."
     },
     {
       "test_case_id": "L-HUM-04",
