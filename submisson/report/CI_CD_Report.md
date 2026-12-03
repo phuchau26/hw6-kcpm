@@ -20,6 +20,10 @@ Regression tự chạy khi thay đổi workflow, helper CI hoặc collections tr
 
 Khi chạy thủ công, có thể chọn `sut_revision` là SHA đầy đủ thuộc lịch sử `main` của [EShop upstream](https://github.com/ttbhanh/eshop-sut). Mặc định vẫn dùng `85af3ba` để đối chiếu các lỗi đã công bố. Lượt xanh cho cả ba API cần một revision EShop đã sửa các lỗi đó và một run thật; lượt Login smoke cũ chỉ là bằng chứng cho Login.
 
+## Xác minh workflow mới trên GitHub
+
+[Run 47080163252](https://github.com/phuchau26/hw6-kcpm/actions/runs/47080163252) chạy tự động trên nhánh `codex` tại commit `60c3cf8`. Clone, cài đặt, readiness, fixture, chạy ba suite kèm kiểm tra header và upload báo cáo đều thành công. Bước tổng hợp exit code thất bại, nên kết quả chung là **FAILURE**. GitHub xác nhận upload thành công; máy Cloud không tải được artifact do HTTP 403. Số assertion chi tiết bên dưới thuộc run lịch sử `46894041552`.
+
 ## Hai run lịch sử có evidence
 
 | Run / commit | Phạm vi | Conclusion |
