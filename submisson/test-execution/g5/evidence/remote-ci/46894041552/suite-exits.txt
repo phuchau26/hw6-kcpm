@@ -1,0 +1,3 @@
+login_exit=0
+checkout_exit=1
+admin_exit=1

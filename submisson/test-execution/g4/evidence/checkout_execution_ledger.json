@@ -1,0 +1,991 @@
+{
+  "api": "Checkout",
+  "inventory_count": 41,
+  "records": [
+    {
+      "test_case_id": "C-EPBVA-01",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Empty-cart behavior observed; no formal status oracle",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-02",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R59"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R59",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "SEC-02: unauthenticated checkout not accepted",
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-04",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R62"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R62",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-05",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 server-derived total",
+      "actual_result": {
+        "accepted_total": 1,
+        "cart_total": 100
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-06",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-08 cart clear",
+      "actual_result": {
+        "cart_length": 1
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-EPBVA-07",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R65"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R65",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-08",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R68"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R68",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-08]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-09",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R71"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R71",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-09]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-10",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R74"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R74",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-10]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-11",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R77"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R77",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-11]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-12",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R80"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R80",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-12]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-13",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R83"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R83",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-13]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-EPBVA-14",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R86"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R86",
+      "assertions": [
+        {
+          "assertion": "Input-validation outcome is not fully specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-EPBVA-14]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-01",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "cart_length": 1,
+        "request_ids": [
+          "R91"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R91",
+      "assertions": [
+        {
+          "assertion": "FR-08 cart clears after observed successful checkout",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-02",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R95",
+          "R96"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R95, R96",
+      "assertions": [
+        {
+          "assertion": "Order/retry/empty-cart representation has no definitive contract",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-03",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R99",
+          "R100"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R99, R100",
+      "assertions": [
+        {
+          "assertion": "Order/retry/empty-cart representation has no definitive contract",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-04",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R104",
+          "R105"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R104, R105",
+      "assertions": [
+        {
+          "assertion": "Order/retry/empty-cart representation has no definitive contract",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-05",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "checkout": 200,
+        "orders": 1,
+        "request_ids": [
+          "R109",
+          "R110"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R109, R110",
+      "assertions": [
+        {
+          "assertion": "Order/retry/empty-cart representation has no definitive contract",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-06",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R114"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R114",
+      "assertions": [
+        {
+          "assertion": "FR-08 forbids unauthenticated checkout",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-ST-07",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "checkout": 200,
+        "accepted_total": 1,
+        "request_ids": [
+          "R118",
+          "R119"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R118, R119",
+      "assertions": [
+        {
+          "assertion": "FR-08 accepted total must be server-derived",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-ST-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-01",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R120"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R120",
+      "assertions": [
+        {
+          "assertion": "SEC-02: invalid authentication cannot checkout",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-02",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R121"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R121",
+      "assertions": [
+        {
+          "assertion": "SEC-02: invalid authentication cannot checkout",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-03",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Cross-account cart isolation",
+      "actual_result": {
+        "cart_B_unchanged": true
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-SEC-04",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R122"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R122",
+      "assertions": [
+        {
+          "assertion": "SEC-02: invalid authentication cannot checkout",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-05",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R126"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R126",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-06",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R130"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R130",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-07",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R166"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R166",
+      "assertions": [
+        {
+          "assertion": "Duplicate-key parser behavior is not specified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-08",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R134"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R134",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-08]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-SEC-09",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R138"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R138",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-SEC-09]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-REM-01",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R142"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R142",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-REM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-REM-02",
+      "api": "Checkout",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Malformed body cannot checkout",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "C-REM-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": "Duplicate key characterization; cross-mapped",
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "DUPLICATE/CROSS-MAPPED",
+      "remaining_limitations": "Confirmed G3 duplicate; execution is cross-mapped to C-SEC-07 and is not independently counted.",
+      "canonical_test_case_id": "C-SEC-07",
+      "target_request": null,
+      "assertions": [],
+      "evidence_locator": null
+    },
+    {
+      "test_case_id": "C-REM-04",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R146"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R146",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-REM-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-REM-05",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "bad": 400,
+        "good": 200,
+        "cart_length": 1,
+        "request_ids": [
+          "R170",
+          "R171",
+          "R172"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R170, R171, R172",
+      "assertions": [
+        {
+          "assertion": "Malformed request must not prevent subsequent valid checkout/cart-clear",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-REM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-HUM-01",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R150"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R150",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-HUM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-HUM-02",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R154"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R154",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-HUM-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-HUM-03",
+      "api": "Checkout",
+      "run_id": null,
+      "assertion": null,
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "BLOCKED",
+      "remaining_limitations": "No isolated execution definition/evidence yet; retained for resumable queue."
+    },
+    {
+      "test_case_id": "C-HUM-04",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R158"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R158",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-HUM-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-HUM-05",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R162"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R162",
+      "assertions": [
+        {
+          "assertion": "Risk/representation observation; no additional normative oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-HUM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "C-HUM-06",
+      "api": "Checkout",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "bad": 403,
+        "good": 200,
+        "before": 1,
+        "mid": 1,
+        "after": 1,
+        "request_ids": [
+          "R176",
+          "R177",
+          "R178",
+          "R179",
+          "R180"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R176, R177, R178, R179, R180",
+      "assertions": [
+        {
+          "assertion": "Unauthorized checkout has no cart effect; subsequent authorized checkout clears cart",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=C-HUM-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    }
+  ],
+  "statistics": {
+    "EXPLORATORY OBSERVATION": 26,
+    "PASS": 7,
+    "FAIL": 6,
+    "DUPLICATE/CROSS-MAPPED": 1,
+    "BLOCKED": 1
+  },
+  "last_reconciled_at": "2026-12-02T12:24:58.690Z"
+}

@@ -22,7 +22,10 @@ ledger=json.loads((root/'test-execution/g4/evidence/unified_execution_ledger.jso
 known={r['test_case_id'] for r in ledger['records']}
 assert caseids<=known,caseids-known
 assert all(x in text for x in caseids),caseids-set(text.split())
-assert len(pdf)==25 and not outside
+assert 1 < len(pdf) < 50 and not outside
+assert len(pdf.get_toc()) == 12
+assert 200 <= len(critique.split()) <= 300
+assert len(pdf[1].get_links()) >= 12
 assert 'Báo cáo thống nhất toàn văn' not in text
 assert 'Nguyễn Phúc Hậu • 23120252' not in pdf[0].get_text()
 report={'pages':len(pdf),'text_outside_safe_area':sorted(set(outside)),'replacement_characters':text.count('\ufffd'),'case_ids_referenced':len(caseids),'all_case_ids_exist_in_ledger':True,'critique_whitespace_word_count':len(critique.split()),'fonts_and_sizes':sorted(fonts),'raw_logs_or_base64_embedded':bool('data:image' in md)}

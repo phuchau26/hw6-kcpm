@@ -1,0 +1,69 @@
+7363a90 2026-12-03T16:11:33+07:00 docs-hw06-report-rewrite
+ce4967e 2026-12-03T14:54:12+07:00 docs_HW06_update_git_log_final
+dcef6e7 2026-12-03T14:54:00+07:00 docs_HW06_report_pdf_cleanup
+2be1f9b 2026-12-03T14:53:25+07:00 docs_HW06_update_git_log
+8ae6f4b 2026-12-03T14:52:59+07:00 docs_HW06_consolidated_report
+74d5102 2026-12-03T14:11:05+07:00 docs: reconcile G4 workbook evidence [skip ci]
+ba0af46 2026-12-03T13:52:55+07:00 docs: close verified G4 evidence [skip ci]
+fe11016 2026-12-03T13:05:18+07:00 docs: integrate verified final evidence [skip ci]
+4465e55 2026-12-02T20:47:25+07:00 docs: sync AI audit form
+e9bd67a 2026-12-02T20:46:58+07:00 docs: record repository sensitive-data scan
+1c3524e 2026-12-02T20:45:40+07:00 docs: record verified remote CI regression
+2d2e65a 2026-12-02T20:33:37+07:00 G5 verify remote CI and publish verified bugs
+ee68069 2026-12-02T20:29:43+07:00 fix G5 CI clone pinned SUT before install
+13fc6b5 2026-12-02T20:21:21+07:00 G7 update GitHub closure guidance
+a25c977 2026-12-02T20:09:42+07:00 chore ignore local submission drafts
+839c042 2026-12-02T20:08:47+07:00 G7 final audit reports and submission draft
+ffe7aaa 2026-12-02T19:56:41+07:00 G6 documentation and audit trail
+f73586b 2026-12-02T19:56:34+07:00 G6 validate reusable generator scenarios
+2973f00 2026-12-02T19:56:30+07:00 G6 algorithm and reusable agent skill
+66e4fb9 2026-12-02T19:44:55+07:00 G5-ci-documentation-and-audit
+4dcfd2c 2026-12-02T19:43:23+07:00 G5-ci-official-regression
+2f6d47d 2026-12-02T19:38:34+07:00 G5-ci-passing-demonstration
+ec64c79 2026-12-02T19:31:08+07:00 G4-close-remaining-execution
+d55213d 2026-12-02T19:13:18+07:00 G4-unified-execution-ledger
+34c1709 2026-12-02T08:00:40+07:00 G4-login-state-timing-execution
+0b94bb6 2026-12-02T07:52:26+07:00 G4-checkout-admin-newman-expansion
+ca0f036 2026-12-02T07:41:07+07:00 G4.3-login-newman-execution
+2ebc5c9 2026-12-01T22:29:18+07:00 G4-recover-execution-traceability
+0a3b49f 2026-12-01T22:16:56+07:00 G4-final-targeted-execution
+38dd392 2026-12-01T21:57:05+07:00 G4-remove-incomplete-lockout-evidence
+dfbd5bc 2026-12-01T21:56:47+07:00 G4-core-execution
+0450422 2026-12-01T21:40:04+07:00 G3-final-closure-v2
+16a14d4 2026-12-01T21:22:56+07:00 G2-remediation-closure
+07109f0 2026-12-01T21:13:18+07:00 G4.1-smoke-setup
+641a632 2026-12-01T20:45:07+07:00 G3-freeze
+1f3298b 2026-12-01T20:27:35+07:00 docs(hw06): consolidate AI-assisted human extensions
+199dcd3 2026-12-01T19:39:10+07:00 docs(hw06): record student-confirmed human audit
+1a5144a 2026-12-01T15:33:04+07:00 docs(hw06): consolidate AI-assisted G3 audit review
+f854860 2026-11-30T14:49:00+07:00 docs(hw06): log final G2 checkpoint
+07be604 2026-11-30T14:47:56+07:00 docs(hw06): freeze final G2 test-case consolidation
+349da3e 2026-11-30T14:16:54+07:00 docs(hw06): log G2.4.3 interaction
+48923da 2026-11-30T14:10:32+07:00 docs(hw06): review G2.4.3 gap-filling candidates
+d7ffa85 2026-11-30T13:57:44+07:00 docs(hw06): record G2.4.2 audit interaction
+d5261f7 2026-11-30T13:57:31+07:00 docs(hw06): add schema coverage recovery analysis
+d07d3aa 2026-11-30T13:53:15+07:00 docs(hw06): record G2.4.1 audit interaction
+82f95ca 2026-11-30T13:53:01+07:00 docs(hw06): add global coverage review
+6e34d03 2026-11-30T13:49:33+07:00 docs(hw06): record G2.3.4 audit interaction
+3ece89e 2026-11-30T13:48:53+07:00 docs(hw06): add admin order schema validation analysis
+b9073e6 2026-11-30T13:42:28+07:00 docs(hw06): record G2.3.3 audit interaction
+1e79445 2026-11-30T13:41:54+07:00 docs(hw06): add admin order security cases
+c674387 2026-11-30T13:37:49+07:00 docs(hw06): record G2.3.2 audit interaction
+4743fbf 2026-11-30T13:37:17+07:00 docs(hw06): add admin order state transition cases
+e700efa 2026-11-27T14:18:45+07:00 docs(hw06): record G2.3.1 audit interaction
+aa4a33b 2026-11-27T14:17:43+07:00 docs(hw06): add admin order status EP BVA cases
+3030e7e 2026-11-27T13:15:17+07:00 docs(hw06): reconcile G2.2.4 audit response
+d8cc051 2026-11-27T13:14:23+07:00 docs(hw06): add checkout schema validation analysis
+3d2a168 2026-11-27T13:05:39+07:00 docs(hw06): add checkout security test design
+ea2fffa 2026-11-27T12:52:49+07:00 docs(hw06): add checkout state transition design
+04e6972 2026-11-27T12:42:11+07:00 docs(hw06): add checkout ep bva test design
+d329d91 2026-11-27T12:34:31+07:00 docs(hw06): add login schema validation design
+a1b83e2 2026-11-27T07:36:58+07:00 docs(hw06): add login security test design
+99cf344 2026-11-26T22:14:47+07:00 docs(hw06): add login state transition test design
+0df696a 2026-11-26T20:06:39+07:00 style(hw06): normalize G2.1.1 markdown
+3f534b8 2026-11-26T20:06:05+07:00 docs(hw06): add Login EP and BVA test cases
+372b907 2026-11-26T19:56:26+07:00 docs(hw06): add G1.4 test coverage matrix
+d32c6cc 2026-11-26T19:11:12+07:00 chore(hw06): establish Vietnamese AI audit logging
+00ea44b 2026-11-26T19:04:29+07:00 docs(hw06): add G1.3 business and security analysis
+51d28f0 2026-11-26T18:46:09+07:00 docs(hw06): add G1.2 specification analysis
+4e8e644 2026-11-26T16:02:06+07:00 chore(hw06): initialize API testing workspace

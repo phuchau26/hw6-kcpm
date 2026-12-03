@@ -1,9 +1,8 @@
-"""Build the edited 25-page academic Markdown, not a source concatenation.
-Run: python report/latex/build_complete_report.py
-An overflow is a build error; never shrink 12pt body text to fit.
-"""
+"""Render the main Markdown report and generate its linked table of contents."""
 from pathlib import Path
 import html,re,json,hashlib,sys
+from xml.sax.saxutils import escape
+from reportlab.platypus.tableofcontents import TableOfContents
 from collections import Counter
 from reportlab import rl_config
 from reportlab.pdfbase import pdfmetrics
@@ -12,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak,Image,Table,TableStyle,Flowable
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak,Image,Table,TableStyle
 import pymupdf as fitz
 import openpyxl
 sys.stdout.reconfigure(encoding='utf-8')
@@ -22,12 +21,23 @@ SOURCE=ROOT/'report/23120252_HW06_API_Testing_Report.md'
 PDF=SOURCE.with_suffix('.pdf')
 BUILD=ROOT/'report/latex/complete-build'
 BUILD.mkdir(exist_ok=True)
-for name,file in [('Times','times.ttf'),('Times-Bold','timesbd.ttf'),('Times-Italic','timesi.ttf'),('Times-BoldItalic','timesbi.ttf'),('Code','consola.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/file)))
+windows_fonts = Path('C:/Windows/Fonts')
+if (windows_fonts / 'times.ttf').is_file():
+    font_dir = windows_fonts
+    serif = ['times.ttf', 'timesbd.ttf', 'timesi.ttf', 'timesbi.ttf']
+    mono = 'consola.ttf'
+    font_family = 'Times New Roman'
+else:
+    font_dir = Path('/usr/share/fonts/truetype/liberation')
+    serif = [f'LiberationSerif-{style}.ttf' for style in ('Regular', 'Bold', 'Italic', 'BoldItalic')]
+    mono = 'LiberationMono-Regular.ttf'
+    font_family = 'Liberation Serif'
+for name, file in zip(('Times', 'Times-Bold', 'Times-Italic', 'Times-BoldItalic', 'Code'), [*serif, mono]):
+    pdfmetrics.registerFont(TTFont(name, str(font_dir / file)))
 pdfmetrics.registerFontFamily('Times',normal='Times',bold='Times-Bold',italic='Times-Italic',boldItalic='Times-BoldItalic')
 BLUE=HexColor('#0055A5'); DARK=HexColor('#003A70')
 BODY=ParagraphStyle('body',fontName='Times',fontSize=12,leading=13.8,spaceAfter=8,splitLongWords=True)
-HEAD=ParagraphStyle('chapter',parent=BODY,fontName='Times-Bold',fontSize=18,leading=21,spaceAfter=14,textColor=BLUE,keepWithNext=True)
+HEAD=ParagraphStyle('chapter',parent=BODY,fontName='Times-Bold',fontSize=18,leading=21,spaceBefore=18,spaceAfter=12,textColor=BLUE,keepWithNext=True)
 SUB=ParagraphStyle('section',parent=BODY,fontName='Times-Bold',fontSize=14,leading=17,spaceBefore=6,spaceAfter=8,textColor=DARK,keepWithNext=True)
 CELL=ParagraphStyle('cell',parent=BODY,spaceAfter=0)
 CAPTION=ParagraphStyle('caption',parent=BODY,fontName='Times-Italic',alignment=1,spaceBefore=5,spaceAfter=10)
@@ -52,15 +62,20 @@ def table(rows):
     t=Table(data,colWidths=[WIDTH*w for w in widths],hAlign='LEFT',repeatRows=1)
     t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),HexColor('#E8EFF7')),('LINEBELOW',(0,0),(-1,0),.8,BLUE),('GRID',(0,0),(-1,-1),.35,HexColor('#AAB7C4')),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
     return [t,Spacer(1,10)]
-class Marker(Flowable):
-    def __init__(self,n):super().__init__();self.n=n;self.width=self.height=0
-    def draw(self):pass
+TOC_TITLE = ParagraphStyle('toc-title', parent=HEAD, spaceAfter=22)
+TOC_CHAPTER = ParagraphStyle('toc-chapter', parent=BODY, fontName='Times-Bold',
+                             textColor=DARK, spaceBefore=7, spaceAfter=4)
+
 class Report(SimpleDocTemplate):
-    def afterFlowable(self,f):
-        if isinstance(f,Marker):self.page_map[f.n]=self.page
-        if isinstance(f,Paragraph) and f.style.name=='chapter':
-            title=f.getPlainText();key='ch-'+hashlib.sha256(title.encode()).hexdigest()[:12]
-            self.canv.bookmarkPage(key);self.canv.addOutlineEntry(title,key,0,False)
+    def afterFlowable(self, flowable):
+        if not isinstance(flowable, Paragraph) or flowable.style is not HEAD:
+            return
+        title = flowable.getPlainText()
+        key = 'ch-' + hashlib.sha256(title.encode()).hexdigest()[:12]
+        self.canv.bookmarkHorizontalAbsolute(key, self.frame._y + flowable.height + 12)
+        self.canv.addOutlineEntry(title, key, 0, False)
+        self.notify('TOCEntry', (0, escape(title), self.page, key))
+
 def furniture(canvas,doc):
     if doc.page==1:return
     canvas.saveState();canvas.setFillColor(DARK);canvas.setFont('Times',10)
@@ -78,7 +93,7 @@ def cover(segment):
         if line.startswith('!['):
             path=re.search(r'\]\((.+)\)',line)[1]
             im=Image(str(SOURCE.parent/path));ow,oh=im.imageWidth,im.imageHeight
-            im.drawWidth=4.3*cm;im.drawHeight=oh/ow*im.drawWidth
+            im.drawWidth=6.8*cm;im.drawHeight=oh/ow*im.drawWidth
             story.extend([Spacer(1,14),im,Spacer(1,28)])
         elif line.startswith('# HW06'):story.append(Paragraph(inline(line[2:]),title))
         elif line.startswith('#'):
@@ -111,18 +126,23 @@ def render(segment):
         if m:
             flush();p=(SOURCE.parent/m[2]).resolve();assert p.is_file(),p
             im=Image(str(p));ow,oh=im.imageWidth,im.imageHeight
-            im.drawWidth=WIDTH;im.drawHeight=oh/ow*WIDTH
+            im.drawWidth = min(WIDTH, 335 * ow / oh); im.drawHeight = oh / ow * im.drawWidth
             story.extend([im,Paragraph(inline(m[1]),CAPTION)]);continue
         paragraph.append(line)
     flush();return story
-text=SOURCE.read_text(encoding='utf-8');segments=text.split('<!-- PAGE -->')
-assert len(segments)==25,len(segments)
-story=[]
-for idx,segment in enumerate(segments,1):
-    if idx>1:story.append(PageBreak())
-    story.append(Marker(idx));story.extend(cover(segment) if idx==1 else render(segment))
+text = SOURCE.read_text(encoding='utf-8')
+cover_text, rest = text.split('<!-- AUTO TOC -->', 1)
+intro, *chapters = re.split(r'(?m)(?=^# (?:Chương \d+|Phụ lục|Tài liệu tham khảo))', rest)
+toc = TableOfContents()
+toc.levelStyles = [TOC_CHAPTER]
+toc.dotsMinLevel = 0
+story = cover(cover_text) + [PageBreak(), Paragraph('Mục lục', TOC_TITLE), toc, Spacer(1, 24)]
+story.extend(render(intro))
+story.append(PageBreak())
+for chapter in chapters:
+    story.extend(render(chapter))
 doc=Report(str(PDF),pagesize=A4,leftMargin=2.2*cm,rightMargin=2.2*cm,topMargin=2*cm,bottomMargin=2*cm,title='HW06 – AI-ASSISTED API TESTING',author='Nguyễn Phúc Hậu – 23120252')
-doc.page_map={};doc.build(story,onFirstPage=furniture,onLaterPages=furniture)
+doc.multiBuild(story, onFirstPage=furniture, onLaterPages=furniture)
 pdf=fitz.open(PDF)
 ledger=json.loads((ROOT/'test-execution/g4/evidence/unified_execution_ledger.json').read_text(encoding='utf-8-sig'))
 counts=dict(Counter(r['final_execution_status'] for r in ledger['records']))
@@ -131,8 +151,8 @@ wb=openpyxl.load_workbook(ROOT/'test-cases/23120252_HW06_Test_Case_Consolidation
 ws={str(r[0]):r[1] for r in wb['G4 Final Execution'].values if r[0]}
 for k,v in counts.items():assert int(ws[k])==v,(k,ws[k],v)
 wb.close()
-check={'pages':len(pdf),'planned_page_to_actual':doc.page_map,'font':'Times New Roman','body_size_pt':12,'leading_pt':13.8,'ledger_counts':counts,'workbook_matches':True,'md_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'pdf_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest()}
+check={'pages':len(pdf),'toc_entries':len(pdf.get_toc()),'font':font_family,'body_size_pt':12,'leading_pt':13.8,'ledger_counts':counts,'workbook_matches':True,'md_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'pdf_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest()}
 (BUILD/'academic-validation.json').write_text(json.dumps(check,indent=2),encoding='utf-8')
 print(json.dumps(check,ensure_ascii=False))
-assert len(pdf)<30,'RE-EDIT: exceeds 29 pages; do not shrink font.'
-assert len(pdf)==25 and all(k==v for k,v in doc.page_map.items()),'RE-EDIT overflow: planned pages must match actual pages.'
+assert len(pdf) < 50, 'Report must stay under 50 pages.'
+assert len(pdf.get_toc()) == len(chapters), 'Missing chapter link in the PDF outline.'

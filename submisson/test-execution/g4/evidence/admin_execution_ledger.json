@@ -1,0 +1,951 @@
+{
+  "api": "Admin Order Status",
+  "inventory_count": 40,
+  "records": [
+    {
+      "test_case_id": "O-EPBVA-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R186",
+          "R187"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R186, R187",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-EPBVA-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-EPBVA-02",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R193",
+          "R194"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R193, R194",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-EPBVA-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-EPBVA-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Nonexistent order not mutation",
+      "actual_result": {
+        "status": 404
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R200",
+          "R201"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R200, R201",
+      "assertions": [
+        {
+          "assertion": "Invalid transition must not mutate source state",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-EPBVA-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-EPBVA-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-06",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-07",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-08",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-09",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Invalid/missing status must not mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-EPBVA-10",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R207"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R207",
+      "assertions": [
+        {
+          "assertion": "Invalid authentication cannot update admin order",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-EPBVA-10]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 valid lifecycle",
+      "actual_result": {
+        "pending_confirmed": 200,
+        "confirmed_shipping": 200,
+        "shipping_delivered": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-02",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R213",
+          "R214"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R213, R214",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "shipping",
+        "request_ids": [
+          "R221",
+          "R222"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R221, R222",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R229",
+          "R230"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R229, R230",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "delivered",
+        "request_ids": [
+          "R238",
+          "R239"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R238, R239",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-06",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R245",
+          "R246"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R245, R246",
+      "assertions": [
+        {
+          "assertion": "Specified Admin transition reaches target",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-07",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R252",
+          "R253"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R252, R253",
+      "assertions": [
+        {
+          "assertion": "Invalid transition must not mutate source state",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-08",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R260",
+          "R261"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R260, R261",
+      "assertions": [
+        {
+          "assertion": "Invalid transition must not mutate source state",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-08]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-09",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "shipping",
+        "request_ids": [
+          "R269",
+          "R270"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R269, R270",
+      "assertions": [
+        {
+          "assertion": "Invalid transition must not mutate source state",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-09]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-10",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 terminal delivered cannot transition",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-11",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "delivered",
+        "request_ids": [
+          "R277",
+          "R278"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R277, R278",
+      "assertions": [
+        {
+          "assertion": "Invalid transition must not mutate source state",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-11]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-12",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 400,
+        "observed_status": "pending",
+        "request_ids": [
+          "R284",
+          "R285"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R284, R285",
+      "assertions": [
+        {
+          "assertion": "Same-state/replay semantics are unspecified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-12]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-ST-13",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-10 canceled terminal",
+      "actual_result": {
+        "cancel": 200,
+        "revive": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-ST-14",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "target_status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R291",
+          "R292"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R291, R292",
+      "assertions": [
+        {
+          "assertion": "Same-state/replay semantics are unspecified",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-ST-14]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-SEC-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 401,
+        "request_ids": [
+          "R298"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R298",
+      "assertions": [
+        {
+          "assertion": "SEC-02 rejects unauthenticated/invalid token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-SEC-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-SEC-02",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "request_ids": [
+          "R310"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R310",
+      "assertions": [
+        {
+          "assertion": "SEC-03 normal-user token cannot mutate admin order",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-SEC-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-SEC-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "FR-12 Admin role required",
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-SEC-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R304"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "target_request": "R304",
+      "assertions": [
+        {
+          "assertion": "SEC-02 rejects unauthenticated/invalid token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-SEC-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-SEC-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R316",
+          "R317"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R316, R317",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-SEC-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-SEC-06",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R323",
+          "R324"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R323, R324",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-SEC-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-REM-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R330",
+          "R331"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R330, R331",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-REM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-REM-02",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R337",
+          "R338"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R337, R338",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-REM-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-REM-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "canceled",
+        "request_ids": [
+          "R344",
+          "R345"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R344, R345",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-REM-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-REM-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CHECKOUT-ADMIN-AUX-002",
+      "assertion": "Malformed body cannot mutate order",
+      "actual_result": {
+        "status": 400
+      },
+      "evidence": "test-execution/g4/evidence/checkout_admin_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See corrected design/oracle classification."
+    },
+    {
+      "test_case_id": "O-REM-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R351",
+          "R352"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R351, R352",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-REM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-HUM-01",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R358",
+          "R359"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R358, R359",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-HUM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-HUM-02",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R365",
+          "R366"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R365, R366",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-HUM-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-HUM-03",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R372",
+          "R373"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R372, R373",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-HUM-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-HUM-04",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R379",
+          "R380"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R379, R380",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-HUM-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "O-HUM-05",
+      "api": "Admin Order Status",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "assertion": null,
+      "actual_result": {
+        "status": 200,
+        "observed_status": "confirmed",
+        "request_ids": [
+          "R386",
+          "R387"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "target_request": "R386, R387",
+      "assertions": [
+        {
+          "assertion": "Supplementary/security representation observation without an additional specified oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "evidence_locator": "results[test_case_id=O-HUM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    }
+  ],
+  "statistics": {
+    "PASS": 23,
+    "FAIL": 4,
+    "EXPLORATORY OBSERVATION": 13
+  },
+  "last_reconciled_at": "2026-12-02T12:24:58.690Z"
+}

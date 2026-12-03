@@ -278,3 +278,10 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Controls:** Source Markdown, detailed evidence, AI/Audit logs and independent rubric deliverables remain separate in the repository. No SUT/API execution, test rerun, evidence fabrication, or student confirmation was performed. The report keeps schema gaps, remote CI limitations, pending diagram and AI Critique review explicit.
 - **Verdict:** PENDING HUMAN REVIEW.
 - **Student Fix:** Review the 25-page Markdown/PDF pair, confirm the AI Critique and student-drawn diagram, then complete final packaging.
+
+## ART057 — Kiểm tra và đóng gói bản nộp
+
+- **Công cụ, thời điểm, prompt và output:** Xem [HW06-I057](prompt_log.md#hw06-i057--kiểm-tra-và-đóng-gói-bản-nộp).
+- **Kết quả kiểm tra:** Đối chiếu §14, báo cáo chính, workbook, 121 ledger records, báo cáo Newman và các ảnh được bổ sung trên master. Mục lục PDF sinh tự động theo bố cục thực; ảnh bìa được phóng lớn. Gói nộp giữ riêng các cặp Markdown/PDF, kết quả và chứng cứ.
+- **Giới hạn:** Dùng lại các chứng cứ hiện có. Sinh viên cần tự vẽ sơ đồ, xác nhận AI Critique và xử lý quyền truy cập GitHub. Lượt CI xanh hiện có chỉ chạy Login.
+- **Audit verdict:** PENDING HUMAN REVIEW.

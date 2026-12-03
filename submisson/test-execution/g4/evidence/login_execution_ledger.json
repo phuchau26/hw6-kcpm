@@ -1,0 +1,901 @@
+{
+  "ledger_id": "G4.3-LOGIN-EXECUTION-LEDGER-001",
+  "inventory_count": 40,
+  "records": [
+    {
+      "test_case_id": "L-EPBVA-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-01 — Valid credentials",
+      "assertions": [
+        {
+          "assertion": "FR-02 token is present for successful authentication",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Response contains user information",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-02 — Invalid email format",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-03 — Email omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-04 — Empty email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-05",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-05 — Null email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-06",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-06 — Numeric email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-07",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-07 — Password omitted",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-08 — Empty password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-09",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-09 — Null password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-10",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-10 — Numeric password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-EPBVA-11",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-11",
+      "assertions": [
+        {
+          "expected": "FR-02: fewer than 3 failures remains available",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_one_failure": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-12",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-12",
+      "assertions": [
+        {
+          "expected": "FR-02: lock starts at 3 consecutive failures",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "after_two_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-13",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-EPBVA-13",
+      "assertions": [
+        {
+          "expected": "Account is locked at threshold; response contract unspecified",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "after_three_failures": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-EPBVA-14",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-EPBVA-14 — Wrong password",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-ST-01",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R3, R4",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R3",
+          "R4"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-02",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R7, R8",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-03",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R11, R12, R13",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R11",
+          "R12",
+          "R13"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-03]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-04",
+      "assertions": [
+        {
+          "expected": "FR-02 expiry behavior",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-ST-05",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R16, R17, R18, R19",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R16",
+          "R17",
+          "R18",
+          "R19"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-06",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R22, R23, R24, R25",
+      "assertions": [
+        {
+          "assertion": "Post-lockout wrong-credential behavior is observation only",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R22",
+          "R23",
+          "R24",
+          "R25"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-06]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-07",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-ST-07",
+      "assertions": [
+        {
+          "expected": "Failed attempts are isolated per account",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "other_account_status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-ST-08",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R28, R29",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R28",
+          "R29"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-ST-08]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-ST-09",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R32, R33, R34, R35",
+      "assertions": [
+        {
+          "assertion": "Valid-login sequence returns usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "token_present": false,
+        "request_ids": [
+          "R32",
+          "R33",
+          "R34",
+          "R35"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-ST-09]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-SEC-01",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-01 — SQL-injection-shaped email",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SEC-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-02",
+      "assertions": [
+        {
+          "expected": "Injection-shaped password does not authenticate",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 401,
+        "token": false
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-03",
+      "assertions": [
+        {
+          "expected": "Account-enumeration characterization only",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "unknown_error": "Invalid email or password",
+        "wrong_error": "Invalid email or password"
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-04",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-04",
+      "assertions": [
+        {
+          "expected": "FR-02 token usable on protected API",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 200
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-05",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-05",
+      "assertions": [
+        {
+          "expected": "Tampered token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-06",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SEC-06",
+      "assertions": [
+        {
+          "expected": "Malformed token not accepted",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-SEC-07",
+      "source": "AI-generated",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R38",
+      "assertions": [
+        {
+          "assertion": "Login response must not disclose plaintext password",
+          "skipped": false,
+          "error": "Assertion failed"
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "plaintext_present": true,
+        "request_ids": [
+          "R38"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-SEC-07]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-SEC-08",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SEC-08 — Credential-like property does not bypass authentication",
+      "assertions": [
+        {
+          "assertion": "Authentication invariant: request must not yield usable token",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 401,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-01",
+      "source": "AI-generated",
+      "run_id": null,
+      "target_request": null,
+      "assertions": [],
+      "actual_result": null,
+      "evidence": null,
+      "final_execution_status": "DUPLICATE/CROSS-MAPPED",
+      "remaining_limitations": "Confirmed G3 duplicate; execution is cross-mapped to L-EPBVA-01 and is not independently counted.",
+      "canonical_test_case_id": "L-EPBVA-01",
+      "evidence_locator": null
+    },
+    {
+      "test_case_id": "L-SCH-02",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-NEWMAN-001",
+      "target_request": "L-SCH-02 — Success response token type",
+      "assertions": [
+        {
+          "assertion": "Token is present before type assertion",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Specified token is a non-empty string",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "http_status": 200,
+        "student_id_header_sent": true
+      },
+      "evidence": "test-execution/g4/evidence/login_newman_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "Input format/type response contract remains unspecified where applicable."
+    },
+    {
+      "test_case_id": "L-SCH-03",
+      "source": "AI-generated",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-SCH-03",
+      "assertions": [
+        {
+          "expected": "Success response contains user information",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "user_present": true
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-REM-01",
+      "source": "AI-generated remediation",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-REM-01",
+      "assertions": [
+        {
+          "expected": "FR-02: 30-second temporary lockout",
+          "pass": false
+        }
+      ],
+      "actual_result": {
+        "elapsed_ms": 31010,
+        "status": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-HUM-01",
+      "source": "Human Extension",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R43, R43, R43",
+      "assertions": [
+        {
+          "assertion": "Concurrent failed-login timing is recorded without a concurrency policy oracle",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "request_ids": [
+          "R43",
+          "R43",
+          "R43"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-HUM-01]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-HUM-02",
+      "source": "Human Extension",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R46",
+      "assertions": [
+        {
+          "assertion": "Valid credentials yield JWT",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 200,
+        "token_present": true,
+        "request_ids": [
+          "R46"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-HUM-02]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-HUM-03",
+      "source": "Human Extension",
+      "run_id": "G4.3-LOGIN-AUX-002",
+      "target_request": "L-HUM-03",
+      "assertions": [
+        {
+          "expected": "Concurrent behavior observation",
+          "pass": true
+        }
+      ],
+      "actual_result": {
+        "request_ids": [
+          1,
+          2,
+          3
+        ],
+        "start_ms": 1796173183039,
+        "end_ms": 1796173183044,
+        "overlap_ms": 5,
+        "statuses": [
+          401,
+          401,
+          401
+        ],
+        "followup": 403
+      },
+      "evidence": "test-execution/g4/evidence/login_remaining_aux_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "See oracle classification in original/corrected design."
+    },
+    {
+      "test_case_id": "L-HUM-04",
+      "source": "Human Extension",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R49, R50",
+      "assertions": [
+        {
+          "assertion": "Issued JWT is usable on protected endpoint",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "login": 200,
+        "protected": 200,
+        "request_ids": [
+          "R49",
+          "R50"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "PASS",
+      "remaining_limitations": "None beyond source-contract limitations.",
+      "evidence_locator": "results[test_case_id=L-HUM-04]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    },
+    {
+      "test_case_id": "L-HUM-05",
+      "source": "Human Extension",
+      "run_id": "G4-CLOSE-BACKLOG-001",
+      "target_request": "R53, R54, R55, R56",
+      "assertions": [
+        {
+          "assertion": "Lockout duration policy observation",
+          "skipped": false,
+          "error": null
+        }
+      ],
+      "actual_result": {
+        "status": 403,
+        "request_ids": [
+          "R53",
+          "R54",
+          "R55",
+          "R56"
+        ]
+      },
+      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
+      "final_execution_status": "EXPLORATORY OBSERVATION",
+      "remaining_limitations": "No definitive normative oracle; retained as observation.",
+      "evidence_locator": "results[test_case_id=L-HUM-05]",
+      "fixture_reference": "fresh isolated runtime fixture",
+      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+    }
+  ],
+  "statistics": {
+    "PASS": 27,
+    "FAIL": 5,
+    "EXPLORATORY OBSERVATION": 7,
+    "DUPLICATE/CROSS-MAPPED": 1
+  },
+  "last_reconciled_at": "2026-12-02T12:24:58.690Z"
+}

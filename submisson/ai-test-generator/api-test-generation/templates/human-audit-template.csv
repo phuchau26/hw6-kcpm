@@ -1,0 +1,2 @@
+test_case_id,original_expected_result,ai_recommendation,human_verdict,human_reason,human_correction,review_status
+API-TECH-001,,,PENDING,,,PENDING

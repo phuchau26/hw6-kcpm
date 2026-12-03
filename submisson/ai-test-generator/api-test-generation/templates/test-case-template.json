@@ -1,0 +1,12 @@
+{
+  "id": "API-TECH-001",
+  "objective": "",
+  "technique": "",
+  "requirements": [],
+  "preconditions": [],
+  "request": {},
+  "expected_assertions": [],
+  "oracle_classification": "PARTIAL",
+  "specification_reference": "",
+  "human_audit_verdict": "PENDING"
+}

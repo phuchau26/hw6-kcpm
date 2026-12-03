@@ -1,0 +1,72 @@
+{
+  "run_id": "G4-CHECKOUT-NEWMAN-001",
+  "executions": [
+    {
+      "request_name": "Setup Login",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "fixture login",
+          "error": null
+        }
+      ]
+    },
+    {
+      "request_name": "Setup Cart",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "cart setup",
+          "error": null
+        }
+      ]
+    },
+    {
+      "request_name": "C-EPBVA-03 \u00e2\u20ac\u201d Invalid token",
+      "status": 403,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "invalid token cannot checkout",
+          "error": null
+        }
+      ]
+    },
+    {
+      "request_name": "C-EPBVA-05 \u00e2\u20ac\u201d Client total integrity",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "checkout request accepted for postcondition observation",
+          "error": null
+        }
+      ]
+    },
+    {
+      "request_name": "C-EPBVA-05 \u00e2\u20ac\u201d Verify total",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "FR-08 server total",
+          "error": "expected 1 to deeply equal 30000000"
+        }
+      ]
+    },
+    {
+      "request_name": "C-EPBVA-06 \u00e2\u20ac\u201d Verify cart clear",
+      "status": 200,
+      "student_header": true,
+      "assertions": [
+        {
+          "name": "FR-08 cart clear",
+          "error": "expected [ { id: 1, name: 'fixture', \u00e2\u20ac\u00a6(2) } ] to have a length of +0 but got 1"
+        }
+      ]
+    }
+  ],
+  "failures": 2
+}

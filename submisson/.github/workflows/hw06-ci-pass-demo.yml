@@ -1,0 +1,74 @@
+name: HW06 CI Passing Demonstration
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/hw06-ci-pass-demo.yml'
+      - '23120252_HW06_AI_API_000/test-execution/ci/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pass-demonstration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Clone pinned EShop SUT revision
+        run: |
+          git clone https://github.com/ttbhanh/eshop-sut.git eshop-sut
+          git -C eshop-sut checkout 85af3ba875c88283615e22cb108f13e2fccaf0e9
+      - name: Install SUT and test dependencies
+        working-directory: eshop-sut/backend
+        run: npm ci
+      - name: Install Newman and HTML reporter
+        run: npm install --global newman newman-reporter-htmlextra
+      - name: Reset database and start SUT
+        working-directory: eshop-sut/backend
+        run: |
+          node database.js
+          node server.js > "$RUNNER_TEMP/hw06-sut.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/hw06-sut.pid"
+      - name: Wait for API readiness
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/api/products > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          echo 'SUT did not become ready' >&2
+          exit 1
+      - name: Create isolated CI fixture and environment
+        run: node 23120252_HW06_AI_API_000/test-execution/ci/prepare_ci_environment.js "$RUNNER_TEMP/hw06-ci.environment.json"
+      - name: Run meaningful Login API passing demonstration
+        working-directory: 23120252_HW06_AI_API_000
+        run: |
+          mkdir -p test-execution/ci-artifacts/pass
+          newman run test-execution/g4/collections/HW06_G4_Login.postman_collection.json \
+            -e "$RUNNER_TEMP/hw06-ci.environment.json" \
+            -r cli,json,htmlextra \
+            --reporter-json-export test-execution/ci-artifacts/pass/login.json \
+            --reporter-htmlextra-export test-execution/ci-artifacts/pass/login.html \
+            | tee test-execution/ci-artifacts/pass/login-console.log
+      - name: Verify Student-ID evidence
+        run: node 23120252_HW06_AI_API_000/test-execution/ci/verify_ci_evidence.js 23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass/login.json
+      - name: Upload passing demonstration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-ci-pass-${{ github.sha }}
+          path: |
+            23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass
+            ${{ runner.temp }}/hw06-sut.log
+          if-no-files-found: error
+      - name: Cleanup SUT
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/hw06-sut.pid"; then
+            kill "$(cat "$RUNNER_TEMP/hw06-sut.pid")"
+          fi

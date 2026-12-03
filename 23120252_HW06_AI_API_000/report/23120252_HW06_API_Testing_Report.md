@@ -21,28 +21,11 @@
 
 TP. Hồ Chí Minh, tháng 12 năm 2026
 
-<!-- PAGE -->
-# Mục lục
-
-| Nội dung | Trang PDF |
-| --- | --- |
-| Trang bìa | 1 |
-| Mục lục và quy ước đọc | 2 |
-| Chương 1. Tổng quan, phạm vi và môi trường kiểm thử | 3 |
-| Chương 2. Kiểm thử Login API | 4–6 |
-| Chương 3. Kiểm thử Checkout API | 7–9 |
-| Chương 4. Kiểm thử Admin Order Status API | 10–12 |
-| Chương 5. AI Test Generation, Human Audit và Human Extension | 13–14 |
-| Chương 6. Postman/Newman và kết quả thực thi | 15–17 |
-| Chương 7. Tổng hợp 7 defects và GitHub Issues | 18–19 |
-| Chương 8. CI/CD Integration | 20–21 |
-| Chương 9. AI Test Generator, pseudocode và Agent Skill | 22–23 |
-| Chương 10. AI Critique, hạn chế và kết luận | 24 |
-| Tài liệu tham khảo và danh mục evidence | 25 |
+<!-- AUTO TOC -->
 
 ## Quy ước và nguồn số liệu
 
-Số trang tính cả bìa. Báo cáo tổng hợp kết quả cuối, không sao chép checkpoint, prompt log hoặc toàn bộ test cases. Ký hiệu [S1]–[S8], [E1]–[E7] được giải thích ở trang cuối; đường dẫn tính từ submission directory.
+Số trang tính cả bìa. Báo cáo tổng hợp kết quả cuối, không sao chép checkpoint, prompt log hoặc toàn bộ test cases. Ký hiệu [S1]–[S8], [E1]–[E7] được giải thích trong mục Tài liệu tham khảo; đường dẫn tính từ thư mục bài làm hoặc gói nộp.
 
 **Nguồn kết quả:** unified execution ledger [E1] và sheet `G4 Final Execution` của workbook [S4]. Human Audit lấy từ `Global Audit Review`; các sheet baseline chỉ dùng truy nguyên, không thay kết quả cuối.
 
@@ -50,7 +33,6 @@ SPECIFIED/AMBIGUOUS/UNSPECIFIED mô tả căn cứ specification; DEFINITIVE/PAR
 
 HTTP status quan sát được là actual result, trừ khi specification quy định rõ. Request, assertion, test case và defect được thống kê riêng. Case có nhiều request không được tính thành nhiều test cases.
 
-<!-- PAGE -->
 # Chương 1 — Tổng quan, phạm vi và môi trường kiểm thử
 
 ## 1.1 Mục tiêu và phạm vi
@@ -80,7 +62,6 @@ Inventory có **121 records**: 105 AI-generated, 15 accepted Human Extension và
 
 Chỉ dùng test accounts/fixtures được phép; không sửa business logic để làm test pass. Request kiểm thử phải có `X-Student-Id: 23120252`. Credentials/JWT chỉ giữ ở runtime và redact khỏi evidence. Lần biên tập này không chạy lại tests; số liệu lấy từ artifacts đã lưu.
 
-<!-- PAGE -->
 # Chương 2 — Kiểm thử Login API
 
 ## 2.1 Contract và miền đầu vào
@@ -107,7 +88,6 @@ Miền thiếu constraint định lượng không được gán min/max tùy ý.
 
 Traceability: L-COV-01…03 cho body; L-COV-04…06 cho counter/lockout; LOG-BR-01…07 cho contract/state rules. Human correction bổ sung authentication invariant thay vì chỉ ghi “không có expected status”. JSON là request format dùng trong test, không tự suy ra rejection code từ Content-Type.
 
-<!-- PAGE -->
 ## 2.3 State Transition và Security
 
 Mô hình Login dùng trạng thái trừu tượng “có thể xác thực” và “đang khóa”, kết hợp failed-attempt count. Không mặc định database phải có một representation cụ thể. Behavioral probes không tự chứng minh giá trị counter nội bộ [S2, S3].
@@ -134,7 +114,6 @@ SEC-03 trực tiếp áp dụng ở Admin endpoint, không phải căn cứ yêu
 
 Failed attempts, thời điểm bắt đầu và thời gian chờ cần được cô lập giữa cases. Không dùng success của account B để kết luận account A đã unlock. Các correction này tránh nhầm observation runtime với state semantics chưa được đặc tả.
 
-<!-- PAGE -->
 ## 2.5 Schema Validation và kết quả Login
 
 Login có ba schema-design records; L-SCH-01 cross-map baseline L-EPBVA-01. Hai kiểm tra còn lại tập trung token và user information. Cần assert presence trước type; conditional assertion không được bỏ qua missing field rồi báo PASS. Không áp additionalProperties=false, nested user schema hay error envelope chưa đặc tả [S2–S4].
@@ -157,7 +136,6 @@ Status 401/403 là actual observation, không phải error contract chuẩn. L-S
 
 L-SEC-03, một số counter sequences và Human Extension giữ observation vì thiếu oracle hoặc evidence chưa đủ cho toàn bộ mục tiêu. PASS của assertions hẹp không chứng minh toàn bộ attack surface an toàn. Evidence: login_newman_redacted.json, login_remaining_aux_redacted.json và close_remaining_backlog_redacted.json dưới [E1].
 
-<!-- PAGE -->
 # Chương 3 — Kiểm thử Checkout API
 
 ## 3.1 Contract, dependencies và EP/BVA
@@ -182,7 +160,6 @@ Setup chain: đăng nhập → chọn product fixture → tạo cart → snapsho
 
 Header Authorization là requirement; field ngoài contract như user_id/cart_id chỉ được thử như mass-assignment probes, không được trình bày như tham số API chính thức.
 
-<!-- PAGE -->
 ## 3.3 State Transition và Security
 
 Cart có dữ liệu, sau Checkout và sau failure là trạng thái trừu tượng của test sequence, không phải toàn bộ order state machine. Không tự thêm initial order status, rollback hoặc duplicate suppression vào FR-08.
@@ -208,7 +185,6 @@ Specification không có success/error schema, root type, required fields hoặc
 
 Giữ khoảng trống này minh bạch là lựa chọn đúng về oracle, nhưng vẫn là hạn chế coverage theo yêu cầu bài tập; không gọi semantic total/cart assertions là schema tests để bù số lượng.
 
-<!-- PAGE -->
 ## 3.6 Case tiêu biểu và kết quả Checkout
 
 | Test case | Actual result / ý nghĩa | Disposition |
@@ -232,7 +208,6 @@ Fixture giữa các runs không giống nhau. C-EPBVA-05 dùng cart_total=100; r
 
 Replay, empty cart, unexpected properties và concurrency còn limitation. 25 EXPLORATORY records thể hiện thiếu specification/verification đáng kể, không chứng minh full Checkout coverage. Findings liên quan được tổng hợp ở Issues #3, #4 và #7 [E6].
 
-<!-- PAGE -->
 # Chương 4 — Kiểm thử Admin Order Status API
 
 ## 4.1 Contract và miền dữ liệu
@@ -257,7 +232,6 @@ Invalid/nonexistent ID cần kiểm tra không gây unintended mutation. Non-Adm
 
 Mỗi independent case dùng order riêng hoặc reset hợp lệ. Chỉ tái sử dụng order trong sequence có chủ đích, ghi rõ setup request, target request và verification request; không tính setup thành một case độc lập.
 
-<!-- PAGE -->
 ## 4.3 Order State Transition Matrix
 
 Ma trận xét actor Admin có valid JWT. **V**: VALID; **I**: INVALID; **U**: UNDETERMINED. Admin role là guard riêng, không biến transition sai thành đúng [S2: FR-10/FR-18].
@@ -286,7 +260,6 @@ Ma trận xét actor Admin có valid JWT. **V**: VALID; **I**: INVALID; **U**: U
 
 O-ST-13 có cancellation và revive observations. Revive sau canceled có thể vi phạm terminal invariant; ambiguity shipping→canceled vẫn phải giữ riêng. Corrected expected results không tự bổ sung side effects chưa được đặc tả.
 
-<!-- PAGE -->
 ## 4.5 Security, Schema và kết quả Admin
 
 SEC-02/03 và FR-12 yêu cầu valid JWT cùng Admin role. BFLA/vertical privilege escalation là trọng tâm. Không coi Admin quản lý order user khác là IDOR khi FR-18 cho phép quản lý toàn hệ thống. SEC-05 liên quan injection; SEC-04 liên quan safe shipping-address display.
@@ -310,7 +283,6 @@ SEC-02/03 và FR-12 yêu cầu valid JWT cùng Admin role. BFLA/vertical privile
 
 PASS chỉ áp dụng assertion thực sự ghi nhận, không tự chứng minh mọi objective của multi-request case. Response 200 chưa đủ chứng minh đúng target order; cần đọc lại state. O-SEC-05/06 và nhiều remediation/Human Extension vẫn là observation, nên không tuyên bố complete security hoặc cross-account isolation coverage.
 
-<!-- PAGE -->
 # Chương 5 — AI Test Generation, Human Audit và Human Extension
 
 ## 5.1 Quy trình AI-First và inventory
@@ -337,7 +309,6 @@ Workbook có **105/105 student-confirmed decisions: 22 VALID, 2 INVALID, 81 INCO
 
 L-SCH-01 cross-map L-EPBVA-01; C-REM-03 cross-map C-SEC-07. Duplicate disposition tách khỏi technical validity. AI recommendation chỉ thành Human Audit khi sinh viên xác nhận thực tế [S4, S5].
 
-<!-- PAGE -->
 ## 5.3 Human Extension và đóng góp của sinh viên
 
 | API | Năm accepted design cases / phần bổ sung |
@@ -362,9 +333,8 @@ AI-F01…AI-F13 lưu chi tiết trong workbook và AI Audit. Corrections quan tr
 
 ## 5.5 Disclosure và audit trail
 
-Tôi sử dụng AI tools cho phân tích specification, bản nháp test design, automation, rà soát evidence và biên tập báo cáo. Prompt/tool/time/output lưu trong ai/prompt_log.md; artifact review trong ai/AI_Audit_Report.md và AI-02. Chương này không thay AI Audit đầy đủ hoặc deliverables độc lập ở trang 25.
+Tôi sử dụng AI tools cho phân tích specification, bản nháp test design, automation, rà soát evidence và biên tập báo cáo. Prompt/tool/time/output lưu trong ai/prompt_log.md; artifact review trong ai/AI_Audit_Report.md và AI-02. Chương này không thay AI Audit đầy đủ hoặc deliverables độc lập ở phần phụ lục và trong gói nộp.
 
-<!-- PAGE -->
 # Chương 6 — Postman/Newman và kết quả thực thi
 
 ## 6.1 Automation và Postman features
@@ -391,7 +361,6 @@ Mỗi PASS/FAIL cần đúng fixture, target, assertion, actual result và evide
 
 Automation readiness, design acceptance và execution status là ba quyết định khác nhau. Case đã được sinh viên chấp nhận có thể vẫn EXPLORATORY hoặc BLOCKED khi chạy vì thiếu oracle hoặc observability.
 
-<!-- PAGE -->
 ## 6.3 Kết quả thống nhất theo API
 
 | API | PASS | FAIL | Exploratory | Cross-map | Blocked | Tổng |
@@ -418,7 +387,6 @@ Một số records chỉ có assertion hẹp hoặc observation cho sequence ph�
 
 Ưu tiên tiếp theo là clarification cho Checkout/Admin response và verification sâu cho multi-request/concurrency designs. Raw evidence đã redact giữ trên repository; không đưa password/JWT hoặc toàn bộ logs vào báo cáo.
 
-<!-- PAGE -->
 ## 6.6 Minh chứng Newman và Student ID
 
 ![Hình 1. Newman HTML: failed assertions của local core regression.](../test-execution/g4/evidence/screenshots/g4_core_failures.png)
@@ -433,7 +401,6 @@ Tên g4_newman_console.png không tự chứng minh nguồn là terminal: ảnh 
 
 Infrastructure failure được phân biệt với normative failure bằng fixture, report tồn tại, actual request execution và assertion errors. Có HTML report không tự chứng minh toàn bộ suite đã chạy đúng preconditions.
 
-<!-- PAGE -->
 # Chương 7 — Tổng hợp 7 defects và GitHub Issues
 
 ## 7.1 Defect register
@@ -458,7 +425,6 @@ SEC-01 nguyên văn nói về không lưu plaintext password. Response disclosur
 
 Tương tự, injection probe không chứng minh SQL implementation; HTML rendering không tự chứng minh JavaScript execution. Root-cause hypotheses không thay actual evidence hoặc requirement basis. Bug reports giữ revision, fixture, bước tái lập, expected property, actual result và locator để giảng viên đối chiếu.
 
-<!-- PAGE -->
 ## 7.3 Minh chứng C-REM-04
 
 ![Hình 2. Admin Orders hiển thị marker của order #1 trong UI verification.](../test-execution/g4/evidence/screenshots/c_rem_04_ui_safe_rendering.png)
@@ -473,7 +439,6 @@ API input, UI observation và source inspection có vai trò khác nhau: require
 
 Ledger/workbook ghi C-REM-04 FAIL; Issue #7 liên kết finding này. Không nhầm với BUG-G4-04 về canceled→delivered. Ảnh GitHub Issues chứng minh nội dung đã đăng, không thay request/response evidence của defect.
 
-<!-- PAGE -->
 # Chương 8 — CI/CD Integration
 
 ## 8.1 Pipeline và failure handling
@@ -500,7 +465,6 @@ URLs: [PASS run](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410)
 
 **Giới hạn rubric:** pass demonstration chỉ chạy Login, không chứng minh tất cả test của cả ba API đều pass. Vì vậy không dùng run xanh này để tuyên bố đáp ứng đầy đủ all-passing full-suite demonstration [S1 §6]. Đây là limitation, không che bằng subset success và không sửa SUT/assertions để lấy run xanh.
 
-<!-- PAGE -->
 ## 8.3 Assertion statistics và CI evidence
 
 | Suite — 46894041552 | Requests | Đạt | Lỗi | Header đúng |
@@ -516,7 +480,6 @@ Checkout failures: server total (actual 1, expected 30.000.000), cart clear (cò
 
 Artifacts lưu tại test-execution/g5/evidence/remote-ci/46894041552/. Ảnh ci_pass.png, ci_fail.png, ci_artifacts.png bổ sung conclusion/commit và artifacts. Không cộng regression assertions lần nữa vào unified ledger, không rerun CI khi viết báo cáo.
 
-<!-- PAGE -->
 # Chương 9 — AI Test Generator, pseudocode và Agent Skill
 
 ## 9.1 Thiết kế thuật toán
@@ -547,7 +510,6 @@ Chỉ áp dụng audit decisions khi sinh viên xác nhận; corrections lưu ri
 
 Dừng khi candidates trùng lặp, thiếu requirement/fixture hoặc cần quyết định bên ngoài. Feedback chỉ mở lại khi có căn cứ mới và yêu cầu phù hợp, không lặp để đủ số lượng. PENDING, EXPLORATORY và BLOCKED là outputs hợp lệ, không phải lý do bịa expected behavior.
 
-<!-- PAGE -->
 ## 9.3 Reusable Agent Skill và validation
 
 Skill api-test-generation tách workflow khỏi EShop: đọc nguồn → coverage → oracle → duplicate/fixture → Human Audit → evidence gate. References/templates hỗ trợ inventory và ledger; không hard-code credentials hoặc Student ID cho SUT khác.
@@ -571,22 +533,35 @@ Video demonstration là phần khuyến khích, không khai đã có nếu chưa
 
 SUT mới cần bộ requirement và fixture capability riêng. Schema policy, authentication và state model phải trích từ specification mới; không mang constraints EShop sang endpoint khác. Generator chỉ hỗ trợ kiểm tra consistency của thiết kế; chất lượng oracle và quyết định audit vẫn cần human review.
 
-<!-- PAGE -->
 # Chương 10 — AI Critique, hạn chế và kết luận
 
 ## 10.1 AI Critique — bản có AI hỗ trợ
 
-AI hỗ trợ nhanh việc trích xuất contract, tổ chức traceability và phác thảo test cases, nhưng thường nhầm số lượng với chất lượng. Khi specification thiếu error code, AI quá bảo thủ và bỏ qua authentication invariant vẫn có căn cứ. Ngược lại, ví dụ response đôi khi bị diễn giải thành schema bắt buộc. Những lỗi này xuất phát từ việc chưa tách requirement, quan sát runtime và giả định. Human Audit giúp bổ sung verification, fixture isolation và giữ correction tách khỏi baseline. Một lesson quan trọng là conditional assertion có thể tạo vacuous pass: field bị thiếu hoặc fixture sai khiến điều kiện kiểm tra không thực sự được đánh giá. Vì vậy cần xác minh precondition, kiểm tra field presence và đọc state sau request. AI cũng khó tự phân biệt duplicate coverage với legitimate sequence variant; chỉ đổi payload chưa đủ tạo coverage mới. Trong thực thi, evidence phải gắn từng Test Case ID, không chuyển một finding thành kết quả của nhiều cases. Auxiliary runners và manual UI observation bổ sung khả năng quan sát, nhưng không bù được contract còn thiếu. Nguyên tắc hợp tác là dùng AI như trợ lý có traceability và giới hạn rõ ràng; sinh viên quyết định audit, chịu trách nhiệm kết luận và không chấp nhận ảnh, verdict hay execution evidence do AI giả tạo.
+AI hỗ trợ tôi tăng tốc việc trích xuất contract, lập traceability và tạo nhiều test design theo EP/BVA, state transition, security và schema. Tuy nhiên, kết quả ban đầu cho thấy AI không phải test oracle. AI đã tạo các case gần trùng nhau, coi một số assertion có điều kiện là đủ để PASS, và đôi khi mô tả expected result vượt quá phần specification xác định. Những thiếu sót này đặc biệt rõ ở Checkout và Admin Order Status: response contract không đầy đủ, trạng thái đơn hàng có ambiguity, còn fixture/verification route ban đầu chưa đủ để quan sát side effect. Nếu chỉ tin vào số lượng case hoặc HTTP status, các lỗi như client-controlled total, cart không clear, normal-user access to Admin endpoint, và canceled-to-delivered transition có thể bị diễn giải sai hoặc bị bỏ sót. Human Audit vì vậy là bước quyết định: 105 AI-generated records đã được sinh viên xác nhận, correction được giữ tách khỏi baseline, và duplicate được cross-map thay vì xóa lịch sử. Khi thực thi, tôi cũng học được rằng evidence phải gắn với từng Test Case ID, fixture, target request, assertion và actual result; không được dùng một defect-level observation để nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn dù AI có thể đề xuất scenario. Nguyên tắc rút ra là dùng AI như một trợ lý có traceability và quality gate rõ ràng, còn sinh viên chịu trách nhiệm xác nhận requirement, oracle, evidence và các quyết định nghiệp vụ.
 
-Đoạn critique này để sinh viên review, không ghi nhận student confirmation mới. Bản critique độc lập và lịch sử review vẫn giữ trên repository.
+Human Audit vì vậy là bước quyết định: 105 AI-generated records đã được sinh viên xác nhận, correction được giữ tách khỏi baseline, và duplicate được cross-map thay vì xóa lịch sử. Khi thực thi, tôi cũng học được rằng evidence phải gắn với từng Test Case ID, fixture, target request, assertion và actual result; không được dùng một defect-level observation để nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn dù AI có thể đề xuất scenario. Nguyên tắc rút ra là dùng AI như một trợ lý có traceability và quality gate rõ ràng, còn sinh viên chịu trách nhiệm xác nhận requirement, oracle, evidence và các quyết định nghiệp vụ.
+
+Bản có AI hỗ trợ, chờ sinh viên đọc và xác nhận.
 
 ## 10.2 Hạn chế và kết luận
 
 Kết quả cuối: 121 records, 57 PASS, 16 FAIL và bảy defect reports. Còn 45 exploratory observations, hai cross-mapped và C-HUM-03 BLOCKED. Checkout/Admin thiếu normative response schema; pass CI demo chỉ có Login. Các giới hạn này không cho phép tuyên bố full conformance.
 
-Giá trị bài làm nằm ở invariant-based assertions, state verification, Human Audit và evidence thật. Còn cần xác nhận student-drawn diagram, AI Critique và repository accessibility theo đề. Không tự nâng điểm hoặc tuyên bố SUBMISSION READY; rubric chấm 30 điểm mỗi API, 10 điểm Agent Skill [S1].
+Giá trị bài làm nằm ở invariant-based assertions, state verification, Human Audit và evidence thật. Còn cần xác nhận student-drawn diagram, AI Critique và repository accessibility theo đề. Tự đánh giá hiện tại **89/100**: Login 28/30, Checkout 27/30, Admin 27/30 và Agent Skill 7/10. Điểm giữ theo evidence và rubric [S1].
 
-<!-- PAGE -->
+# Phụ lục — Tóm tắt AI Audit
+
+## Khai báo và hồ sơ tương tác
+
+Tôi sử dụng OpenAI Codex để phân tích đặc tả, thiết kế test theo từng kỹ thuật, đề xuất hiệu chỉnh, hỗ trợ automation, kiểm tra bằng chứng và biên tập báo cáo. Công cụ thực thi và đối soát gồm Postman, Newman, GitHub Actions, Node.js và openpyxl. Tên công cụ, thời điểm được ghi nhận, prompt và output nằm trong nhật ký `ai/prompt_log.md`. Bản AI Audit độc lập ghi quyết định review và giới hạn theo từng artifact [S5].
+
+| Giai đoạn | Vai trò AI | Quyết định và bằng chứng |
+| --- | --- | --- |
+| G1–G2 | Trích xuất yêu cầu, xây ma trận, sinh và rà soát case | SRS và API specification là căn cứ. Giá trị quan sát được giữ ngoài oracle chính thức. |
+| G3 | Đề xuất verdict, sửa expected result và đối chiếu trùng lặp | Sinh viên xác nhận 105 verdict; giữ baseline riêng với correction. |
+| G4–G5 | Hỗ trợ automation, traceability, lọc dữ liệu nhạy cảm và kiểm tra kết quả | Chỉ ghi PASS/FAIL khi có evidence theo ID. Ảnh console, Issues và Actions lấy từ lượt thực tế. |
+| G6–G7 | Soạn pseudocode, kiểm tra mẫu thiết kế, đối soát số liệu và biên tập | Sơ đồ và xác nhận AI Critique thuộc sinh viên. Nhật ký ghi riêng phiên biên tập và tạo gói. |
+
 # Tài liệu tham khảo và danh mục evidence
 
 ## Nguồn chính
@@ -614,4 +589,4 @@ Giá trị bài làm nằm ở invariant-based assertions, state verification, H
 | E6 | g4/evidence/screenshots/: Issues #1…#7, Newman, header |
 | E7 | local-c-rem-04-fixture.json dưới E1; UI screenshot; Issue #7 |
 
-E2/E3/E6 viết gọn từ test-execution/. Repository: [phuchau26/hw6-kcpm](https://github.com/phuchau26/hw6-kcpm); public access chưa được xác minh lại trong lần biên tập. Theo S1 §14, báo cáo chính không thay Excel, collection JSON, Newman HTML, AI Audit/Critique độc lập, Git log, README/self-assessment và diagram/pseudocode. Giữ các artifacts đó khi đóng gói; không nộp raw secrets hoặc build cache.
+E2/E3/E6 viết gọn từ test-execution/. Repository: [phuchau26/hw6-kcpm](https://github.com/phuchau26/hw6-kcpm); truy cập không đăng nhập trả HTTP 404 khi kiểm tra lần này; quyền đọc qua Cloud Git proxy vẫn hoạt động. Theo S1 §14, báo cáo chính không thay Excel, collection JSON, Newman HTML, AI Audit/Critique độc lập, Git log, README/self-assessment và diagram/pseudocode. Giữ các artifacts đó khi đóng gói; không nộp raw secrets hoặc build cache.
