@@ -1,6 +1,6 @@
 # G6 — AI Test Generator và reusable Agent Skill
 
-**Trạng thái kỹ thuật: COMPLETE. Trạng thái deliverable tổng thể: PARTIAL** — các artifact kỹ thuật đã hoàn thành và validation design-only đã chạy; sơ đồ bắt buộc do sinh viên tự vẽ vẫn đang `PENDING STUDENT-DRAWN`. Video chỉ thực hiện nếu sinh viên/giảng viên yêu cầu, không có video hay evidence giả.
+**Trạng thái kỹ thuật: COMPLETE. Trạng thái deliverable: COMPLETE về artifact đã cung cấp** — pseudocode, reusable Agent Skill, validation design-only và sơ đồ do sinh viên tự vẽ đã được lưu. Video chỉ thực hiện nếu sinh viên/giảng viên yêu cầu; không có video hay evidence giả.
 
 ## Căn cứ và phạm vi
 
@@ -9,7 +9,8 @@
 ## Artifact
 
 - [Algorithm pseudocode](../ai-test-generator/algorithm_pseudocode.md): input → fact extraction → traceability → generation theo kỹ thuật → oracle/duplicate/audit gate → automation/evidence gate.
-- [Diagram drawing guide](../ai-test-generator/diagram_drawing_guide.md): hướng dẫn để sinh viên tự vẽ; không phải sơ đồ đã hoàn thành.
+- [Sơ đồ G6 do sinh viên tự vẽ](../ai-test-generator/g6_diagram_student.png): artifact hình ảnh do sinh viên cung cấp, không phải ảnh do AI tạo.
+- [Diagram drawing guide](../ai-test-generator/diagram_drawing_guide.md): hướng dẫn và tiêu chí đối chiếu sơ đồ.
 - [Reusable Agent Skill](../ai-test-generator/api-test-generation/SKILL.md): workflow generic, references và templates; không hard-code EShop/HW06.
 - [Validation report](../ai-test-generator/validation_report.md): hai kịch bản design-only có output thật.
 - [Manual actions](G6_MANUAL_ACTIONS.md): các phần phải do sinh viên thực hiện/xác nhận.
@@ -33,5 +34,5 @@ Hai output do script tạo là `validation/eshop_output.json` và `validation/li
 
 - Pseudocode, guide, skill, references, templates và two-scenario validation: PASS.
 - Không hard-code endpoint EShop, ID sinh viên, credentials/JWT hoặc implementation behavior trong reusable skill: PASS.
-- Sơ đồ tự vẽ: PENDING STUDENT-DRAWN.
+- Sơ đồ tự vẽ: PRESENT — `ai-test-generator/g6_diagram_student.png`; provenance là student-provided.
 - Video demo: NOT PRODUCED; chỉ cần khi sinh viên/giảng viên quyết định thực hiện.

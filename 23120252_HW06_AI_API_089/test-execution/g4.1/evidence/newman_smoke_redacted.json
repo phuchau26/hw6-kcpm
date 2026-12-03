@@ -1,0 +1,1037 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "5496f913-bff9-479c-b01f-34cc9583a38a",
+        "name": "01 Login — documented test user",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{test_user_email}}\",\n  \"password\": \"{{test_user_password}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4049f208-f601-4dae-bf8a-a2c9a44d28c8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('FR-02 documented successful-login status is 200', function () { pm.response.to.have.status(200); });",
+                "var body = pm.response.json();",
+                "pm.test('API specification success response contains a non-empty JWT token', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });",
+                "pm.test('API specification success response contains user information', function () { pm.expect(body.user).to.exist; });",
+                "pm.environment.set('user_token', body.token);"
+              ],
+              "_lastExecutionId": "19a398bd-3801-4c9f-ba14-eb03e36920af"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a517b5c3-4059-4dfb-9278-ff9d3cd82c72",
+        "name": "02 Cart — authenticated accessibility",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "cf085b27-0946-4c46-a406-4ec95ebd3473",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Authenticated Cart request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+                "pm.test('Cart response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+              ],
+              "_lastExecutionId": "bac9df0d-0264-41de-8c93-1cd9ec3bf93f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "30aa3674-3c76-4a27-92cf-12620d4b9ddd",
+        "name": "03 Login — documented Admin account",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "91336a60-13d3-4f61-a74c-fccbc47f1543",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Admin login smoke status is 200', function () { pm.response.to.have.status(200); });",
+                "var body = pm.response.json(); pm.environment.set('admin_token', body.token);",
+                "pm.test('Admin login returns token for protected smoke request', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });"
+              ],
+              "_lastExecutionId": "3de60fe0-dcce-4331-bc38-f07dcdfcf221"
+            }
+          }
+        ]
+      },
+      {
+        "id": "75dce25f-07c6-47ae-843c-c73e63855bc4",
+        "name": "04 Admin orders — authenticated accessibility",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "admin",
+              "orders"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{admin_token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "657155f4-fbbf-41cb-b194-1fa59b9d0ab3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Authenticated Admin orders request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+                "pm.test('Admin orders response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+              ],
+              "_lastExecutionId": "7597c94a-f118-4d9f-ade9-1646a88d53bc"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "7c70abd4-5f6c-4edf-ba70-c87cd12a859b",
+          "type": "text/javascript",
+          "exec": [
+            "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+          ],
+          "_lastExecutionId": "5ca06f0e-768d-44ec-9e67-15d94fbc6dac"
+        }
+      }
+    ],
+    "variable": [],
+    "info": {
+      "_postman_id": "915a0a20-44a0-4b81-bc91-623a5419161b",
+      "name": "HW06 G4.1 — Infrastructure Smoke",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "04518513-e255-466a-973f-843962ee0030",
+    "name": "HW06 G4.1 Local Smoke (not for commit)",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "23120252",
+        "key": "student_id"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED>",
+        "key": "test_user_email"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED>",
+        "key": "test_user_password"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED>",
+        "key": "admin_email"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED>",
+        "key": "admin_password"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED_JWT>",
+        "key": "user_token"
+      },
+      {
+        "type": "any",
+        "value": "<REDACTED_JWT>",
+        "key": "admin_token"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "fixture_cart_id"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "fixture_order_id"
+      }
+    ]
+  },
+  "globals": {
+    "id": "12abae44-34f5-4da8-bc8f-3b71a3d96a50",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 8.25,
+      "responseMin": 3,
+      "responseMax": 21,
+      "responseSd": 7.46240577829965,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796134135345,
+      "completed": 1796134135737
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 4,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "16972dcb-8a62-4e6d-86bb-75fdc1840e13",
+          "httpRequestId": "4563517b-bd77-45de-bd5a-31aee1a05ec0"
+        },
+        "item": {
+          "id": "5496f913-bff9-479c-b01f-34cc9583a38a",
+          "name": "01 Login — documented test user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{test_user_email}}\",\n  \"password\": \"{{test_user_password}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4049f208-f601-4dae-bf8a-a2c9a44d28c8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-02 documented successful-login status is 200', function () { pm.response.to.have.status(200); });",
+                  "var body = pm.response.json();",
+                  "pm.test('API specification success response contains a non-empty JWT token', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });",
+                  "pm.test('API specification success response contains user information', function () { pm.expect(body.user).to.exist; });",
+                  "pm.environment.set('user_token', body.token);"
+                ],
+                "_lastExecutionId": "19a398bd-3801-4c9f-ba14-eb03e36920af"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0b11e1e9-4ce3-44d5-8cd1-b3fb81738e54",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "58",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"<REDACTED>\",\n  \"password\": \"<REDACTED>\"\n}"
+          }
+        },
+        "response": {
+          "id": "b68260b5-5cb8-4060-b4a7-d53fa4d03ae1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "366"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"16e-zHTJzEfpS1ef34DkHXtxfgBomp4\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 01 Dec 2026 14:08:55 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 21,
+          "responseSize": 366
+        },
+        "id": "5496f913-bff9-479c-b01f-34cc9583a38a",
+        "assertions": [
+          {
+            "assertion": "FR-02 documented successful-login status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "API specification success response contains a non-empty JWT token",
+            "skipped": false
+          },
+          {
+            "assertion": "API specification success response contains user information",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "895ba54d-9ded-443b-8b4f-d082aac6e94a",
+          "length": 4,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "394216e0-b004-4689-8fbd-a116d984e2dc"
+        },
+        "item": {
+          "id": "a517b5c3-4059-4dfb-9278-ff9d3cd82c72",
+          "name": "02 Cart — authenticated accessibility",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cart"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cf085b27-0946-4c46-a406-4ec95ebd3473",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Authenticated Cart request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Cart response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+                ],
+                "_lastExecutionId": "bac9df0d-0264-41de-8c93-1cd9ec3bf93f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer <REDACTED_JWT>"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3b063206-c435-4410-a829-ad091fd3cdbb",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "214d39dc-8acb-40b3-9531-dabef57060a5",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 01 Dec 2026 14:08:55 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 2
+        },
+        "id": "a517b5c3-4059-4dfb-9278-ff9d3cd82c72",
+        "assertions": [
+          {
+            "assertion": "Authenticated Cart request is reachable for smoke infrastructure",
+            "skipped": false
+          },
+          {
+            "assertion": "Cart response is parseable JSON for observability discovery",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ef82c488-3e1c-4b5e-a243-0bce29d58ffa",
+          "length": 4,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "641d8aa5-0bf0-4099-b788-299b2ab7705f"
+        },
+        "item": {
+          "id": "30aa3674-3c76-4a27-92cf-12620d4b9ddd",
+          "name": "03 Login — documented Admin account",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "91336a60-13d3-4f61-a74c-fccbc47f1543",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login smoke status is 200', function () { pm.response.to.have.status(200); });",
+                  "var body = pm.response.json(); pm.environment.set('admin_token', body.token);",
+                  "pm.test('Admin login returns token for protected smoke request', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });"
+                ],
+                "_lastExecutionId": "3de60fe0-dcce-4331-bc38-f07dcdfcf221"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8ae6221b-6c30-479e-a8b6-c9b1371ca690",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "59",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"<REDACTED>\",\n  \"password\": \"<REDACTED>\"\n}"
+          }
+        },
+        "response": {
+          "id": "ac78bb9a-de2a-4294-8b02-54a2b020493c",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "371"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"173-GsvgRuy4hPbQdztBw+iyhBvLxb8\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 01 Dec 2026 14:08:55 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 371
+        },
+        "id": "30aa3674-3c76-4a27-92cf-12620d4b9ddd",
+        "assertions": [
+          {
+            "assertion": "Admin login smoke status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Admin login returns token for protected smoke request",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "750c22d9-7de2-4a39-a064-fffe54c69c40",
+          "length": 4,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "fc9524e5-470d-4e8d-84e1-3fa2dd899edc"
+        },
+        "item": {
+          "id": "75dce25f-07c6-47ae-843c-c73e63855bc4",
+          "name": "04 Admin orders — authenticated accessibility",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "657155f4-fbbf-41cb-b194-1fa59b9d0ab3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Authenticated Admin orders request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Admin orders response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+                ],
+                "_lastExecutionId": "7597c94a-f118-4d9f-ade9-1646a88d53bc"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer <REDACTED_JWT>"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "04d0d58d-bc52-4129-8059-71ffcf7900eb",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "d1cd391a-6aef-4065-88f3-34d861524849",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 01 Dec 2026 14:08:55 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 2
+        },
+        "id": "75dce25f-07c6-47ae-843c-c73e63855bc4",
+        "assertions": [
+          {
+            "assertion": "Authenticated Admin orders request is reachable for smoke infrastructure",
+            "skipped": false
+          },
+          {
+            "assertion": "Admin orders response is parseable JSON for observability discovery",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 741
+    },
+    "failures": [],
+    "error": null
+  }
+}

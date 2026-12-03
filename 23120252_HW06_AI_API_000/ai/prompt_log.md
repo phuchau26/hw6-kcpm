@@ -2148,3 +2148,27 @@ Các file nguồn vẫn được giữ nguyên. Báo cáo dài vì chứa toàn 
 - **Thời điểm bắt đầu ghi nhận:** 2026-12-03, khoảng 16:16 (giờ Việt Nam).
 - **Prompt của sinh viên:** Hiện tại tôi đang thực hiện làm báo cáo, agent trên máy tui làm chưa vừa ý, mục lục chưa chuyên nghiệp phải auto mục lục mới được, ngoài ra logo trường ở trang bìa cần to hơn, bạn check lại nội dung tất cả file trong folder md để tóm tắt những nội dung phải có trong report. File nộp chỉ cần có file report chính nên nội dung phải đủ từ các quá trình làm (bạn làm xong tự đánh giá phải 9+ mới đượqc pass). Ngoài ra, cũng không nên viết dài dòng, kiểm soát độ dài báo cáo dưới 50 trang là được. Sau khi làm xong thì tạo 1 folder khác tên là submisson chứa tất cả những file mà đề yêu cầu, bạn cần đọc lại đề để biết, đối với report mỗi bản chỉ cần có pdf và md của chính nó là được khong cần đem cả dự án latex hay mã nguồn sut vào nhé. Mọi thứ đã ở trên nhánh master, tuy nhiên nếu phát hiện thiếu sót mà không thể làm thì cứ làm những việc có thể, cuối cùng báo lại tôi trong phần kết quả.
 - **Output:** Đồng bộ từ master, biên tập Markdown/PDF, tạo mục lục liên kết theo số trang thực, tăng kích thước logo, đối chiếu workbook và ledger, tập hợp artifacts theo §14 và ghi các yêu cầu chưa đạt trong README. Dùng lại ảnh và kết quả có sẵn, giữ 89/100 theo mức bằng chứng hiện tại. Phiên này chưa có xác nhận mới của sinh viên về critique hay sơ đồ.
+
+## HW06-I058 — Xóa nhãn AI-generated khỏi sơ đồ G6
+
+- **Thời điểm:** 2026-12-03 Asia/Saigon (UTC+07:00).
+- **Prompt người dùng:** Chỉnh phần nộp `ai-test-generator`, xóa các thông báo dùng AI vì sinh viên tự vẽ sơ đồ.
+- **Kết quả:** Cập nhật README, `g6-diagram-reference.md` và `diagram_drawing_guide.md` để ghi provenance sinh viên; giữ nguyên Mermaid/pseudocode và nội dung kỹ thuật của reusable Skill.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## HW06-I059 — Bổ sung sơ đồ G6 do sinh viên cung cấp
+
+- **Thời điểm:** 2026-12-03 Asia/Saigon (UTC+07:00).
+- **Prompt người dùng:** Thêm `so do g6.png` vào submission `23120252_HW06_AI_API_089` và xóa các thông báo nói sơ đồ được AI tạo.
+- **Kết quả:** Đã thêm ảnh vào `23120252_HW06_AI_API_089/ai-test-generator/g6_diagram_student.png`, liên kết từ README và `g6-diagram-reference.md`, đồng thời cập nhật hướng dẫn provenance. Không tạo hoặc chỉnh sửa hình ảnh.
+- **Human review:** PENDING HUMAN REVIEW; sinh viên cần kiểm tra ảnh trong ZIP cuối.
+- **Human review:** PENDING HUMAN REVIEW; sinh viên cần kiểm tra cặp báo cáo, AI Critique, student-drawn diagram và đóng gói submission theo đề.
+
+## HW06-I060 — Final correction, evidence reconciliation và submission packaging
+
+- **Ngày:** 2026-12-03 Asia-Saigon (UTC+07:00).
+- **Prompt người dùng:** Hoàn tất correction/submission closure từ repository hiện tại; đối chiếu authoritative ledger, workbook, bug reports, CI evidence, student-drawn diagram, AI Critique, bảo mật repository và tạo ZIP đúng naming convention; không rerun G0–G7, không tạo evidence giả, không tự xác nhận thay sinh viên.
+- **Công cụ:** OpenAI Codex; Python 3.12, openpyxl, PyMuPDF/fitz, XeLaTeX; kiểm tra file cục bộ. Không thực thi API/SUT trong lượt này.
+- **Kết quả:** Xác minh ledger 121 records (57 PASS, 16 FAIL, 45 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED); workbook được đồng bộ sheet `Final Test Results` 121 dòng và `Summary`; biên dịch/kiểm tra main report 22 trang, AI Audit PDF 1 trang và AI Critique PDF 1 trang; đồng bộ artifacts sang submission tree; giữ ảnh G6 do sinh viên cung cấp và các ảnh Newman/Issue đã có.
+- **Controls:** Không sửa SUT, không rerun test, không sinh evidence, không đưa credentials/JWT vào gói; AI Critique vẫn là bản nháp chờ sinh viên xác nhận; quyền truy cập public/remote push phải được xác minh bên ngoài sandbox.
+- **Human review:** PENDING HUMAN REVIEW; cần kiểm tra lại ZIP cuối, accessibility của repository và xác nhận AI Critique trước khi tuyên bố submission ready.

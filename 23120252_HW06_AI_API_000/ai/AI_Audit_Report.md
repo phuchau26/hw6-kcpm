@@ -65,6 +65,18 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART058 — Cập nhật provenance sơ đồ G6
+
+- **Prompt + Tool:** HW06-I058; apply_patch; 2026-12-03 Asia/Saigon.
+- **Kết quả:** README và các tài liệu hướng dẫn G6 được cập nhật để ghi sơ đồ là do sinh viên tự vẽ; Mermaid/pseudocode và nội dung kỹ thuật không thay đổi.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART059 — Bổ sung ảnh sơ đồ G6 vào submission
+
+- **Prompt + Tool:** HW06-I059; local image inspection, binary copy, apply_patch; 2026-12-03 Asia/Saigon.
+- **Kết quả:** Thêm `23120252_HW06_AI_API_089/ai-test-generator/g6_diagram_student.png` và liên kết từ README/`g6-diagram-reference.md`. Không tạo hoặc chỉnh sửa ảnh.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART054 — Consolidated academic report pair
 
 > Ghi chú phiên bản: ART054 mô tả bản tóm tắt cũ. ART055 dưới đây bổ sung toàn văn theo yêu cầu mới, không còn giới hạn 30 trang của yêu cầu cũ.
@@ -284,4 +296,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Công cụ, thời điểm, prompt và output:** Xem [HW06-I057](prompt_log.md#hw06-i057--kiểm-tra-và-đóng-gói-bản-nộp).
 - **Kết quả kiểm tra:** Đối chiếu §14, báo cáo chính, workbook, 121 ledger records, báo cáo Newman và các ảnh được bổ sung trên master. Mục lục PDF sinh tự động theo bố cục thực; ảnh bìa được phóng lớn. Gói nộp giữ riêng các cặp Markdown/PDF, kết quả và chứng cứ.
 - **Giới hạn:** Dùng lại các chứng cứ hiện có. Sinh viên cần tự vẽ sơ đồ, xác nhận AI Critique và xử lý quyền truy cập GitHub. Lượt CI xanh hiện có chỉ chạy Login.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART060 — Final correction and packaging reconciliation
+
+- **Ngày:** 2026-12-03 Asia-Saigon (UTC+07:00).
+- **Input:** Authoritative `unified_execution_ledger.json`, consolidated workbook, current reports/evidence và student-provided `g6_diagram_student.png`.
+- **Output:** Reconciled inventory 121 records (57 PASS, 16 FAIL, 45 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED); rebuilt main report (22 pages), AI Audit PDF và AI Critique PDF; synchronized the submission tree and preserved original AI-generated records, Human Audit history, and evidence references.
+- **Audit controls:** Workbook changes used a backup and openpyxl round-trip verification. Stored JSON evidence was checked for redaction. No API/SUT rerun, no fake evidence, no credentials/JWT, and no student confirmation was fabricated. The G6 PNG is explicitly student-provided; AI Critique remains draft pending student confirmation.
+- **Limitations:** Final readiness still depends on student review/confirmation of AI Critique, final ZIP integrity/security review, and externally verifiable repository accessibility/push status.
 - **Audit verdict:** PENDING HUMAN REVIEW.

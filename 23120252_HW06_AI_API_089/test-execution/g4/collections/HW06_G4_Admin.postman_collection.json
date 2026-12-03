@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "HW06 G4 — Admin Status API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id',value:pm.environment.get('student_id')});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup User Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set('user_token',pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Setup Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set('admin_token',pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "O-SEC-03 — Normal user prohibited",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{user_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/admin/orders/{{fixture_order_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"confirmed\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('FR-12 normal user prohibited',()=>pm.expect(pm.response.code).to.not.eql(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "O-EPBVA-03 — Nonexistent ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/admin/orders/999999/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"confirmed\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('nonexistent order not mutation',()=>pm.expect(pm.response.code).to.not.eql(200))"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

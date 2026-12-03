@@ -1,15 +1,15 @@
 # Self-Assessment Report — HW06
 
-**Current verified score: 089/100.** This is a conservative self-assessment based only on artifacts and evidence currently present. Remote CI pass/fail, three-suite artifact/log statistics, seven published Issues, genuine local Newman console evidence and C-REM-04 UI evidence are now verified. See [G7 rubric audit](report/FINAL_RUBRIC_AUDIT.md) for criterion-level deductions.
+**Current verified score: 092/100.** This is a conservative self-assessment based only on artifacts and evidence currently present. Remote CI pass/fail, three-suite artifact/log statistics, seven published Issues, genuine local Newman console/failed-assertion evidence, C-REM-04 UI evidence and the student-provided G6 diagram are present. See [G7 rubric audit](report/FINAL_RUBRIC_AUDIT.md) for criterion-level deductions.
 
-**Potential after manual actions: 093/100 (estimate).** This is not the current submission grade and must not be used in the ZIP filename unless the listed manual evidence actually exists.
+**Potential after remaining manual confirmations: 093/100 (estimate).** This is not the current official grade; it must not be used as a claim unless the remaining student confirmations and public-access check are completed.
 
 | Category | Max | Current | Rationale |
 |---|---:|---:|---|
 | Login pipeline | 30 | 28 | Design/audit/execution, remote CI and local Newman evidence verified; response-contract limits remain. |
 | Checkout pipeline | 30 | 27 | Remote CI/Issue evidence and cross-API UI rendering evidence verified; `C-HUM-03` remains blocked. |
 | Admin pipeline | 30 | 27 | Remote CI/Issue evidence and C-REM-04 safe-display defect verified; API-only observability limits remain. |
-| Agent Skill | 10 | 7 | Skill/pseudocode/validation exist; self-drawn diagram is missing. |
-| **Total** | **100** | **89** | Honest current submission state; not an official grade. |
+| Agent Skill | 10 | 10 | Pseudocode, reusable Skill, validation outputs and the student-provided self-drawn diagram are present; optional video is not claimed. |
+| **Total** | **100** | **92** | Evidence-backed self-assessment; not an official grade. |
 
-Remaining score-critical manual items are: student-drawn generator diagram, student review of AI Critique, final PDF visual review and ZIP validation. A separate `g4_core_failures.png` is also absent, although the genuine redacted HTML report exists. The official submission filename must use the final evidence-backed self-assessed score, not the potential score.
+Remaining score-critical manual items are: student review/confirmation of AI Critique, final PDF visual review, public repository accessibility confirmation and ZIP validation. The official submission filename uses the current evidence-backed self-assessed score, not the potential score.

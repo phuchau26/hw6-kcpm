@@ -15,7 +15,7 @@ GitHub Actions workflows nằm tại `.github/workflows/`. Hướng dẫn fixtur
 
 # AI Test Generator (G6)
 
-Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, reusable Agent Skill, templates và hai validation design-only. Báo cáo tại [G6 report](report/g6_ai_test_generator.md). Sơ đồ tự vẽ của sinh viên vẫn chưa được thêm; xem [manual actions](report/G6_MANUAL_ACTIONS.md).
+Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, reusable Agent Skill, templates, hai validation design-only và [sơ đồ do sinh viên tự vẽ](ai-test-generator/g6_diagram_student.png). Báo cáo tại [G6 report](report/g6_ai_test_generator.md).
 
 # Tổng kết nộp bài (G7)
 
@@ -23,8 +23,8 @@ Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, r
 - SUT: EShop commit `85af3ba`; base URL thực thi: `http://localhost:3000`.
 - Inventory: 105 AI-generated cases (35/API), 105 Human Audit confirmed, 15 accepted Human Extension cases và 1 blocked supplementary candidate; 121 records tổng.
 - Execution ledger: 57 PASS, 16 FAIL, 45 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED.
-- Current verified self-assessment: **089/100**, xem [self-assessment](SELF_ASSESSMENT_REPORT.md) và [final rubric audit](report/FINAL_RUBRIC_AUDIT.md).
-- Public repository URL: `https://github.com/phuchau26/hw6-kcpm` (sinh viên phải tự xác minh khả năng truy cập public trước khi nộp).
+- Current verified self-assessment: **092/100**, xem [self-assessment](SELF_ASSESSMENT_REPORT.md) và [final rubric audit](report/FINAL_RUBRIC_AUDIT.md). Đây là mức tự đánh giá dựa trên artifacts hiện có, không phải điểm chính thức.
+- Public repository URL: `https://github.com/phuchau26/hw6-kcpm` (trạng thái public phải được sinh viên xác minh khi có network; agent không tự đổi visibility).
 - Lệnh chạy Newman và setup: [G4 README](test-execution/g4/README.md). CI workflows: `.github/workflows/`.
 - AI declaration: AI được dùng cho analysis, generation, audit assistance, automation và documentation; Human Audit đã được sinh viên xác nhận. Chi tiết: [AI Audit](ai/AI_Audit_Report.md), [Prompt Log](ai/prompt_log.md).
 - GitHub Issues #1--#7, remote Actions evidence, local Newman evidence và C-REM-04 UI evidence đã được ghi nhận. Các manual deliverable còn lại nằm tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md): diagram do sinh viên tự vẽ, AI Critique confirmation, PDF visual review và official ZIP. Trạng thái hiện tại vẫn **PARTIAL**, chưa phải final submission ready.

@@ -523,7 +523,7 @@ Harness kiểm tra unique IDs, requirement/oracle có mặt; không sinh invalid
 
 ## 9.4 Sơ đồ và deliverable còn thiếu
 
-Đề yêu cầu student-drawn diagram. diagram_drawing_guide.md chỉ là hướng dẫn, không được tính thay sơ đồ. Tại thời điểm biên tập chưa có student-drawn diagram được xác minh; báo cáo không tạo hình hoàn chỉnh thay sinh viên.
+Đề yêu cầu student-drawn diagram. Artifact `ai-test-generator/g6_diagram_student.png` hiện đã được sinh viên cung cấp và liên kết trong report G6; guide chỉ dùng để đối chiếu, không được coi là sơ đồ thay thế.
 
 Sơ đồ cần Input, contract analysis, coverage, generation, oracle/duplicate gates, Human Audit, Human Extension, freeze và evidence. Nhánh thiếu contract/fixture đi tới recorded limitation hoặc dừng, không quay lại generation vô hạn.
 
@@ -537,9 +537,9 @@ SUT mới cần bộ requirement và fixture capability riêng. Schema policy, a
 
 ## 10.1 AI Critique — bản có AI hỗ trợ
 
-AI hỗ trợ tôi tăng tốc việc trích xuất contract, lập traceability và tạo nhiều test design theo EP/BVA, state transition, security và schema. Tuy nhiên, kết quả ban đầu cho thấy AI không phải test oracle. AI đã tạo các case gần trùng nhau, coi một số assertion có điều kiện là đủ để PASS, và đôi khi mô tả expected result vượt quá phần specification xác định. Những thiếu sót này đặc biệt rõ ở Checkout và Admin Order Status: response contract không đầy đủ, trạng thái đơn hàng có ambiguity, còn fixture/verification route ban đầu chưa đủ để quan sát side effect. Nếu chỉ tin vào số lượng case hoặc HTTP status, các lỗi như client-controlled total, cart không clear, normal-user access to Admin endpoint, và canceled-to-delivered transition có thể bị diễn giải sai hoặc bị bỏ sót. Human Audit vì vậy là bước quyết định: 105 AI-generated records đã được sinh viên xác nhận, correction được giữ tách khỏi baseline, và duplicate được cross-map thay vì xóa lịch sử. Khi thực thi, tôi cũng học được rằng evidence phải gắn với từng Test Case ID, fixture, target request, assertion và actual result; không được dùng một defect-level observation để nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn dù AI có thể đề xuất scenario. Nguyên tắc rút ra là dùng AI như một trợ lý có traceability và quality gate rõ ràng, còn sinh viên chịu trách nhiệm xác nhận requirement, oracle, evidence và các quyết định nghiệp vụ.
+AI hỗ trợ tôi tăng tốc việc trích xuất contract, lập traceability và tạo nhiều test design theo EP/BVA, state transition, security và schema. Tuy nhiên, kết quả ban đầu cho thấy AI không phải test oracle. AI đã tạo các case gần trùng nhau, coi một số assertion có điều kiện là đủ để PASS, và đôi khi mô tả expected result vượt quá phần specification xác định. Những thiếu sót này đặc biệt rõ ở Checkout và Admin Order Status: response contract không đầy đủ, trạng thái đơn hàng có ambiguity, còn fixture/verification route ban đầu chưa đủ để quan sát side effect. Nếu chỉ tin vào số lượng case hoặc HTTP status, các lỗi như client-controlled total, cart không clear, normal-user access to Admin endpoint, và canceled-to-delivered transition có thể bị diễn giải sai hoặc bị bỏ sót. Human Audit vì vậy là bước quyết định: 105 AI-generated records, 15 Human Extension cases và một supplementary candidate BLOCKED được giữ tách theo provenance; duplicate được cross-map thay vì xóa lịch sử. Khi thực thi, tôi học được rằng evidence phải gắn với từng Test Case ID, fixture, target request, assertion và actual result; không được dùng một defect-level observation để nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn dù AI có thể đề xuất scenario. Nguyên tắc rút ra là dùng AI như một trợ lý có traceability và quality gate rõ ràng, còn sinh viên chịu trách nhiệm xác nhận requirement, oracle, evidence và các quyết định nghiệp vụ.
 
-Human Audit vì vậy là bước quyết định: 105 AI-generated records đã được sinh viên xác nhận, correction được giữ tách khỏi baseline, và duplicate được cross-map thay vì xóa lịch sử. Khi thực thi, tôi cũng học được rằng evidence phải gắn với từng Test Case ID, fixture, target request, assertion và actual result; không được dùng một defect-level observation để nâng nhiều case thành PASS/FAIL. Timing, concurrency và UI-only verification vẫn có giới hạn dù AI có thể đề xuất scenario. Nguyên tắc rút ra là dùng AI như một trợ lý có traceability và quality gate rõ ràng, còn sinh viên chịu trách nhiệm xác nhận requirement, oracle, evidence và các quyết định nghiệp vụ.
+Human Audit đã được sinh viên xác nhận cho baseline và corrections được giữ tách khỏi original records. Bản AI Critique này vẫn cần sinh viên đọc và xác nhận nội dung cuối trước khi nộp.
 
 Bản có AI hỗ trợ, chờ sinh viên đọc và xác nhận.
 
@@ -547,7 +547,7 @@ Bản có AI hỗ trợ, chờ sinh viên đọc và xác nhận.
 
 Kết quả cuối: 121 records, 57 PASS, 16 FAIL và bảy defect reports. Còn 45 exploratory observations, hai cross-mapped và C-HUM-03 BLOCKED. Checkout/Admin thiếu normative response schema; pass CI demo chỉ có Login. Các giới hạn này không cho phép tuyên bố full conformance.
 
-Giá trị bài làm nằm ở invariant-based assertions, state verification, Human Audit và evidence thật. Còn cần xác nhận student-drawn diagram, AI Critique và repository accessibility theo đề. Tự đánh giá hiện tại **89/100**: Login 28/30, Checkout 27/30, Admin 27/30 và Agent Skill 7/10. Điểm giữ theo evidence và rubric [S1].
+Giá trị bài làm nằm ở invariant-based assertions, state verification, Human Audit và evidence thật. Student-drawn diagram, local Newman screenshots và bảy Issue screenshots đã có; AI Critique confirmation và public repository accessibility vẫn là gates cần sinh viên xác nhận. Tự đánh giá hiện tại **92/100**: Login 28/30, Checkout 27/30, Admin 27/30 và Agent Skill 10/10. Đây là self-assessment theo evidence, không phải điểm chính thức [S1].
 
 # Phụ lục — Tóm tắt AI Audit
 

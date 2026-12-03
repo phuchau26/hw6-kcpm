@@ -1,8 +1,7 @@
 # Hướng dẫn sinh viên tự vẽ Algorithm Diagram
 
-**PENDING STUDENT-DRAWN DIAGRAM.** Tài liệu này chỉ hướng dẫn cách tự vẽ; không
-phải là sơ đồ do AI tạo thay sinh viên. Lưu sơ đồ đã tự vẽ tại
-`ai-test-generator/student_drawn_algorithm_diagram.<svg|png|drawio>`.
+**SƠ ĐỒ DO SINH VIÊN TỰ VẼ.** Tài liệu này ghi lại cách đọc và đối chiếu sơ đồ.
+Sơ đồ đã vẽ được lưu tại `ai-test-generator/g6_diagram_student.png`.
 
 ## Bố cục đề xuất trên draw.io
 

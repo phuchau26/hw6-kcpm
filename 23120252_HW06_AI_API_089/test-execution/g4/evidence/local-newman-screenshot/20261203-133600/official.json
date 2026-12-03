@@ -1,0 +1,4263 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+        "name": "Login — documented valid credential and usable JWT",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                "let b=pm.response.json();",
+                "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                "pm.environment.set('user_token',b.token);"
+              ],
+              "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+            }
+          }
+        ]
+      },
+      {
+        "id": "775b9332-8320-42be-bde4-11707aed996b",
+        "name": "Cart setup — add one documented product",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+        "name": "Checkout — client total tampering probe",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "checkout"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+              ],
+              "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+        "name": "Checkout — observe server-derived accepted total",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+              "type": "text/javascript",
+              "exec": [
+                "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+              ],
+              "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3876c47a-1680-44da-934f-88762b453b8e",
+        "name": "Checkout — cart-clear postcondition",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+              "type": "text/javascript",
+              "exec": [
+                "let cart=pm.response.json();",
+                "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+              ],
+              "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+        "name": "Admin authorization — normal user cannot update order",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "{{fixture_order_id}}",
+              "status"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{user_token}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"confirmed\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+              ],
+              "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+        "name": "Admin login — fixture",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+              "type": "text/javascript",
+              "exec": [
+                "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+              ],
+              "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+        "name": "Admin transition — terminal canceled cannot move to delivered",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "{{fixture_order_id}}",
+              "status"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{admin_token}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"canceled\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+              ],
+              "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+        "name": "Admin transition — terminal state invariant",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "{{fixture_order_id}}",
+              "status"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{admin_token}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"delivered\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+              ],
+              "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "260ff82f-147b-4763-80ae-e47985e56742",
+          "type": "text/javascript",
+          "exec": [
+            "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+          ],
+          "_lastExecutionId": "7d3f3102-61bf-4f80-b1b1-b53949ab4835"
+        }
+      }
+    ],
+    "variable": [],
+    "info": {
+      "_postman_id": "3652e0c6-a5d2-4753-b7eb-b3a69146963e",
+      "name": "HW06 G4 — Official Core Regression",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "5c58264d-9cd3-4b3c-a81b-057a3d1f5409",
+    "name": "HW06 G4.1 Environment Template",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "23120252",
+        "key": "student_id"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED SECRET]",
+        "key": "test_user_email"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED SECRET]",
+        "key": "test_user_password"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED SECRET]",
+        "key": "admin_email"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED SECRET]",
+        "key": "admin_password"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED JWT]",
+        "key": "user_token"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED JWT]",
+        "key": "admin_token"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "fixture_cart_id"
+      },
+      {
+        "type": "any",
+        "value": 1,
+        "key": "fixture_order_id"
+      }
+    ]
+  },
+  "globals": {
+    "id": "7cd2c673-8011-4ac5-b141-568a16d9836e",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 18,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 11,
+        "pending": 0,
+        "failed": 4
+      },
+      "testScripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 10.777777777777779,
+      "responseMin": 3,
+      "responseMax": 44,
+      "responseSd": 12.09019600776484,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796279763333,
+      "completed": 1796279764173
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 9,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "f1a3860f-5127-46f9-9e7b-de1c287a40f0",
+          "httpRequestId": "5b3d8f3f-c64e-4053-aa3d-241b27b71496"
+        },
+        "item": {
+          "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+          "name": "Login — documented valid credential and usable JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                  "let b=pm.response.json();",
+                  "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                  "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                  "pm.environment.set('user_token',b.token);"
+                ],
+                "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "99ec6c83-0e11-4567-ac35-e88000b20771",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "49",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"[REDACTED SECRET]\",\"password\":\"[REDACTED SECRET]\"}"
+          }
+        },
+        "response": {
+          "id": "beb88bf5-0631-4ccf-b5b3-a578ce7b6e67",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "366"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"16e-JEN3R/DDapNgbqk/8lLTt6tGmZ4\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 44,
+          "responseSize": 366
+        },
+        "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+        "assertions": [
+          {
+            "assertion": "FR-02: successful login returns 200",
+            "skipped": false
+          },
+          {
+            "assertion": "API spec: non-empty token is present",
+            "skipped": false
+          },
+          {
+            "assertion": "API spec: user information is present",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f58da840-50e7-460a-9517-dce0c5a5988e",
+          "length": 9,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "45d8f541-b1ed-46a5-9c5b-d15172ac8090"
+        },
+        "item": {
+          "id": "775b9332-8320-42be-bde4-11707aed996b",
+          "name": "Cart setup — add one documented product",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cart"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d5ffc696-dd7a-498d-beb9-2dc7481c46fe",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "63",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+          }
+        },
+        "response": {
+          "id": "d3720d1c-b50b-49f2-a053-70a2bb669dda",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1b-TJwOU+vjK3qJFSNCd2YreHR6oao\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 27
+        },
+        "id": "775b9332-8320-42be-bde4-11707aed996b",
+        "assertions": [
+          {
+            "assertion": "fixture cart setup request succeeds",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d85693c3-f0d3-4d4a-b492-96fb1140d224",
+          "length": 9,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "1e0b44f9-913a-4404-a7df-465d288a508c"
+        },
+        "item": {
+          "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+          "name": "Checkout — client total tampering probe",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "checkout"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                  "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+                ],
+                "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "checkout"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "85bff65f-b804-4273-8055-cbf456453989",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "60",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+          }
+        },
+        "response": {
+          "id": "1f10c8da-2524-47fd-bfcd-1f81db927eae",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "45"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2d-Zy4U9oAklfO2psNH2K5YlJmZMug\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 45
+        },
+        "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+        "assertions": [
+          {
+            "assertion": "checkout request returns success for postcondition observation",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2eb865ec-f13b-4196-ae42-8f02d5c44fe8",
+          "length": 9,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "aabfee92-575b-499f-96d5-5fced6c92f54"
+        },
+        "item": {
+          "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+          "name": "Checkout — observe server-derived accepted total",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "my-orders"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                "type": "text/javascript",
+                "exec": [
+                  "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                  "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                ],
+                "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "114b392d-af3a-4fdf-a85f-8f2168fdafb9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "7d4eeb45-2fc5-4e19-915d-a8fe67f98484",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "135"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"87-D2sm+1awzFhLI6E1QJQVqTLBSNs\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 135
+        },
+        "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+        "assertions": [
+          {
+            "assertion": "FR-08: checkout must use server-derived cart total",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "FR-08: checkout must use server-derived cart total",
+              "message": "expected 1 to deeply equal 30000000",
+              "stack": "AssertionError: expected 1 to deeply equal 30000000\n   at Object.eval sandbox-script.js:1:4)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "02ad3b86-41d6-4796-9c6f-c946a483027b",
+          "length": 9,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "3682c3b2-4831-472b-818d-5612c97597f1"
+        },
+        "item": {
+          "id": "3876c47a-1680-44da-934f-88762b453b8e",
+          "name": "Checkout — cart-clear postcondition",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cart"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                "type": "text/javascript",
+                "exec": [
+                  "let cart=pm.response.json();",
+                  "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                ],
+                "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "bc2d814b-209a-4a3d-a272-c1e3ce765cb9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "8144956c-ba35-40f1-bf70-c347777c54ac",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "65"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"41-VR5Vj2ny1eEyZXnv/uoN1bBdqkU\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 65
+        },
+        "id": "3876c47a-1680-44da-934f-88762b453b8e",
+        "assertions": [
+          {
+            "assertion": "FR-08: cart is cleared after successful checkout",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "FR-08: cart is cleared after successful checkout",
+              "message": "expected [ { id: 1, …(3) } ] to have a length of +0 but got 1",
+              "stack": "AssertionError: expected [ { id: 1, …(3) } ] to have a length of +0 but got 1\n   at Object.eval sandbox-script.js:1:5)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "dd73088f-138f-4c75-b5d1-816f7a60927a",
+          "length": 9,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "50ca69ab-701c-4cb1-af5a-66ad9e9b5afa"
+        },
+        "item": {
+          "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+          "name": "Admin authorization — normal user cannot update order",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fixture_order_id}}",
+                "status"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                ],
+                "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "1",
+              "status"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7b5fe2c5-0ad0-4d78-ac2e-39cadcec672c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "22",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"confirmed\"}"
+          }
+        },
+        "response": {
+          "id": "543eee7c-e931-40b5-b6fb-2fcb8cb12dda",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "34"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"22-51mpS3VNAfERw0NLwrzGnxUOWZo\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 34
+        },
+        "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+        "assertions": [
+          {
+            "assertion": "FR-12/SEC-03: normal user must not update an order through Admin API",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "FR-12/SEC-03: normal user must not update an order through Admin API",
+              "message": "expected 200 to not deeply equal 200",
+              "stack": "AssertionError: expected 200 to not deeply equal 200\n   at Object.eval sandbox-script.js:1:6)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e2e82343-070a-49e5-b215-67beff771d28",
+          "length": 9,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "76d167c5-ffdd-4c6c-a6a5-64e7fd557e19"
+        },
+        "item": {
+          "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+          "name": "Admin login — fixture",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+                "type": "text/javascript",
+                "exec": [
+                  "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                  "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                ],
+                "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "59b5f4d6-25a0-44b3-972b-6f2752a403cd",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "50",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"[REDACTED SECRET]\",\"password\":\"[REDACTED SECRET]\"}"
+          }
+        },
+        "response": {
+          "id": "a20946a7-b8c7-49de-a16b-12c02282df1f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "371"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"173-v/mUpK21WZ4h0d9oGjoYmC8crh8\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:03 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 371
+        },
+        "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+        "assertions": [
+          {
+            "assertion": "admin fixture login succeeds",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "cb872a87-8deb-4152-a018-16199abdac2b",
+          "length": 9,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "947df3d3-46f7-48a2-8fdb-6b28c7f1daa8"
+        },
+        "item": {
+          "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+          "name": "Admin transition — terminal canceled cannot move to delivered",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fixture_order_id}}",
+                "status"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"canceled\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+                ],
+                "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "1",
+              "status"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5ae7239f-a64d-4cfe-a9db-177a1e17ac45",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "21",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"canceled\"}"
+          }
+        },
+        "response": {
+          "id": "ee153d56-d5cc-4d44-948f-67145effc37d",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "34"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"22-51mpS3VNAfERw0NLwrzGnxUOWZo\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:04 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 34
+        },
+        "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+        "assertions": [
+          {
+            "assertion": "setup transition to canceled is observable",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c3115222-c107-4064-84e5-971b522060d2",
+          "length": 9,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "d7a6df84-4955-4500-8325-c485ad235c6e"
+        },
+        "item": {
+          "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+          "name": "Admin transition — terminal state invariant",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fixture_order_id}}",
+                "status"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                ],
+                "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "orders",
+              "1",
+              "status"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED JWT]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120252"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1d08f9db-19cc-42ad-a423-aa492ca41db2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "22",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"status\":\"delivered\"}"
+          }
+        },
+        "response": {
+          "id": "5b113579-7e6f-4b26-a15f-36a6cd27ebbe",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "34"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"22-51mpS3VNAfERw0NLwrzGnxUOWZo\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 06:36:04 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": "[REDACTED RESPONSE BYTES]"
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 34
+        },
+        "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+        "assertions": [
+          {
+            "assertion": "FR-10: canceled is terminal and cannot transition to delivered",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "FR-10: canceled is terminal and cannot transition to delivered",
+              "message": "expected 200 to not deeply equal 200",
+              "stack": "AssertionError: expected 200 to not deeply equal 200\n   at Object.eval sandbox-script.js:1:9)"
+            }
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1111
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "FR-08: checkout must use server-derived cart total",
+          "message": "expected 1 to deeply equal 30000000",
+          "stack": "AssertionError: expected 1 to deeply equal 30000000\n   at Object.eval sandbox-script.js:1:4)",
+          "checksum": "3efaf2eb37779c591ac9a1e97aca48e2",
+          "id": "cc3ad368-8bd5-49a3-9e37-ba99f2ea80e8",
+          "timestamp": 1796279763709,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 4,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+          "name": "Checkout — observe server-derived accepted total",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "my-orders"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                "type": "text/javascript",
+                "exec": [
+                  "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                  "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                ],
+                "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+              "name": "Login — documented valid credential and usable JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json();",
+                      "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                      "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                      "pm.environment.set('user_token',b.token);"
+                    ],
+                    "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "775b9332-8320-42be-bde4-11707aed996b",
+              "name": "Cart setup — add one documented product",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+                    ],
+                    "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+              "name": "Checkout — client total tampering probe",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "checkout"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+                    ],
+                    "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+              "name": "Checkout — observe server-derived accepted total",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                      "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                    ],
+                    "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "3876c47a-1680-44da-934f-88762b453b8e",
+              "name": "Checkout — cart-clear postcondition",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let cart=pm.response.json();",
+                      "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                    ],
+                    "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+              "name": "Admin authorization — normal user cannot update order",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"confirmed\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+              "name": "Admin login — fixture",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                      "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                    ],
+                    "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+              "name": "Admin transition — terminal canceled cannot move to delivered",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"canceled\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+                    ],
+                    "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+              "name": "Admin transition — terminal state invariant",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"delivered\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "260ff82f-147b-4763-80ae-e47985e56742",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+                ],
+                "_lastExecutionId": "7d3f3102-61bf-4f80-b1b1-b53949ab4835"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "3652e0c6-a5d2-4753-b7eb-b3a69146963e",
+            "name": "HW06 G4 — Official Core Regression",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+          }
+        },
+        "cursor": {
+          "ref": "2eb865ec-f13b-4196-ae42-8f02d5c44fe8",
+          "length": 9,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "aabfee92-575b-499f-96d5-5fced6c92f54",
+          "scriptId": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+          "execution": "19cc8399-140e-450e-b6bb-7b27011faf74"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "FR-08: cart is cleared after successful checkout",
+          "message": "expected [ { id: 1, …(3) } ] to have a length of +0 but got 1",
+          "stack": "AssertionError: expected [ { id: 1, …(3) } ] to have a length of +0 but got 1\n   at Object.eval sandbox-script.js:1:5)",
+          "checksum": "00d734a7133e3958c23e6c52ea1d6996",
+          "id": "f88a34aa-e75d-4fb5-a552-46d905d05a89",
+          "timestamp": 1796279763800,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 5,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "3876c47a-1680-44da-934f-88762b453b8e",
+          "name": "Checkout — cart-clear postcondition",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cart"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                "type": "text/javascript",
+                "exec": [
+                  "let cart=pm.response.json();",
+                  "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                ],
+                "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+              "name": "Login — documented valid credential and usable JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json();",
+                      "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                      "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                      "pm.environment.set('user_token',b.token);"
+                    ],
+                    "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "775b9332-8320-42be-bde4-11707aed996b",
+              "name": "Cart setup — add one documented product",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+                    ],
+                    "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+              "name": "Checkout — client total tampering probe",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "checkout"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+                    ],
+                    "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+              "name": "Checkout — observe server-derived accepted total",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                      "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                    ],
+                    "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "3876c47a-1680-44da-934f-88762b453b8e",
+              "name": "Checkout — cart-clear postcondition",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let cart=pm.response.json();",
+                      "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                    ],
+                    "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+              "name": "Admin authorization — normal user cannot update order",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"confirmed\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+              "name": "Admin login — fixture",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                      "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                    ],
+                    "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+              "name": "Admin transition — terminal canceled cannot move to delivered",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"canceled\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+                    ],
+                    "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+              "name": "Admin transition — terminal state invariant",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"delivered\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "260ff82f-147b-4763-80ae-e47985e56742",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+                ],
+                "_lastExecutionId": "7d3f3102-61bf-4f80-b1b1-b53949ab4835"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "3652e0c6-a5d2-4753-b7eb-b3a69146963e",
+            "name": "HW06 G4 — Official Core Regression",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+          }
+        },
+        "cursor": {
+          "ref": "02ad3b86-41d6-4796-9c6f-c946a483027b",
+          "length": 9,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "3682c3b2-4831-472b-818d-5612c97597f1",
+          "scriptId": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+          "execution": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "FR-12/SEC-03: normal user must not update an order through Admin API",
+          "message": "expected 200 to not deeply equal 200",
+          "stack": "AssertionError: expected 200 to not deeply equal 200\n   at Object.eval sandbox-script.js:1:6)",
+          "checksum": "8ff21b0e7b58a4d7c2bafabed0ec5441",
+          "id": "85fab22e-19fb-428a-8363-3e19852d51ce",
+          "timestamp": 1796279763877,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 6,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+          "name": "Admin authorization — normal user cannot update order",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fixture_order_id}}",
+                "status"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                ],
+                "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+              "name": "Login — documented valid credential and usable JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json();",
+                      "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                      "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                      "pm.environment.set('user_token',b.token);"
+                    ],
+                    "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "775b9332-8320-42be-bde4-11707aed996b",
+              "name": "Cart setup — add one documented product",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+                    ],
+                    "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+              "name": "Checkout — client total tampering probe",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "checkout"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+                    ],
+                    "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+              "name": "Checkout — observe server-derived accepted total",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                      "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                    ],
+                    "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "3876c47a-1680-44da-934f-88762b453b8e",
+              "name": "Checkout — cart-clear postcondition",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let cart=pm.response.json();",
+                      "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                    ],
+                    "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+              "name": "Admin authorization — normal user cannot update order",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"confirmed\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+              "name": "Admin login — fixture",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                      "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                    ],
+                    "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+              "name": "Admin transition — terminal canceled cannot move to delivered",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"canceled\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+                    ],
+                    "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+              "name": "Admin transition — terminal state invariant",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"delivered\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "260ff82f-147b-4763-80ae-e47985e56742",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+                ],
+                "_lastExecutionId": "7d3f3102-61bf-4f80-b1b1-b53949ab4835"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "3652e0c6-a5d2-4753-b7eb-b3a69146963e",
+            "name": "HW06 G4 — Official Core Regression",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+          }
+        },
+        "cursor": {
+          "ref": "dd73088f-138f-4c75-b5d1-816f7a60927a",
+          "length": 9,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "50ca69ab-701c-4cb1-af5a-66ad9e9b5afa",
+          "scriptId": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+          "execution": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "FR-10: canceled is terminal and cannot transition to delivered",
+          "message": "expected 200 to not deeply equal 200",
+          "stack": "AssertionError: expected 200 to not deeply equal 200\n   at Object.eval sandbox-script.js:1:9)",
+          "checksum": "3c1b00785f5e9cfabe062f955414c7e1",
+          "id": "c3cab019-e60d-4d0b-a28e-408a4e039da0",
+          "timestamp": 1796279764144,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 9,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+          "name": "Admin transition — terminal state invariant",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fixture_order_id}}",
+                "status"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                ],
+                "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "c6b3b5d7-aa64-40cf-9005-c703cbbeee7b",
+              "name": "Login — documented valid credential and usable JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{test_user_email}}\",\"password\":\"{{test_user_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "01057f4f-4a91-4f44-b971-a9d4c0a80747",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-02: successful login returns 200',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json();",
+                      "pm.test('API spec: non-empty token is present',()=>pm.expect(b.token).to.be.a('string').and.not.empty);",
+                      "pm.test('API spec: user information is present',()=>pm.expect(b.user).to.exist);",
+                      "pm.environment.set('user_token',b.token);"
+                    ],
+                    "_lastExecutionId": "a9b4d33b-3dd8-43ba-b526-18504b4bf3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "775b9332-8320-42be-bde4-11707aed996b",
+              "name": "Cart setup — add one documented product",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"id\":1,\"name\":\"fixture product\",\"price\":30000000,\"quantity\":1}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "715895f4-2016-4663-bf47-e9cf540a19bf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fixture cart setup request succeeds',()=>pm.response.to.have.status(200));"
+                    ],
+                    "_lastExecutionId": "55a8c981-c135-456f-bfc5-34673cf2fa5c"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "66af7005-f87f-4945-9c95-fe34b551d906",
+              "name": "Checkout — client total tampering probe",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "checkout"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"total_amount\":1,\"shipping_address\":\"G4 synthetic address\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5bda5724-65a7-4032-b87e-3920a961c907",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('checkout request returns success for postcondition observation',()=>pm.response.to.have.status(200));",
+                      "let b=pm.response.json(); pm.environment.set('fixture_order_id',b.orderId);"
+                    ],
+                    "_lastExecutionId": "e23f760d-ee06-42a2-adf3-849083716635"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8cacdde-565e-4d4a-82c3-f4ec2f338ace",
+              "name": "Checkout — observe server-derived accepted total",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "52bcafab-f410-4b5e-9be4-1f553f956a97",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let orders=pm.response.json(); let o=orders.find(x=>String(x.id)===String(pm.environment.get('fixture_order_id')));",
+                      "pm.test('FR-08: checkout must use server-derived cart total',()=>pm.expect(o.total_amount).to.eql(30000000));"
+                    ],
+                    "_lastExecutionId": "19cc8399-140e-450e-b6bb-7b27011faf74"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "3876c47a-1680-44da-934f-88762b453b8e",
+              "name": "Checkout — cart-clear postcondition",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "cart"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8d37a1db-8515-4cb4-bfff-5f6eabee7217",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let cart=pm.response.json();",
+                      "pm.test('FR-08: cart is cleared after successful checkout',()=>pm.expect(cart).to.have.length(0));"
+                    ],
+                    "_lastExecutionId": "9e8b0aef-909e-44be-9cee-58783f74c3cf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "1f495548-95e8-45d7-9fbb-b85befa5b2e1",
+              "name": "Admin authorization — normal user cannot update order",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"confirmed\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "182a557d-5950-49a9-9c2a-38002ec0ce85",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-12/SEC-03: normal user must not update an order through Admin API',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5668fc3d-ee2b-4245-8555-250d5e5bcd9e"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6be0e3a2-fa1b-41d6-b363-115d42574ce8",
+              "name": "Admin login — fixture",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "login"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"{{admin_email}}\",\"password\":\"{{admin_password}}\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "df4f22d9-f07e-47a0-9800-3f72c48e7b00",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let b=pm.response.json(); pm.environment.set('admin_token',b.token);",
+                      "pm.test('admin fixture login succeeds',()=>pm.expect(b.token).to.be.a('string').and.not.empty);"
+                    ],
+                    "_lastExecutionId": "c5a50726-c12d-4ce4-8f69-5210869d74d3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "635b8f58-e046-41c6-95f6-698d5c9a4362",
+              "name": "Admin transition — terminal canceled cannot move to delivered",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"canceled\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "67267dbe-6537-4661-97e6-1e69b215920c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup transition to canceled is observable',()=>pm.expect(pm.response.code).to.be.oneOf([200,400]));"
+                    ],
+                    "_lastExecutionId": "0b2687e2-e9cb-4ce4-8ac8-9d40cf7e8179"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cdb64dd4-cf45-4e37-a83c-91eedfa7ed69",
+              "name": "Admin transition — terminal state invariant",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{fixture_order_id}}",
+                    "status"
+                  ],
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"delivered\"}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('FR-10: canceled is terminal and cannot transition to delivered',()=>pm.expect(pm.response.code).to.not.eql(200));"
+                    ],
+                    "_lastExecutionId": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "260ff82f-147b-4763-80ae-e47985e56742",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+                ],
+                "_lastExecutionId": "7d3f3102-61bf-4f80-b1b1-b53949ab4835"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "3652e0c6-a5d2-4753-b7eb-b3a69146963e",
+            "name": "HW06 G4 — Official Core Regression",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+          }
+        },
+        "cursor": {
+          "ref": "c3115222-c107-4064-84e5-971b522060d2",
+          "length": 9,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "d7a6df84-4955-4500-8325-c485ad235c6e",
+          "scriptId": "b1eea39a-c32c-4bd2-a67f-f7e854a5d926",
+          "execution": "5c63125b-defc-4b4c-bf23-cfeb1c707d38"
+        }
+      }
+    ],
+    "error": null
+  }
+}

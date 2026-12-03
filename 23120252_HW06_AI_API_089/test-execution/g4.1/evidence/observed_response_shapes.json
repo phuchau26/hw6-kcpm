@@ -1,0 +1,36 @@
+[
+  {
+    "request": "01 Login — documented test user",
+    "status": 200,
+    "top_level_shape": [
+      "message",
+      "token",
+      "user"
+    ]
+  },
+  {
+    "request": "02 Cart — authenticated accessibility",
+    "status": 200,
+    "top_level_shape": [
+      "<array>",
+      "item_keys=[]"
+    ]
+  },
+  {
+    "request": "03 Login — documented Admin account",
+    "status": 200,
+    "top_level_shape": [
+      "message",
+      "token",
+      "user"
+    ]
+  },
+  {
+    "request": "04 Admin orders — authenticated accessibility",
+    "status": 200,
+    "top_level_shape": [
+      "<array>",
+      "item_keys=[]"
+    ]
+  }
+]

@@ -6,13 +6,13 @@
 \textbf{AI tools:} Codex/ChatGPT trong môi trường agent; Postman/Newman là công cụ thực thi.
 
 \section*{Tuyên bố sử dụng AI}
-AI được dùng cho specification analysis, test-design generation, traceability, AI-assisted audit recommendations, automation assistance, documentation và quality validation. Human Audit verdict của 105 records được sinh viên xác nhận; AI không tự xác nhận thay sinh viên.
+AI được dùng cho specification analysis, test-design generation, traceability, AI-assisted audit recommendations, automation assistance, documentation và quality validation. Human Audit verdict của baseline và supplementary recommendations được sinh viên xác nhận; AI không tự xác nhận thay sinh viên. Inventory cuối gồm 105 AI-generated records, 15 Human Extension records và một supplementary candidate BLOCKED.
 
 \section*{Audit trail}
 Prompt Log tại \texttt{ai/prompt\_log.md} và AI Audit Markdown tại \texttt{ai/AI\_Audit\_Report.md} lưu timestamp, mục đích, output summary, artifact và Human-review state. AI-02 working form được cập nhật theo artifact. Các historical output không có transcript đầy đủ được mô tả trung thực, không dựng lại prompt/output/timestamp.
 
 \section*{Controls}
-Original AI-generated records được bảo toàn; correction và duplicate disposition lưu riêng. PASS/FAIL execution chỉ nhận khi có fixture, request, assertion, actual result và evidence locator. Secrets/JWT/password được redact. Sơ đồ generator tự vẽ, console screenshot, GitHub Issues và remote CI screenshots không do AI tạo và đang được ghi pending nếu chưa có evidence thật.
+Original AI-generated records được bảo toàn; correction và duplicate disposition lưu riêng. PASS/FAIL execution chỉ nhận khi có fixture, request, assertion, actual result và evidence locator. Secrets/JWT/password được redact. Sơ đồ generator \texttt{g6\_diagram\_student.png}, console screenshot, GitHub Issues và remote CI screenshots là artifacts do sinh viên cung cấp hoặc từ execution thật; không được AI tạo thay thế.
 
 \section*{Reference}
 Xem Markdown Audit Report, Prompt Log và AI-02 form kèm submission để có chi tiết đầy đủ.

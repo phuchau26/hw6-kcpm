@@ -2,11 +2,11 @@
 
 ## Mandatory actions
 
-1. **Student-drawn diagram** — rubric §7; points at risk: Agent Skill. Draw the flow from `ai-test-generator/diagram_drawing_guide.md`, review it against pseudocode, save it as `ai-test-generator/student-drawn-diagram.png` or `.pdf`, and add its link to the G6 report. Do not use an AI-generated finished diagram.
-2. **Local Newman evidence — PARTIALLY COMPLETE.** `g4_header_verification.png` is a readable genuine console capture and actual JSON independently verifies 9 requests, 11 assertions (7 PASS/4 FAIL), 840 ms and Student ID 9/9. The separate requested file `g4_core_failures.png` is not currently present; retain the redacted genuine HTML and add that image only if a separate GUI screenshot is required by the marker.
+1. **Student-drawn diagram — COMPLETE.** `ai-test-generator/g6_diagram_student.png` is the student-provided diagram; it is linked from the G6 report and is not represented as AI-generated.
+2. **Local Newman evidence — COMPLETE for stored artifacts.** `g4_header_verification.png`, `g4_newman_console.png` and `g4_core_failures.png` are present alongside the redacted JSON/HTML. The local screenshot run is a 9-request/11-assertion regression subset (7 PASS/4 FAIL); it is not the 121-record ledger.
 3. **GitHub Issue screenshots — COMPLETE.** Six genuine images `issue_1.png`…`issue_6.png` were inspected against Issues [#1](https://github.com/phuchau26/hw6-kcpm/issues/1)--[#6](https://github.com/phuchau26/hw6-kcpm/issues/6). Do not replace them with cropped/edited evidence.
 4. **Remote CI screenshots — COMPLETE for Actions summary/artifact evidence.** `ci_pass.png`, `ci_fail.png`, `ci_regression_steps.png` and `ci_artifacts.png` were inspected against the verified remote runs. Optional per-suite HTML screenshots remain useful but are not claimed as present.
-5. **Review AI Critique** — rubric §10. Read/edit/confirm `report/AI_Critique.md` (231 words) and preserve the AI-assistance declaration.
+5. **Review AI Critique** — rubric §10. Read/edit/confirm `report/AI_Critique.md` (within 200–300 words) and preserve the AI-assistance declaration.
 6. **Inspect rendered PDFs** — rubric §9/14. Main report, AI Audit and AI Critique PDFs now exist under `report/`. Review their final content after evidence is integrated; do not claim a screenshot/action is included until it exists.
 7. **Repository accessibility** — rubric §14. A read-only local Git-history/current-tree pattern scan found no GitHub token, AWS-key or JWT-shaped value. Before submission, still inspect Settings → General → Danger Zone and confirm the intended visibility; change it manually only if you authorize it, then verify the URL while logged out.
 

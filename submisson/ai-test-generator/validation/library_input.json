@@ -1,1 +1,0 @@
-{"api":"POST /loans/:bookId","requirements":["LIB-FR-04","LIB-SEC-01"],"parameters":[{"name":"bookId","required":true,"constraints":["format unspecified"]},{"name":"memberId","required":true,"constraints":[]}],"states":["available","on_loan"],"edges":["available->on_loan"],"response_constraints":[],"ambiguities":["overdue response schema","loan retry policy"]}
