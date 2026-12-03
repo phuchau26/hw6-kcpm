@@ -1,3 +1,6 @@
+a9ddf16 2026-12-03T09:52:33Z Record verified full regression result on codex
+60c3cf8 2026-12-03T09:51:12Z Run full HW06 regression on codex and add G6 reference
+f27a25b 2026-12-03T09:30:19Z Finalize HW06 report and assemble submission draft
 7363a90 2026-12-03T16:11:33+07:00 docs-hw06-report-rewrite
 ce4967e 2026-12-03T14:54:12+07:00 docs_HW06_update_git_log_final
 dcef6e7 2026-12-03T14:54:00+07:00 docs_HW06_report_pdf_cleanup

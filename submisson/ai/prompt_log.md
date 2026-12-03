@@ -2120,8 +2120,8 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 
 Hai file để bạn lấy:
 
-- [Báo cáo PDF](D:/HCMUS/KCPM/HW6/23120252_HW06_AI_API_000/report/23120252_HW06_API_Testing_Report.pdf)
-- [Báo cáo Markdown](D:/HCMUS/KCPM/HW6/23120252_HW06_AI_API_000/report/23120252_HW06_API_Testing_Report.md)
+- [Báo cáo PDF](../report/23120252_HW06_API_Testing_Report.pdf)
+- [Báo cáo Markdown](../report/23120252_HW06_API_Testing_Report.md)
 
 Các file nguồn vẫn được giữ nguyên. Báo cáo dài vì chứa toàn văn, không chỉ tóm tắt. Việc gộp file không thay thế phần sơ đồ sinh viên tự vẽ và xác nhận AI Critique còn thiếu.
 

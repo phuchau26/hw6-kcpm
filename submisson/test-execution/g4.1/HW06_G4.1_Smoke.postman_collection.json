@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "HW06 G4.1 — Infrastructure Smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [{
+    "listen": "prerequest",
+    "script": { "type": "text/javascript", "exec": [
+      "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('student_id') });"
+    ] }
+  }],
+  "item": [
+    {
+      "name": "01 Login — documented test user",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"email\": \"{{test_user_email}}\",\n  \"password\": \"{{test_user_password}}\"\n}"},
+        "url": "{{base_url}}/api/login"
+      },
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('FR-02 documented successful-login status is 200', function () { pm.response.to.have.status(200); });",
+        "var body = pm.response.json();",
+        "pm.test('API specification success response contains a non-empty JWT token', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });",
+        "pm.test('API specification success response contains user information', function () { pm.expect(body.user).to.exist; });",
+        "pm.environment.set('user_token', body.token);"
+      ]}}]
+    },
+    {
+      "name": "02 Cart — authenticated accessibility",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{user_token}}"}],
+        "url": "{{base_url}}/api/cart"
+      },
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Authenticated Cart request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+        "pm.test('Cart response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+      ]}}]
+    },
+    {
+      "name": "03 Login — documented Admin account",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"},
+        "url": "{{base_url}}/api/login"
+      },
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Admin login smoke status is 200', function () { pm.response.to.have.status(200); });",
+        "var body = pm.response.json(); pm.environment.set('admin_token', body.token);",
+        "pm.test('Admin login returns token for protected smoke request', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });"
+      ]}}]
+    },
+    {
+      "name": "04 Admin orders — authenticated accessibility",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{admin_token}}"}],
+        "url": "{{base_url}}/api/admin/orders"
+      },
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Authenticated Admin orders request is reachable for smoke infrastructure', function () { pm.response.to.have.status(200); });",
+        "pm.test('Admin orders response is parseable JSON for observability discovery', function () { pm.expect(function () { pm.response.json(); }).not.to.throw(); });"
+      ]}}]
+    }
+  ]
+}

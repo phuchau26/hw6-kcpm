@@ -5,7 +5,7 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/hw06-ci-pass-demo.yml'
-      - '23120252_HW06_AI_API_000/test-execution/ci/**'
+      - 'test-execution/ci/**'
   workflow_dispatch:
 
 permissions:
@@ -44,9 +44,8 @@ jobs:
           echo 'SUT did not become ready' >&2
           exit 1
       - name: Create isolated CI fixture and environment
-        run: node 23120252_HW06_AI_API_000/test-execution/ci/prepare_ci_environment.js "$RUNNER_TEMP/hw06-ci.environment.json"
+        run: node test-execution/ci/prepare_ci_environment.js "$RUNNER_TEMP/hw06-ci.environment.json"
       - name: Run meaningful Login API passing demonstration
-        working-directory: 23120252_HW06_AI_API_000
         run: |
           raw_dir="$(mktemp -d "$RUNNER_TEMP/hw06-login.XXXXXX")"
           trap 'rm -rf "$raw_dir"' EXIT
@@ -63,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hw06-ci-login-smoke-${{ github.sha }}
-          path: 23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass
+          path: test-execution/ci-artifacts/pass
           if-no-files-found: error
       - name: Cleanup SUT
         if: always()

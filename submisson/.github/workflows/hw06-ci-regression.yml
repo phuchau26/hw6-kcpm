@@ -5,8 +5,8 @@ on:
     branches: [master, codex]
     paths:
       - '.github/workflows/hw06-ci-regression.yml'
-      - '23120252_HW06_AI_API_000/test-execution/ci/**'
-      - '23120252_HW06_AI_API_000/test-execution/g4/collections/**'
+      - 'test-execution/ci/**'
+      - 'test-execution/g4/collections/**'
   workflow_dispatch:
     inputs:
       sut_revision:
@@ -71,9 +71,8 @@ jobs:
         run: |
           test -n "$HW06_CI_ADMIN_EMAIL"
           test -n "$HW06_CI_ADMIN_PASSWORD"
-          node 23120252_HW06_AI_API_000/test-execution/ci/prepare_ci_environment.js "$RUNNER_TEMP/hw06-ci.environment.json"
+          node test-execution/ci/prepare_ci_environment.js "$RUNNER_TEMP/hw06-ci.environment.json"
       - name: Run official regression and preserve suite exit codes
-        working-directory: 23120252_HW06_AI_API_000
         run: |
           raw_dir="$(mktemp -d "$RUNNER_TEMP/hw06-raw.XXXXXX")"
           trap 'rm -rf "$raw_dir"' EXIT
@@ -102,11 +101,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hw06-ci-regression-${{ github.sha }}
-          path: 23120252_HW06_AI_API_000/test-execution/ci-artifacts/regression
+          path: test-execution/ci-artifacts/regression
           if-no-files-found: error
       - name: Enforce the result of all three suites
         run: |
-          exits=23120252_HW06_AI_API_000/test-execution/ci-artifacts/regression/suite-exits.txt
+          exits=test-execution/ci-artifacts/regression/suite-exits.txt
           cat "$exits"
           for name in login checkout admin; do
             grep -Fxq "${name}_exit=0" "$exits" || exit 1
