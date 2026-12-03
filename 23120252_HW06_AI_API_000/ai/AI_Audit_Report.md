@@ -65,6 +65,14 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART054 — Consolidated academic report pair
+
+- **Prompt + Tool:** HW06-I054; OpenAI Codex; XeLaTeX/MiKTeX; 2026-12-03 Asia/Saigon. User requested one Vietnamese academic report pair reconciling G1–G7 without rerunning SUT/API.
+- **AI Output:** Created `report/23120252_HW06_API_Testing_Report.md`, `report/latex/final_consolidated_report.tex`, and rendered `report/23120252_HW06_API_Testing_Report.pdf`. The report cites the reconciled 121-record ledger, execution evidence, CI runs, generator status and pending manual deliverables. PDF compilation succeeded and representative pages were visually inspected.
+- **Verdict:** PENDING HUMAN REVIEW
+- **Reasoning:** This is a substantive direct submission artifact. Claims are bounded by existing reports/evidence; no new execution or evidence was fabricated. PDF is 13 A4 pages, under the 30-page maximum; the student must review whether this concise consolidated length is acceptable.
+- **Student Fix:** None recorded yet; student review required before final packaging.
+
 ## ART053 — Workbook Integrity Repair and G4 Ledger Synchronization
 
 - **Ngày:** 2026-12-03

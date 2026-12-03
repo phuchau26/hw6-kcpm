@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\refpath}[1]{\texttt{\footnotesize\detokenize{#1}}}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering
+\vspace*{1.0cm}
+{\Large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\\ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\par}
+\vspace{0.5cm}
+{\large KHOA CÔNG NGHỆ THÔNG TIN\par}
+\vfill
+{\color{universityblue}\Huge\bfseries BÁO CÁO BÀI TẬP 06\par}
+\vspace{0.5cm}
+{\LARGE\bfseries API TESTING\par}
+\vspace{1.2cm}
+{\large HW06--AI\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Sinh viên:} & Nguyễn Phúc Hậu\\
+\textbf{MSSV:} & 23120252\\
+\textbf{Môn học:} & Kiểm thử phần mềm\\
+\textbf{SUT:} & EShop, commit \code{85af3ba}\\
+\end{tabular}
+\vfill
+{\large 2026--2027\par}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Báo cáo tổng hợp này trình bày contract analysis, AI test generation, Human Audit, execution, defect reporting, CI/CD và AI test generator cho ba API của EShop. Số liệu authoritative là 105 AI-generated records (35/API), 15 accepted Human Extension cases và 1 blocked supplementary candidate; unified ledger có 121 records với 57 PASS, 16 FAIL, 45 exploratory, 2 duplicate/cross-mapped và 1 blocked.\par
+\textbf{Trạng thái: PARTIAL.} Các artifact kỹ thuật và evidence thực thi đã có, nhưng student-drawn diagram, AI Critique confirmation, visual PDF review và official ZIP còn phải hoàn tất.
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Phạm vi và nguồn}
+Ba API được chọn theo ba pool của đề: \code{POST /api/login} (FR-02), \code{POST /api/checkout} (FR-08) và \code{PUT /api/admin/orders/:id/status} (FR-18). SUT là EShop commit \code{85af3ba} (đầy đủ SHA trong artifact), chạy tại \code{http://localhost:3000}.\par
+Nguồn normative gồm đề HW06, API specification, SRS, FR-02/07/08/10/12/18 và SEC-01--SEC-07. Implementation chỉ được dùng để chuẩn bị fixture và quan sát runtime sau khi có requirement basis. Mọi request, kể cả setup và verification, mang \code{X-Student-Id: 23120252}.
+
+Các ambiguity được giữ nguyên: requiredness và error contract, total amount, initial order state, \code{shipping -> canceled}, same-state/replay/idempotency, lockout semantics, JWT claims/revocation, Checkout/Admin response schema, rollback/atomicity và UI rendering.
+
+\chapter{Contract, business rules và security}
+G1 đã lập contract, business rule, state transition và security mapping trong các tài liệu Markdown tương ứng. Tóm tắt traceability:
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}YY}
+\toprule API & Business focus & Security focus\\\midrule
+Login & Credential, failed attempts và lockout theo phần specification có căn cứ & Authentication invariant, token không trái phép, không lộ password\\
+Checkout & Cart hợp lệ, order creation, server-derived total và cart clear & JWT, isolation, price tampering, replay/duplicate side effect\\
+Admin status & ID, status enum và order state machine & Admin authorization, BFLA/BOLA, tampered JWT, safe display\\
+\bottomrule
+\end{tabularx}
+\caption{Tóm tắt contract và risk focus}
+\end{table}
+Không có OpenAPI/Swagger hoặc formal response schema cho Checkout/Admin. Login chỉ có partial high-level success contract. Vì vậy schema validation không được suy diễn từ implementation.
+
+\chapter{AI generation và audit}
+Coverage Matrix ban đầu tạo 94 cases: Login 34, Checkout 30, Admin 30. G2 remediation thêm 11 case độc lập (\code{L-REM-01}, \code{C-REM-01}--\code{05}, \code{O-REM-01}--\code{05}) để đạt 35/API. Human Audit đã được sinh viên xác nhận cho 105 AI records; 15 Human Extension cases được chấp nhận (5/API), còn \code{C-HUM-03} BLOCKED vì thiếu controlled failure/rollback oracle.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Thành phần & Login & Checkout & Admin & Tổng\\\midrule
+AI-generated & 35 & 35 & 35 & 105\\
+Accepted Human Extension & 5 & 5 & 5 & 15\\
+BLOCKED supplementary & 0 & 1 & 0 & 1\\
+Inventory records & 40 & 41 & 40 & 121\\\bottomrule
+\end{tabular}
+\caption{Inventory cuối cùng}
+\end{table}
+Original baseline, correction và audit history được giữ riêng trong workbook \refpath{test-cases/23120252\_HW06\_Test\_Case\_Consolidation.xlsx}. Các hạn chế AI gồm thiếu invariant, conditional/vacuous assertion, fixture independence, duplicate detection và nhầm behavioral security với implementation verification.
+
+\chapter{Thực thi G4 và defect evidence}
+Newman dùng cho collection regression; auxiliary Node runner dùng cho raw body, timing, concurrency và stateful orchestration. Lượt local core mới nhất có 9 requests, 11 assertions, 7 PASS, 4 FAIL và 935 ms. Header verifier xác nhận Student ID trên cả 9 executions. JSON/HTML redact nằm trong \refpath{test-execution/g4/evidence/local-newman-screenshot/20261203-142317/}; ảnh failures là \refpath{test-execution/g4/evidence/screenshots/g4\_core\_failures.png}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{../../test-execution/g4/evidence/screenshots/g4_core_failures.png}
+\caption{Newman HTML failure evidence (redacted)}
+\end{figure}
+
+Targeted runner có 47 HTTP requests, 25 check groups, 19 PASS, 6 FAIL và 1 exploratory observation. Các defects đã xác minh:
+\begin{longtable}{p{0.16\textwidth}p{0.20\textwidth}p{0.46\textwidth}p{0.12\textwidth}}
+\toprule Bug & Requirement & Kết quả thực tế & Issue\\\midrule
+BUG-G4-01 & FR-08 & Order lưu client total thay vì server-derived total & \#3\\
+BUG-G4-02 & FR-08 & Cart còn item sau checkout & \#4\\
+BUG-G4-03 & FR-12/SEC-03 & Normal user cập nhật Admin order & \#5\\
+BUG-G4-04 & FR-10 & canceled -> delivered được chấp nhận & \#6\\
+BUG-G4-05 & FR-02 & Lock trước ngưỡng ba lần và còn unavailable sau 31 giây & \#1\\
+BUG-G4-06 & SEC-01 & Plaintext password exposure & \#2\\
+BUG-G4-07 & FR-18/SEC-04 & Admin UI dùng HTML rendering cho shipping marker & \#7\\
+\bottomrule
+\end{longtable}
+BUG-G4-07 chỉ chứng minh unsafe HTML rendering; không tuyên bố đã thực hiện XSS exploit.
+
+\chapter{Unified ledger}
+\begin{table}[H]\centering\small
+\begin{tabular}{lr}\toprule Disposition & Số record\\\midrule
+PASS & 57\\ FAIL & 16\\ EXPLORATORY OBSERVATION & 45\\ DUPLICATE/CROSS-MAPPED & 2\\ BLOCKED & 1\\ NOT RUN & 0\\\midrule
+\textbf{Tổng} & \textbf{121}\\\bottomrule
+\end{tabular}
+\caption{Reconciliation authoritative}
+\end{table}
+Exploratory là observation, không phải PASS. Duplicate giữ original ID và không double-count. Workbook được repair bằng openpyxl, mở lại thành công và giữ 27 worksheets; sheet \code{G4 Final Execution} đồng bộ với ledger.
+
+\chapter{Postman/Newman và CI/CD}
+Collection dùng environment variables, request chaining, post-response assertions, collection-level pre-request header và JSON/HTML reporters. Hai remote run thật:
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{0.20\textwidth}p{0.18\textwidth}p{0.18\textwidth}Y}\toprule Run & Commit & Kết quả & Thống kê\\\midrule
+\code{46892087410} & \code{ee68069} & PASS demo & Login 17/17 assertions\\
+\code{46894041552} & \code{2d2e65a} & FAIL normative & Login 17/17; Checkout 4/6; Admin 1/2\\\bottomrule
+\end{tabularx}
+\caption{GitHub Actions runs}
+\end{table}
+Regression clone SUT pinned revision, reset DB, tạo fixture, chạy đủ ba suite và upload artifacts; job chỉ fail ở final assertion gate. \code{verify_ci_evidence.js} kiểm tra Login/Checkout/Admin reports lần lượt 15, 6 và 4 requests có Student ID. G5 screenshots nằm trong \refpath{test-execution/g5/screenshots/}; artifact redact ở \refpath{test-execution/g5/evidence/remote-ci/46894041552/}.
+
+\chapter{G6 – AI test generator}
+G6 có pseudocode, drawing guide, reusable Agent Skill, templates và hai validation scenarios design-only. Generator có gate cho traceability, duplicate, oracle, fixture, evidence, Human Audit và Human Extension. Student-drawn diagram vẫn \code{PENDING STUDENT-DRAWN}; vị trí dự kiến là \refpath{ai-test-generator/student-drawn-diagram.png} hoặc \code{.pdf}. Không có video/evidence giả.
+
+\chapter{AI governance và audit trail}
+Prompt log ở \refpath{ai/prompt\_log.md}; AI Audit ở \refpath{ai/AI\_Audit\_Report.md} và AI-02 working form. AI Critique có 231 từ, đáp ứng giới hạn 200--300 nhưng cần sinh viên đọc/xác nhận. Original expected result và corrected result nằm ở cột riêng trong workbook.
+
+\chapter{Hạn chế và self-assessment}
+Self-assessment hiện tại là \textbf{089/100} (estimate): Login 28/30, Checkout 27/30, Admin 27/30, Generator 7/10. Không nâng lên 093 khi chưa có manual evidence. Các mục còn thiếu là student diagram, AI Critique confirmation, visual PDF review, console screenshot validation và official ZIP. Repo visibility cũng phải được sinh viên tự xác minh theo đề; không tự đổi private/public.
+
+\chapter{Kết luận và artifact index}
+HW06 đã hoàn thành vòng đời thiết kế, audit, execution có kiểm soát, defect reporting, CI/CD và generator design ở mức evidence hiện có. Trạng thái tổng thể vẫn PARTIAL cho tới khi các manual deliverables cuối được xác nhận.
+
+\begin{longtable}{p{0.28\textwidth}p{0.62\textwidth}}\toprule
+Nhóm & Artifact chính\\\midrule
+Contract/business/security & \refpath{report/api\_specification\_analysis.md}, \refpath{report/business\_rules\_security\_analysis.md}, \refpath{report/test\_coverage\_matrix.md}\\
+Cases/workbook & \refpath{test-cases/*.md}, \refpath{test-cases/23120252\_HW06\_Test\_Case\_Consolidation.xlsx}\\
+Execution/evidence & \refpath{test-execution/g4/}, \refpath{test-execution/g5/}, \refpath{test-execution/unified\_execution\_ledger.json}\\
+Generator & \refpath{ai-test-generator/}\\
+Audit & \refpath{ai/AI\_Audit\_Report.md}, \refpath{ai/AI-02\_AI\_Audit\_Report\_Working.docx}, \refpath{ai/prompt\_log.md}\\
+Critique/Git & \refpath{report/AI\_Critique.md}, \refpath{git\_log.txt}\\\bottomrule
+\end{longtable}
+
+\end{document}

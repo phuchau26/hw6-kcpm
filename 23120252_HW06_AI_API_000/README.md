@@ -1,14 +1,14 @@
 # 23120252 — HW06-AI: API Testing
 
-Workspace khởi tạo cho HW06. Chỉ có bộ khung báo cáo và tài nguyên trình bày dùng chung; chưa có test case, dữ liệu, kết quả chạy, bằng chứng, AI Audit/Critique hay Git log.
+## Báo cáo chính
 
-## Báo cáo
+- Markdown: [`report/23120252_HW06_API_Testing_Report.md`](report/23120252_HW06_API_Testing_Report.md)
+- PDF: [`report/23120252_HW06_API_Testing_Report.pdf`](report/23120252_HW06_API_Testing_Report.pdf)
+- LaTeX source: `report/latex/final_consolidated_report.tex`
 
-- Markdown: `report/main_report.md`
-- LaTeX entry point: `report/latex/main.tex`
-- PDF render thử: `report/23120252_HW06_API_Testing_Report.pdf`
+Bản Markdown/PDF trên là entry point học thuật duy nhất; các checkpoint report cũ được giữ để audit trail. Build PDF bằng XeLaTeX từ `report/latex`:
 
-Build từ thư mục `report/latex` bằng XeLaTeX (ví dụ: `latexmk -xelatex -outdir=build main.tex`), sau đó xuất PDF vào `report/`.
+`xelatex -interaction=nonstopmode -output-directory=build_final final_consolidated_report.tex`
 # CI/CD (G5)
 
 GitHub Actions workflows nằm tại `.github/workflows/`. Hướng dẫn fixture runtime, redaction và reproduction ở [CI helpers](test-execution/ci/README.md); trạng thái/giới hạn actual GitHub run ở [G5 CI/CD report](report/g5_ci_cd_integration.md).
@@ -27,4 +27,4 @@ Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, r
 - Public repository URL: `https://github.com/phuchau26/hw6-kcpm` (sinh viên phải tự xác minh khả năng truy cập public trước khi nộp).
 - Lệnh chạy Newman và setup: [G4 README](test-execution/g4/README.md). CI workflows: `.github/workflows/`.
 - AI declaration: AI được dùng cho analysis, generation, audit assistance, automation và documentation; Human Audit đã được sinh viên xác nhận. Chi tiết: [AI Audit](ai/AI_Audit_Report.md), [Prompt Log](ai/prompt_log.md).
-- GitHub Issues #1--#7, remote Actions evidence, local Newman console evidence và C-REM-04 UI evidence đã được xác minh. Các manual deliverable còn lại nằm tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md): diagram do sinh viên tự vẽ, optional separate core-failures screenshot, critique review, PDF visual review và final ZIP. Chưa phải final submission ready.
+- GitHub Issues #1--#7, remote Actions evidence, local Newman evidence và C-REM-04 UI evidence đã được ghi nhận. Các manual deliverable còn lại nằm tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md): diagram do sinh viên tự vẽ, AI Critique confirmation, PDF visual review và official ZIP. Trạng thái hiện tại vẫn **PARTIAL**, chưa phải final submission ready.
