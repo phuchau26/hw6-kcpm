@@ -2039,3 +2039,51 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Ten screenshots are readable and match verified Actions/Issues; remote artifact was copied with second-pass redaction; all three Newman JSON reports passed Student-ID verification (15/6/4). Workflow now verifies all three reports. Reports/self-assessment were synchronized; old plaintext test-password mentions were redacted. A local helper prompts credentials hidden for the student's own Newman screenshot. Final packaging is deferred because required student diagram, local console evidence, critique confirmation and PDF/ZIP review do not yet exist.
 - **Affected paths:** CI workflow/helpers, `test-execution/g5/evidence/remote-ci/46894041552/`, screenshots, G4/G5/final reports, self-assessment, README, AI Audit/AI-02.
 - **Human review:** PENDING HUMAN REVIEW. No Human Audit or UI result was inferred.
+
+## I050 — Repair and verified creation of local C-REM-04 fixture
+
+- **Thời điểm:** 2026-12-03 13:27:29 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng:**
+
+  > Script tạo fixture C-REM-04 bị lỗi sau khi nhập đầy đủ credentials:
+  >
+  > - SyntaxError: Unexpected token tại JSON.parse().
+  > - prepare_c_rem_04_fixture.js:15:9.
+  > - create_and_verify_c_rem_04_fixture.ps1:37.
+  > - Fixture builder failed; no verification was performed.
+  >
+  > Hãy:
+  >
+  > 1. Kiểm tra encoding và nội dung JSON được truyền từ PowerShell sang Node.js, đặc biệt UTF-8 BOM.
+  > 2. Sửa PowerShell để ghi UTF-8 không BOM và xử lý BOM khi đọc JSON nếu cần.
+  > 3. Kiểm tra serialization bằng synthetic credentials trước khi chạy thật.
+  > 4. Bảo đảm không ghi password hoặc JWT vào logs.
+  > 5. Chạy lại fixture creation và xác minh order tồn tại bằng Admin API.
+  > 6. Cung cấp Order ID và mở đúng trang Admin Orders để tôi chụp ảnh.
+  >
+  > Không reset database, không sửa SUT, không yêu cầu tôi chạy lại toàn bộ Newman suite.
+  >
+  > Chỉ yêu cầu tôi nhập credentials lại nếu thực sự cần thiết.
+
+- **Công cụ:** Codex terminal; local PowerShell/Node helper; không in hoặc gửi password/JWT cho AI.
+- **Kết quả / phản hồi cuối:** Đã xác nhận file environment cũ có UTF-8 BOM, cập nhật Node để loại BOM khi đọc và PowerShell để ghi UTF-8 không BOM cho file mới; synthetic serialization PASS. Reused ignored local environment nên không yêu cầu nhập lại credential. Khởi động lại chỉ `server.js` (không chạy `database.js`, không reset SQLite), tạo C-REM-04 qua API, rồi Admin Orders API xác minh order ID `1` với marker `<b>HW06-REM-04</b>`. Admin UI local được mở tại `http://127.0.0.1:5174`; UI observation vẫn thuộc sinh viên.
+- **Affected paths:** `test-execution/g4/scripts/prepare_c_rem_04_fixture.js`, `test-execution/g4/scripts/create_and_verify_c_rem_04_fixture.ps1`, `test-execution/g4/evidence/local-c-rem-04-fixture.json`.
+- **Human review:** PENDING HUMAN REVIEW; chỉ API verification được xác nhận, không suy diễn UI rendering.
+
+## I051 — Corrected no-reset Newman screenshot session
+
+- **Thời điểm:** 2026-12-03 13:36 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng (tóm tắt):** Sửa runner screenshot do Newman báo không tìm thấy reporter `cli json htmlextra`; yêu cầu truyền reporter như một argument có dấu phẩy, kiểm tra installation, phân biệt infrastructure/normative failure, chỉ verify/redact/mở browser khi JSON/HTML tồn tại, chạy thật không reset database và giữ terminal mở để chụp hai ảnh.
+- **Công cụ:** Codex terminal; local PowerShell/Newman 6.2.3/htmlextra 1.23.1; không in hoặc gửi password/JWT cho AI.
+- **Kết quả / phản hồi cuối:** Xác nhận lỗi đầu là infrastructure, chưa chạy HTTP request. Runner truyền đúng `--reporters "cli,json,htmlextra"`, kiểm tra file JSON/HTML trước bước hậu xử lý, và chỉ khởi động `server.js` (không `database.js`). Lượt Newman thật tạo JSON/HTML failure-only đã redact: 9 requests, 11 assertions, 7 PASS, 4 FAIL; verifier xác nhận `X-Student-Id` 9/9. Terminal và HTML report được mở để sinh viên chụp `g4_newman_console.png` và `g4_core_failures.png`.
+- **Affected paths:** `test-execution/g4/scripts/run_official_newman_screenshot.ps1`, `test-execution/g4/evidence/local-newman-screenshot/20261203-133600/official.json`, `test-execution/g4/evidence/local-newman-screenshot/20261203-133600/official-failures.html`.
+- **Human review:** PENDING HUMAN REVIEW; 4 failed assertions là actual execution observations, không tự kết luận toàn bộ là specification defect.
+
+## I052 — FINAL G4 evidence closure
+
+- **Thời điểm:** 2026-12-03 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng (tóm tắt):** Kiểm tra/integrate local Newman và C-REM-04 screenshots, đối chiếu số liệu 9/11/7/4/840, kết luận safe rendering theo fixture/API/UI/source, cập nhật ledger/workbook/report/Issue khi có căn cứ; đóng G4/G5 trung thực; hướng dẫn sơ đồ tự vẽ; hiển thị AI Critique, cập nhật self-assessment/security và liệt kê deliverable còn thiếu.
+- **Công cụ:** Codex terminal, local image inspection, GitHub CLI Issue API; không đưa credential/JWT vào AI/log.
+- **Kết quả / phản hồi cuối:** `g4_header_verification.png` và C-REM-04 UI image readable; two requested filename images were absent. Actual local JSON reports 9 requests, 11 assertions, 7 PASS/4 FAIL, 840 ms; header verifier confirms 9/9. C-REM-04 input `<b>HW06-REM-04</b>` rendered as HTML in Admin UI and direct `dangerouslySetInnerHTML` corroborates it; Issue #7 was published under FR-18/SEC-04 without claiming XSS execution. Ledger totals became 57 PASS/16 FAIL/45 exploratory/2 duplicate/1 blocked. Workbook update was not claimed because Excel COM could not open it in this environment; no destructive rewrite was attempted.
+- **Affected paths:** G4 evidence/ledger/screenshots/scripts; G4 closure/bug/main/final-action/rubric/self-assessment/README; AI Audit/AI-02/prompt log.
+- **Human review:** PENDING HUMAN REVIEW; final submission remains blocked by student-owned diagram, critique confirmation, final PDF visual review/ZIP, and possibly the absent separate core-failure screenshot.

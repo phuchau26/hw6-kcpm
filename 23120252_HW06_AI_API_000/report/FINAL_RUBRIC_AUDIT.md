@@ -6,11 +6,11 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 
 | Criterion | Max | Evidence | Status | Proposed | Deduction / action |
 |---|---:|---|---|---:|---|
-| API 1 — Login pipeline | 30 | `test-cases/*login*`, workbook, G4/Login CI evidence | PARTIALLY SATISFIED | 27 | Có 35 AI cases, audit, extension, ledger, Issue #1/#2 screenshots và remote CI. Còn Newman console screenshot và schema-contract limits. |
-| API 2 — Checkout pipeline | 30 | `test-cases/*checkout*`, workbook, G4/Checkout CI evidence | PARTIALLY SATISFIED | 26 | Có evidence, Issue #3/#4 screenshots và remote CI; `C-HUM-03` blocked, response contract/UI limit còn lại. |
-| API 3 — Admin pipeline | 30 | `test-cases/*admin*`, workbook, G4/Admin CI evidence | PARTIALLY SATISFIED | 26 | Có evidence, Issue #5/#6 screenshots và remote CI; C-REM-04 UI/manual observation và API-only observability còn lại. |
+| API 1 — Login pipeline | 30 | `test-cases/*login*`, workbook, G4/Login CI evidence | PARTIALLY SATISFIED | 28 | Có 35 AI cases, audit, extension, ledger, local console evidence, Issue #1/#2 screenshots và remote CI. Schema-contract limits remain. |
+| API 2 — Checkout pipeline | 30 | `test-cases/*checkout*`, workbook, G4/Checkout CI evidence | PARTIALLY SATISFIED | 27 | Có evidence, Issues #3/#4/#7, C-REM-04 UI evidence và remote CI; `C-HUM-03` remains blocked. |
+| API 3 — Admin pipeline | 30 | `test-cases/*admin*`, workbook, G4/Admin CI evidence | PARTIALLY SATISFIED | 27 | Có evidence, Issue #5/#6 và verified FR-18/SEC-04 Admin UI defect; API-only observability limits remain. |
 | Agent Skill / generator | 10 | `ai-test-generator/` | PARTIALLY SATISFIED | 7 | Pseudocode, reusable Skill và two-scenario validation có thật; thiếu mandatory student-drawn diagram. |
-| **Current verified score** | **100** |  |  | **86** | Không cộng điểm cho diagram, local Newman screenshot, UI/manual observation hoặc final packaging chưa tồn tại. |
+| **Current verified score** | **100** |  |  | **89** | Không cộng điểm cho student-drawn diagram, missing separate core-failure screenshot, student critique confirmation hoặc final packaging. |
 
 ## Rubric-to-artifact mapping
 
@@ -20,8 +20,8 @@ Audit đọc trực tiếp đề HW06, artifact G1--G6, unified ledger và G4/G5
 | Target at least 35 AI cases/API | `report/final_g3_closure_v2.md`, workbook | FULLY SATISFIED |
 | Human Audit & corrections | `report/human_audit_confirmation.md`, workbook | FULLY SATISFIED |
 | >=5 Human Extension/API | `report/human_extension_consolidation.md`, Freeze V2 | FULLY SATISFIED |
-| Postman/Newman & X-Student-Id | collections + `test-execution/g4/evidence/` + `report/g4_closure_execution.md` | PARTIALLY SATISFIED: raw redacted evidence exists; required real console screenshot absent |
-| Bug reports + GitHub Issues screenshots | `report/g4_bug_report_drafts.md`; `test-execution/g4/evidence/screenshots/` | FULLY SATISFIED: six published Issues and six readable screenshots verified |
+| Postman/Newman & X-Student-Id | collections + `test-execution/g4/evidence/` + `report/g4_evidence_closure.md` | PARTIALLY SATISFIED: redacted JSON/HTML and one real console capture exist; separate `g4_core_failures.png` is absent |
+| Bug reports + GitHub Issues screenshots | `report/g4_bug_report_drafts.md`; `test-execution/g4/evidence/screenshots/` | FULLY SATISFIED: seven published Issues; #1--#6 screenshots and #7 local UI evidence verified |
 | CI/CD two remote runs/screenshots/links | `.github/workflows/`, `report/g5_ci_cd_integration.md`, `test-execution/g5/screenshots/` | FULLY SATISFIED: remote pass/regression links, redacted artifacts and four readable screenshots verified |
 | Generator diagram/pseudocode | `ai-test-generator/` | PARTIALLY SATISFIED: pseudocode exists; diagram pending student-drawn |
 | AI Critique 200--300 words | `report/AI_Critique.md` | PARTIALLY SATISFIED pending student review |

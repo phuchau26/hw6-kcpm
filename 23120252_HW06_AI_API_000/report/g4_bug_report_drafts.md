@@ -55,6 +55,17 @@ Các finding bên dưới đã được đăng trên private repository sau khi 
 - **Expected / actual:** SEC-01 prohibits plaintext password disclosure; redacted observation showed it in a successful response.
 - **Evidence:** `close_remaining_backlog_redacted.json`; no sensitive value is retained; `../test-execution/g4/evidence/screenshots/issue_2.png`.
 
+## BUG-G4-07 — Admin Orders renders shipping address as HTML
+
+- **GitHub Issue:** [#7](https://github.com/phuchau26/hw6-kcpm/issues/7)
+- **Related test case:** `C-REM-04`.
+- **Requirement:** FR-18; SEC-04; ORD-BR-08.
+- **Fixture/input:** Local isolated order #1 was created with shipping address `<b>HW06-REM-04</b>`; the redacted manifest retains the order ID and marker only.
+- **Actual:** In Admin Orders, the UI displays `HW06-REM-04` without literal angle brackets; the student-captured browser image is consistent with HTML `<b>` interpretation. Source inspection confirms `dangerouslySetInnerHTML` is used for `shipping_address` at `frontend-admin/src/App.jsx:801`.
+- **Expected:** User-entered markup is escaped and displayed as literal text; HTML must not render.
+- **Evidence:** `../test-execution/g4/evidence/local-c-rem-04-fixture.json`, `../test-execution/g4/evidence/screenshots/c_rem_04_ui_safe_rendering.png`, and the source line above.
+- **Scope:** Confirmed unsafe HTML rendering. This report does **not** claim script execution or a demonstrated XSS exploit.
+
 - **API:** `PUT /api/admin/orders/:id/status`.
 - **Requirement:** FR-10.
 - **Actual:** `canceled → delivered` received HTTP 200.

@@ -1,0 +1,10 @@
+{
+  "purpose": "C-REM-04 manual safe-rendering review fixture",
+  "created_at_utc": "2026-12-03T06:25:51.276Z",
+  "base_url": "http://localhost:3000",
+  "order_id": 1,
+  "shipping_address_marker": "<b>HW06-REM-04</b>",
+  "all_requests_include_x_student_id": true,
+  "student_id": "23120252",
+  "credentials_or_tokens_stored": false
+}

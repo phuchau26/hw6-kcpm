@@ -190,6 +190,33 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** Student-drawn diagram, local Newman console screenshot, optional C-REM-04 UI observation, student critique confirmation, final PDF visual review and ZIP packaging remain pending.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART050 — Local C-REM-04 Fixture Helper Repair and API Verification
+
+- **Ngày:** 2026-12-03
+- **Input:** Student-reported `JSON.parse()` failure; ignored local environment created through secure prompts; localhost EShop test environment.
+- **Artifacts:** `test-execution/g4/scripts/prepare_c_rem_04_fixture.js`, `test-execution/g4/scripts/create_and_verify_c_rem_04_fixture.ps1`, `test-execution/g4/evidence/local-c-rem-04-fixture.json`; prompt-log `HW06-I050`.
+- **Output:** Confirmed BOM on the existing environment file; Node now strips a leading BOM and PowerShell writes new environments as UTF-8 without BOM. Synthetic JSON serialization PASS. Without resetting SQLite, `server.js` was restarted, C-REM-04 was created through local API, and authenticated Admin Orders API returned order ID `1` with harmless marker `<b>HW06-REM-04</b>`. No password/JWT was logged or stored in the redacted manifest.
+- **Limitations:** This establishes API-level fixture visibility only. The student must independently observe/capture the Admin UI rendering; no UI outcome is inferred.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART051 — No-Reset Official Newman Screenshot Evidence Runner
+
+- **Ngày:** 2026-12-03
+- **Input:** Student-reported reporter argument infrastructure failure; current local SUT/database state; ignored local environment.
+- **Artifacts:** `test-execution/g4/scripts/run_official_newman_screenshot.ps1`, `test-execution/g4/evidence/local-newman-screenshot/20261203-133600/official.json`, `test-execution/g4/evidence/local-newman-screenshot/20261203-133600/official-failures.html`; prompt-log `HW06-I051`.
+- **Output:** Fixed PowerShell reporter handling to preserve the one-string list `cli,json,htmlextra`; Newman 6.2.3 and htmlextra 1.23.1 confirmed installed; JSON/HTML existence gates added. Actual no-reset run completed: 9 requests, 11 assertions, 7 PASS, 4 FAIL; X-Student-Id was verified in all 9 executions. The failure-only HTML report was redacted before opening.
+- **Limitations:** Assertion failures remain execution observations pending existing test-oracle/bug-report treatment. Screenshot capture and any UI review remain student actions.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART052 — G4 Evidence Closure and C-REM-04 UI Defect
+
+- **Ngày:** 2026-12-03
+- **Input:** Student-provided local Newman/UI screenshots; actual local JSON/HTML/fixture manifest; FR-18 and SEC-04; Admin UI source inspected only to explain observed rendering.
+- **Artifacts:** G4 unified ledger, `report/g4_evidence_closure.md`, bug-report registry, final actions/rubric/self-assessment/main report, screenshots and Issue #7; prompt-log `HW06-I052`.
+- **Output:** Verified local core run as 9 requests, 11 assertions, 7 PASS/4 FAIL, 840 ms and Student-ID 9/9. Verified C-REM-04 order #1 marker was rendered as HTML; direct `dangerouslySetInnerHTML` source use corroborates the UI observation. Published Issue #7 as unsafe HTML rendering under FR-18/SEC-04, explicitly without claiming JavaScript execution/XSS exploit. Ledger changed only C-REM-04 from exploratory observation to FAIL (totals: 57/16/45/2/1).
+- **Limitations:** `g4_core_failures.png` and `g4_newman_console.png` are not present under their requested filenames; genuine JSON/HTML and `g4_header_verification.png` remain. Excel COM could not open the workbook in this environment, so no risky workbook rewrite was performed. Student-drawn diagram, critique confirmation, PDF visual review and official ZIP remain pending.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

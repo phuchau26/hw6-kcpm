@@ -3,8 +3,8 @@
   "inventory_count": 121,
   "statistics": {
     "PASS": 57,
-    "FAIL": 15,
-    "EXPLORATORY OBSERVATION": 46,
+    "FAIL": 16,
+    "EXPLORATORY OBSERVATION": 45,
     "DUPLICATE/CROSS-MAPPED": 2,
     "BLOCKED": 1
   },
@@ -912,8 +912,8 @@
     {
       "test_case_id": "C-EPBVA-02",
       "api": "Checkout",
-      "run_id": "G4-CLOSE-BACKLOG-001",
-      "assertion": null,
+      "run_id": "G4-CREM04-UI-001",
+      "assertion": "FR-18/SEC-04 require shipping_address to be displayed as text, without HTML rendering or direct innerHTML.",
       "actual_result": {
         "status": 200,
         "request_ids": [
@@ -1676,25 +1676,26 @@
       "run_id": "G4-CLOSE-BACKLOG-001",
       "assertion": null,
       "actual_result": {
-        "status": 200,
-        "request_ids": [
-          "R146"
-        ]
+        "fixture_order_id": 1,
+        "shipping_address_input": "<b>HW06-REM-04</b>",
+        "ui_observation": "Marker content rendered without literal angle brackets; screenshot is consistent with HTML <b> interpretation.",
+        "source_observation": "frontend-admin/src/App.jsx uses dangerouslySetInnerHTML for shipping_address."
       },
-      "evidence": "test-execution/g4/evidence/close_remaining_backlog_redacted.json",
-      "final_execution_status": "EXPLORATORY OBSERVATION",
-      "remaining_limitations": "No definitive normative oracle; retained as observation.",
-      "target_request": "R146",
+      "evidence": "test-execution/g4/evidence/local-c-rem-04-fixture.json; test-execution/g4/evidence/screenshots/c_rem_04_ui_safe_rendering.png",
+      "final_execution_status": "FAIL",
+      "remaining_limitations": "Confirms unsafe HTML rendering, not JavaScript execution or an XSS exploit.",
+      "target_request": "POST /api/checkout (fixture) -> Admin UI Orders display",
       "assertions": [
         {
-          "assertion": "Risk/representation observation; no additional normative oracle",
+          "assertion": "Shipping address must display literal markup as text, not render HTML (FR-18, SEC-04).",
           "skipped": false,
           "error": null
         }
       ],
-      "evidence_locator": "results[test_case_id=C-REM-04]",
-      "fixture_reference": "fresh isolated runtime fixture",
-      "execution_timestamp": "2026-12-02T12:24:58.690Z"
+      "evidence_locator": "local-c-rem-04-fixture.json; screenshots/c_rem_04_ui_safe_rendering.png; frontend-admin/src/App.jsx:801",
+      "fixture_reference": "isolated local order #1",
+      "execution_timestamp": "2026-12-03T06:25:51.276Z",
+      "bug_id": "GitHub Issue #7"
     },
     {
       "test_case_id": "C-REM-05",
