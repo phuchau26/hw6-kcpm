@@ -60,3 +60,9 @@ Các screenshot thật đã được kiểm tra trực quan và tích hợp: `te
 ## Status
 
 **STATUS: PARTIAL.** Hai remote runs có URL/conclusion thật và regression đã được xác minh bằng log/artifact thật. Các screenshot Actions/Newman do sinh viên chụp, sơ đồ sinh viên tự vẽ, UI-only verification và final packaging vẫn là manual deliverables; vì vậy không tuyên bố G5/submission PASS hoàn toàn.
+
+## Workflow cập nhật trên nhánh `codex`
+
+Regression tự chạy khi thay đổi workflow, helper CI hoặc collections trên `master` và `codex`. Job chạy cùng ba collection với Newman 6.2.3, giữ exit code riêng, lọc dữ liệu nhạy cảm trước khi upload và xác minh header Student ID. Kết quả chung chỉ xanh khi cả ba suite trả 0 và đầy đủ bằng chứng.
+
+Khi chạy thủ công, có thể chọn `sut_revision` là SHA đầy đủ thuộc lịch sử `main` của [EShop upstream](https://github.com/ttbhanh/eshop-sut). Mặc định vẫn dùng `85af3ba` để đối chiếu các lỗi đã công bố. Lượt xanh cho cả ba API cần một revision EShop đã sửa các lỗi đó và một run thật; lượt Login smoke cũ chỉ là bằng chứng cho Login.

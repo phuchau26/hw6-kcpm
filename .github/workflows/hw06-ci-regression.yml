@@ -2,12 +2,17 @@ name: HW06 CI Official Regression
 
 on:
   push:
-    branches: [master]
+    branches: [master, codex]
     paths:
       - '.github/workflows/hw06-ci-regression.yml'
       - '23120252_HW06_AI_API_000/test-execution/ci/**'
       - '23120252_HW06_AI_API_000/test-execution/g4/collections/**'
   workflow_dispatch:
+    inputs:
+      sut_revision:
+        description: Reviewed full commit SHA from ttbhanh/eshop-sut
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -16,20 +21,35 @@ jobs:
   normative-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Clone pinned EShop SUT revision
+        env:
+          REQUESTED_REVISION: ${{ inputs.sut_revision }}
         run: |
-          git clone https://github.com/ttbhanh/eshop-sut.git eshop-sut
-          git -C eshop-sut checkout 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          revision="${REQUESTED_REVISION:-85af3ba875c88283615e22cb108f13e2fccaf0e9}"
+          if [[ ! "$revision" =~ ^[a-f0-9]{40}$ ]]; then
+            echo 'SUT revision must be a full lowercase Git SHA.' >&2
+            exit 1
+          fi
+          git clone --no-checkout https://github.com/ttbhanh/eshop-sut.git eshop-sut
+          if ! git -C eshop-sut merge-base --is-ancestor "$revision" origin/main; then
+            echo 'The SUT revision must be in the upstream main history.' >&2
+            exit 1
+          fi
+          git -C eshop-sut checkout --detach "$revision"
+          printf 'sut_revision=%s\n' "$revision" >> "$GITHUB_STEP_SUMMARY"
       - name: Install SUT and test dependencies
         working-directory: eshop-sut/backend
         run: npm ci
       - name: Install Newman and HTML reporter
-        run: npm install --global newman newman-reporter-htmlextra
+        run: npm install --global newman@6.2.3 newman-reporter-htmlextra@1.23.1
       - name: Reset database and start SUT
         working-directory: eshop-sut/backend
         run: |
@@ -55,37 +75,42 @@ jobs:
       - name: Run official regression and preserve suite exit codes
         working-directory: 23120252_HW06_AI_API_000
         run: |
-          mkdir -p test-execution/ci-artifacts/regression
-          set +e
-          newman run test-execution/g4/collections/HW06_G4_Login.postman_collection.json -e "$RUNNER_TEMP/hw06-ci.environment.json" -r cli,json,htmlextra --reporter-json-export test-execution/ci-artifacts/regression/login.json --reporter-htmlextra-export test-execution/ci-artifacts/regression/login.html > test-execution/ci-artifacts/regression/login-console.log 2>&1
-          login_exit=$?
-          newman run test-execution/g4/collections/HW06_G4_Checkout.postman_collection.json -e "$RUNNER_TEMP/hw06-ci.environment.json" -r cli,json,htmlextra --reporter-json-export test-execution/ci-artifacts/regression/checkout.json --reporter-htmlextra-export test-execution/ci-artifacts/regression/checkout.html > test-execution/ci-artifacts/regression/checkout-console.log 2>&1
-          checkout_exit=$?
-          newman run test-execution/g4/collections/HW06_G4_Admin.postman_collection.json -e "$RUNNER_TEMP/hw06-ci.environment.json" -r cli,json,htmlextra --reporter-json-export test-execution/ci-artifacts/regression/admin.json --reporter-htmlextra-export test-execution/ci-artifacts/regression/admin.html > test-execution/ci-artifacts/regression/admin-console.log 2>&1
-          admin_exit=$?
-          printf 'login_exit=%s\ncheckout_exit=%s\nadmin_exit=%s\n' "$login_exit" "$checkout_exit" "$admin_exit" > "$RUNNER_TEMP/hw06-suite-exits"
-          node test-execution/ci/redact_ci_artifacts.js test-execution/ci-artifacts/regression "$RUNNER_TEMP/hw06-ci.environment.json"
-          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/login.json
-          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/checkout.json
-          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/admin.json
-      - name: Upload regression evidence even when assertions fail
+          raw_dir="$(mktemp -d "$RUNNER_TEMP/hw06-raw.XXXXXX")"
+          trap 'rm -rf "$raw_dir"' EXIT
+          reports_dir=test-execution/ci-artifacts/regression
+          environment="$RUNNER_TEMP/hw06-ci.environment.json"
+          for api in Login Checkout Admin; do
+            name="${api,,}"
+            result=0
+            newman run "test-execution/g4/collections/HW06_G4_${api}.postman_collection.json" \
+              -e "$environment" -r cli,json,htmlextra \
+              --reporter-json-export "$raw_dir/$name.json" \
+              --reporter-htmlextra-export "$raw_dir/$name.html" \
+              > "$raw_dir/$name-console.log" 2>&1 || result=$?
+            printf '%s_exit=%s\n' "$name" "$result" >> "$raw_dir/suite-exits.txt"
+          done
+
+          node test-execution/ci/redact_ci_artifacts.js "$raw_dir" "$environment"
+          mkdir -p "$(dirname "$reports_dir")"
+          mv "$raw_dir" "$reports_dir"
+          for name in login checkout admin; do
+            test -s "$reports_dir/$name.html"
+            node test-execution/ci/verify_ci_evidence.js "$reports_dir/$name.json"
+          done
+      - name: Upload redacted regression evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hw06-ci-regression-${{ github.sha }}
-          path: |
-            23120252_HW06_AI_API_000/test-execution/ci-artifacts/regression
-            ${{ runner.temp }}/hw06-suite-exits
-            ${{ runner.temp }}/hw06-sut.log
+          path: 23120252_HW06_AI_API_000/test-execution/ci-artifacts/regression
           if-no-files-found: error
-      - name: Fail workflow when a required regression assertion failed
-        if: always()
+      - name: Enforce the result of all three suites
         run: |
-          source "$RUNNER_TEMP/hw06-suite-exits"
-          echo "login_exit=$login_exit checkout_exit=$checkout_exit admin_exit=$admin_exit"
-          if [ "$login_exit" -ne 0 ] || [ "$checkout_exit" -ne 0 ] || [ "$admin_exit" -ne 0 ]; then
-            exit 1
-          fi
+          exits=23120252_HW06_AI_API_000/test-execution/ci-artifacts/regression/suite-exits.txt
+          cat "$exits"
+          for name in login checkout admin; do
+            grep -Fxq "${name}_exit=0" "$exits" || exit 1
+          done
       - name: Cleanup SUT
         if: always()
         run: |

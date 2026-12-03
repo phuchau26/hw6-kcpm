@@ -1,4 +1,4 @@
-name: HW06 CI Passing Demonstration
+name: HW06 Login Smoke (historical demo)
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
         working-directory: eshop-sut/backend
         run: npm ci
       - name: Install Newman and HTML reporter
-        run: npm install --global newman newman-reporter-htmlextra
+        run: npm install --global newman@6.2.3 newman-reporter-htmlextra@1.23.1
       - name: Reset database and start SUT
         working-directory: eshop-sut/backend
         run: |
@@ -48,23 +48,22 @@ jobs:
       - name: Run meaningful Login API passing demonstration
         working-directory: 23120252_HW06_AI_API_000
         run: |
-          mkdir -p test-execution/ci-artifacts/pass
-          newman run test-execution/g4/collections/HW06_G4_Login.postman_collection.json \
-            -e "$RUNNER_TEMP/hw06-ci.environment.json" \
-            -r cli,json,htmlextra \
-            --reporter-json-export test-execution/ci-artifacts/pass/login.json \
-            --reporter-htmlextra-export test-execution/ci-artifacts/pass/login.html \
-            | tee test-execution/ci-artifacts/pass/login-console.log
-      - name: Verify Student-ID evidence
-        run: node 23120252_HW06_AI_API_000/test-execution/ci/verify_ci_evidence.js 23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass/login.json
-      - name: Upload passing demonstration evidence
+          raw_dir="$(mktemp -d "$RUNNER_TEMP/hw06-login.XXXXXX")"
+          trap 'rm -rf "$raw_dir"' EXIT
+          environment="$RUNNER_TEMP/hw06-ci.environment.json"
+          result=0
+          newman run test-execution/g4/collections/HW06_G4_Login.postman_collection.json             -e "$environment" -r cli,json,htmlextra             --reporter-json-export "$raw_dir/login.json"             --reporter-htmlextra-export "$raw_dir/login.html"             > "$raw_dir/login-console.log" 2>&1 || result=$?
+          node test-execution/ci/redact_ci_artifacts.js "$raw_dir" "$environment"
+          mkdir -p test-execution/ci-artifacts
+          mv "$raw_dir" test-execution/ci-artifacts/pass
+          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/pass/login.json
+          exit "$result"
+      - name: Upload redacted Login smoke evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hw06-ci-pass-${{ github.sha }}
-          path: |
-            23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass
-            ${{ runner.temp }}/hw06-sut.log
+          name: hw06-ci-login-smoke-${{ github.sha }}
+          path: 23120252_HW06_AI_API_000/test-execution/ci-artifacts/pass
           if-no-files-found: error
       - name: Cleanup SUT
         if: always()

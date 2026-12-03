@@ -33,9 +33,9 @@ Có 121 records trong ledger, trong đó 73 có verdict PASS/FAIL và 45 có qua
 
 ## Mục còn thiếu theo đề
 
-- Sơ đồ G6 do sinh viên tự vẽ. Có [hướng dẫn](ai-test-generator/diagram_drawing_guide.md) để đối chiếu với pseudocode.
+- Sơ đồ G6 do sinh viên tự vẽ. Có [sơ đồ tham khảo do AI tạo](ai-test-generator/g6-diagram-reference.md) và [hướng dẫn tự vẽ](ai-test-generator/diagram_drawing_guide.md) để đối chiếu với pseudocode.
 - Truy cập công khai đến repository. URL trả HTTP 404 khi kiểm tra mà không đăng nhập.
-- Lượt CI xanh của cả ba API. Lượt xanh có bằng chứng chỉ chạy Login. Regression ba API chạy đầy đủ và thất bại ở assertions.
+- Lượt CI xanh của cả ba API. Lượt xanh có bằng chứng chỉ chạy Login. Regression lịch sử thất bại ở assertions. Workflow cập nhật có thể kiểm tra revision EShop đã sửa bằng cùng ba suite.
 - Sinh viên cần đọc và xác nhận AI Critique và AI Audit trước khi nộp.
 
 Gói này là bản rà soát. §17 của đề quy định thiếu tài liệu bắt buộc dẫn đến 0 điểm.

@@ -14,7 +14,13 @@ GitHub Actions checkout bài làm, clone SUT tại 85af3ba, cài dependencies, s
 | Header verification | Kiểm tra login.json, checkout.json và admin.json |
 | Final gate | Giữ exit codes; không vô hiệu hóa failing assertions |
 
-## Hai run đã có evidence
+## Workflow cập nhật trên nhánh `codex`
+
+Regression tự chạy khi thay đổi workflow, helper CI hoặc collections trên `master` và `codex`. Job chạy cùng ba collection với Newman 6.2.3, giữ exit code riêng, lọc dữ liệu nhạy cảm trước khi upload và xác minh header Student ID. Kết quả chung chỉ xanh khi cả ba suite trả 0 và đầy đủ bằng chứng.
+
+Khi chạy thủ công, có thể chọn `sut_revision` là SHA đầy đủ thuộc lịch sử `main` của [EShop upstream](https://github.com/ttbhanh/eshop-sut). Mặc định vẫn dùng `85af3ba` để đối chiếu các lỗi đã công bố. Lượt xanh cho cả ba API cần một revision EShop đã sửa các lỗi đó và một run thật; lượt Login smoke cũ chỉ là bằng chứng cho Login.
+
+## Hai run lịch sử có evidence
 
 | Run / commit | Phạm vi | Conclusion |
 | --- | --- | --- |

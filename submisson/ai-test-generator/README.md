@@ -8,3 +8,5 @@
 - Validation: `validation_report.md`, `validation/`
 
 Sample validation outputs không thuộc 121-record official inventory.
+
+- [Sơ đồ G6 tham khảo do AI tạo](g6-diagram-reference.md). Bản nộp chính thức cần sơ đồ sinh viên tự vẽ theo §7.
