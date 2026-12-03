@@ -3,6 +3,7 @@
 Generated from repository history on 2026-12-03. History is preserved; it was not rewritten for submission.
 
 ```text
+dcef6e7 | 2026-12-03T14:54:00+07:00 | docs_HW06_report_pdf_cleanup
 8ae6f4b | 2026-12-03T14:52:59+07:00 | docs_HW06_consolidated_report
 74d5102 | 2026-12-03T14:09:00+07:00 | docs: reconcile G4 workbook evidence
 ffe7aaa | 2026-12-02T19:56:41+07:00 | G6 documentation and audit trail
