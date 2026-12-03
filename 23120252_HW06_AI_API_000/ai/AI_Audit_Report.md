@@ -181,6 +181,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** Pattern scanning cannot prove absence of every sensitive datum. The student still owns GitHub Settings review and any public-visibility decision.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART049 — Final-Closure Evidence Integration and CI Hardening
+
+- **Ngày:** 2026-12-03
+- **Input:** Ten student-provided real screenshots; verified GitHub Actions runs/artifact; existing G4/G5 evidence and final-submission artifacts.
+- **Artifacts:** screenshots, redacted remote CI evidence tree, workflow/header verifier, secure local-environment helper, G4/G5/final reports, self-assessment, README and AI-02; prompt-log `HW06-I049`.
+- **Output:** Visually verified 4 CI and 6 Issue screenshots; copied/redacted the actual remote regression artifact; independently verified Student-ID header in Login/Checkout/Admin reports (15/6/4 requests); hardened future workflow verification for all three; updated current self-assessment to 086/100. No SUT modification, secret/JWT retention, fake screenshot, test rerun or Human confirmation was created.
+- **Limitations:** Student-drawn diagram, local Newman console screenshot, optional C-REM-04 UI observation, student critique confirmation, final PDF visual review and ZIP packaging remain pending.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART032 — Final G3 Closure: Supplementary Audit Recommendations
 
 - **Ngày:** 2026-12-01

@@ -2030,3 +2030,12 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Đã quét mọi reachable Git commit và submission tree hiện tại; không có match GitHub token, AWS key hay JWT-shaped value. Đây chỉ là pattern scan; repository vẫn private và việc review Settings/đổi visibility thuộc sinh viên.
 - **Affected paths:** `report/FINAL_RUBRIC_AUDIT.md`, `FINAL_STUDENT_ACTIONS.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md`.
 - **Human review:** PENDING HUMAN REVIEW.
+
+## I049 — Final closure: screenshot validation, CI evidence integration and manual guidance
+
+- **Thời điểm:** 2026-12-03 Asia/Saigon (UTC+07:00)
+- **Prompt người dùng (tóm tắt, không chứa secret):** Kiểm tra/tích hợp 10 screenshot thật, tải/redact CI artifact, verify header cả ba suite, chuẩn bị lệnh Newman/UI/diagram guidance, hiển thị AI Critique, review security, cập nhật self-assessment và chỉ final-package khi mandatory deliverable đủ.
+- **Công cụ:** Codex terminal, GitHub CLI artifact download, local image inspection; no credential/JWT sent to AI.
+- **Kết quả / phản hồi cuối:** Ten screenshots are readable and match verified Actions/Issues; remote artifact was copied with second-pass redaction; all three Newman JSON reports passed Student-ID verification (15/6/4). Workflow now verifies all three reports. Reports/self-assessment were synchronized; old plaintext test-password mentions were redacted. A local helper prompts credentials hidden for the student's own Newman screenshot. Final packaging is deferred because required student diagram, local console evidence, critique confirmation and PDF/ZIP review do not yet exist.
+- **Affected paths:** CI workflow/helpers, `test-execution/g5/evidence/remote-ci/46894041552/`, screenshots, G4/G5/final reports, self-assessment, README, AI Audit/AI-02.
+- **Human review:** PENDING HUMAN REVIEW. No Human Audit or UI result was inferred.

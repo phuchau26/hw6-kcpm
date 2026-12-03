@@ -40,4 +40,4 @@ Mọi request trong collection (setup/target/verification) nhận header `X-Stud
 
 ## Credential và scope an toàn
 
-SRS README cung cấp test User và Admin. Có mâu thuẫn historical với `setup_guide.md` về Admin password; smoke dùng giá trị trong SRS README (`Admin123!`) và đã xác thực thành công. Đây là observation environment, không thay đổi ambiguity đã ghi ở G1–G3. Không có production URL/data; chỉ `localhost` và fixture SQLite kèm SUT.
+SRS README cung cấp test User và Admin. Có mâu thuẫn historical với `setup_guide.md` về Admin password; smoke dùng giá trị từ SRS README (đã redact khỏi submission) và đã xác thực thành công. Đây là observation environment, không thay đổi ambiguity đã ghi ở G1–G3. Không có production URL/data; chỉ `localhost` và fixture SQLite kèm SUT.

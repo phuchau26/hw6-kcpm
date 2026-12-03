@@ -138,7 +138,7 @@ The following are questions for clarification, not assumed expected behaviour:
 5. **Login failures:** authentication-failure and lockout status codes/schema, the exact counter scope/reset rule, and account-state preconditions are absent.
 6. **Checkout preconditions/effects:** non-empty cart policy, shipping-address validation, order response/initial status, inventory effects, and how coupon results integrate with checkout are absent.
 7. **Admin transition edge:** SRS lines 145–162 leaves `shipping → canceled` unclear because its prose names Admin while the diagram omits the transition.
-8. **Default Admin credential conflict:** SRS line 23 says `Admin123!`; setup guide line 105 says `admin123`. Confirm before relying on either as test setup data.
+8. **Default Admin credential conflict:** SRS line 23 and setup guide line 105 list conflicting Admin-password values. Values are redacted from this submission; confirm directly in the permitted SUT setup source before using either as test setup data.
 
 ## 7. Dependency list for later test preparation
 

@@ -1,0 +1,86 @@
+newman
+
+HW06 G4 — Login API
+
+❏ EP, security invariant and schema
+↳ L-EPBVA-01 — Valid credentials
+  POST http://localhost:3000/api/login [200 OK, 692B, 25ms]
+  ✓  FR-02 token is present for successful authentication
+  ✓  Response contains user information
+
+↳ L-EPBVA-02 — Invalid email format
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 6ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-03 — Email omitted
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 5ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-04 — Empty email
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-05 — Null email
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 5ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-06 — Numeric email
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-07 — Password omitted
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-08 — Empty password
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 7ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-09 — Null password
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-10 — Numeric password
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-EPBVA-14 — Wrong password
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-SEC-01 — SQL-injection-shaped email
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-SEC-02 — Additional JSON property
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-SEC-08 — Credential-like property does not bypass authentication
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  ✓  Authentication invariant: request must not yield usable token
+
+↳ L-SCH-02 — Success response token type
+  POST http://localhost:3000/api/login [200 OK, 692B, 4ms]
+  ✓  Token is present before type assertion
+  ✓  Specified token is a non-empty string
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              15 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              15 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              15 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              17 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 422ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.33kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 25ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘

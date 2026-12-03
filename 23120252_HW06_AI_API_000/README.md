@@ -23,8 +23,8 @@ Artifact G6 ở [ai-test-generator](ai-test-generator/): algorithm/pseudocode, r
 - SUT: EShop commit `85af3ba`; base URL thực thi: `http://localhost:3000`.
 - Inventory: 105 AI-generated cases (35/API), 105 Human Audit confirmed, 15 accepted Human Extension cases và 1 blocked supplementary candidate; 121 records tổng.
 - Execution ledger: 57 PASS, 15 FAIL, 46 EXPLORATORY OBSERVATION, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED.
-- Current self-assessment: **078/100**, xem [self-assessment](SELF_ASSESSMENT_REPORT.md) và [final rubric audit](report/FINAL_RUBRIC_AUDIT.md).
+- Current verified self-assessment: **086/100**, xem [self-assessment](SELF_ASSESSMENT_REPORT.md) và [final rubric audit](report/FINAL_RUBRIC_AUDIT.md).
 - Public repository URL: `https://github.com/phuchau26/hw6-kcpm` (sinh viên phải tự xác minh khả năng truy cập public trước khi nộp).
 - Lệnh chạy Newman và setup: [G4 README](test-execution/g4/README.md). CI workflows: `.github/workflows/`.
 - AI declaration: AI được dùng cho analysis, generation, audit assistance, automation và documentation; Human Audit đã được sinh viên xác nhận. Chi tiết: [AI Audit](ai/AI_Audit_Report.md), [Prompt Log](ai/prompt_log.md).
-- Các deliverable/manual evidence còn thiếu được tập trung tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md). Vì diagram, screenshots, GitHub Issues và remote Actions evidence chưa có, đây chưa phải final submission ready.
+- GitHub Issues #1--#6, 10 screenshots và remote Actions evidence đã được xác minh. Các manual deliverable còn lại nằm tại [FINAL_STUDENT_ACTIONS.md](FINAL_STUDENT_ACTIONS.md): diagram do sinh viên tự vẽ, Newman console screenshot, C-REM-04 UI observation nếu thực hiện, critique review, PDF visual review và final ZIP. Chưa phải final submission ready.

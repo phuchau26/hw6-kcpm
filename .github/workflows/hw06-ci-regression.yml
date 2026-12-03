@@ -66,6 +66,8 @@ jobs:
           printf 'login_exit=%s\ncheckout_exit=%s\nadmin_exit=%s\n' "$login_exit" "$checkout_exit" "$admin_exit" > "$RUNNER_TEMP/hw06-suite-exits"
           node test-execution/ci/redact_ci_artifacts.js test-execution/ci-artifacts/regression "$RUNNER_TEMP/hw06-ci.environment.json"
           node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/login.json
+          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/checkout.json
+          node test-execution/ci/verify_ci_evidence.js test-execution/ci-artifacts/regression/admin.json
       - name: Upload regression evidence even when assertions fail
         if: always()
         uses: actions/upload-artifact@v4

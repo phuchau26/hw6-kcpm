@@ -46,6 +46,10 @@ Sau khi sinh viên provision hai repository secrets, workflow dispatch trên `ma
 
 Artifact GitHub Actions `hw06-ci-regression-2d2e65aa3659255fd9deb2c676b6bd3ef4bb99d1` chứa `login.json/html/console.log`, `checkout.json/html/console.log`, `admin.json/html/console.log`, suite exits và SUT log đã được redact trước upload. Không dùng output này để suy ra normative schema ngoài assertions đã ghi rõ.
 
+## Screenshot và submission evidence đã xác minh
+
+Các screenshot thật đã được kiểm tra trực quan và tích hợp: `test-execution/g5/screenshots/ci_pass.png` xác nhận pass run `46892087410`/`ee68069`; `ci_fail.png` xác nhận regression run `46894041552`/`2d2e65a`; `ci_regression_steps.png` cho thấy toàn bộ setup/fixture/upload steps success và final assertion gate failure; `ci_artifacts.png` cho thấy artifact regression. Bản artifact đã tải, redact lần hai và lưu ở [`../test-execution/g5/evidence/remote-ci/46894041552/`](../test-execution/g5/evidence/remote-ci/46894041552/). `verify_ci_evidence.js` đã được chạy độc lập với Login, Checkout và Admin reports: tương ứng 15, 6 và 4 requests đều có header Student ID.
+
 ## Reproduction
 
 1. Mở run pass [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) và regression [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) khi đăng nhập GitHub.
