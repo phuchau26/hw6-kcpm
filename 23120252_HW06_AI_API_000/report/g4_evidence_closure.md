@@ -21,3 +21,15 @@ This observation establishes unsafe HTML rendering only. It does not execute Jav
 
 - **G4:** PARTIAL — actual local evidence and C-REM-04 closure are integrated; the separate `g4_core_failures.png` file remains unavailable although the genuine redacted HTML exists.
 - **G5:** PASS — previously verified remote passing/failing runs, all three Newman reports/header verification, artifact evidence and CI screenshots remain unchanged.
+
+## Workbook reconciliation (2026-12-03)
+
+The Excel package had a missing relationship for its pre-existing `G4 Final Execution`
+worksheet (`rId29`), which prevented `openpyxl` from opening it. A timestamped local
+backup was made before repair; only that missing package relation and targeted G4
+execution/summary fields were updated. The workbook reopened successfully with all
+27 worksheets preserved. `G4 Final Execution` now records the authoritative unified
+ledger: **57 PASS, 16 FAIL, 45 EXPLORATORY, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED =
+121 records**. `C-REM-04` is synchronised as **FAIL** where an execution-status
+field exists, with Issue #7 and real evidence references. Human Audit and immutable
+AI-generated baseline fields were not changed.

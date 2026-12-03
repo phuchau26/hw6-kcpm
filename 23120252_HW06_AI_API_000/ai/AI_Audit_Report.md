@@ -65,6 +65,15 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Limitations:** 8 PARTIAL and 3 EXPLORATORY oracles; no formal Checkout/Admin schema created; duplicate-key/additional-property/path outcomes require Human Audit/characterization.
 - **Audit verdict:** PENDING HUMAN REVIEW.
 
+## ART053 — Workbook Integrity Repair and G4 Ledger Synchronization
+
+- **Ngày:** 2026-12-03
+- **Input:** Workbook consolidation at `ba0af46`; authoritative unified execution ledger; student instruction to use Python/openpyxl after Excel COM could not open the workbook.
+- **Artifacts:** `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx`, local pre-change backups, `test-execution/g4/scripts/sync_g4_workbook.py`, `report/g4_evidence_closure.md`, `ai-test-generator/diagram_drawing_guide.md`; prompt-log `HW06-I053`.
+- **Output:** A missing OOXML workbook relationship (`rId29` → existing `worksheets/sheet27.xml`) was repaired after backup. The workbook opened, saved and reopened through openpyxl with all 27 sheets retained. Targeted execution fields recorded C-REM-04 as FAIL with Issue #7/evidence references where such fields exist. `G4 Final Execution` now shows 57 PASS, 16 FAIL, 45 EXPLORATORY, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED, total 121. G3 Human Audit decisions and immutable AI baseline fields were not modified.
+- **Limitations:** Backups remain local/ignored; `issue_7.png`, `g4_newman_console.png`, and `g4_core_failures.png` were absent at check time. Opening existing redacted HTML does not create a screenshot. Student diagram, critique confirmation, final PDF visual review and ZIP remain student-owned/pending.
+- **Audit verdict:** PENDING HUMAN REVIEW.
+
 ## ART035 — G4 Final Targeted Execution & Reconciliation
 
 - **Ngày:** 2026-12-01
