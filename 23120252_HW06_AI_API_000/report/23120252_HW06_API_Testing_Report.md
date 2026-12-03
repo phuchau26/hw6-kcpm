@@ -1,155 +1,617 @@
-# HW06 – API Testing
+<!-- COVER -->
+# TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN
+## ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH
+### KHOA CÔNG NGHỆ THÔNG TIN
 
-**Sinh viên:** Nguyễn Phúc Hậu (23120252)  
-**Môn học:** Kiểm thử phần mềm  
-**SUT:** EShop, commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`  
-**Base URL thực thi:** `http://localhost:3000`  
-**Ngày tổng hợp:** 03/12/2026
+![Logo Trường Đại học Khoa học Tự nhiên](latex/figures/logo/university_logo.png)
 
-## Tóm tắt và trạng thái
+# HW06 – AI-ASSISTED API TESTING
 
-Báo cáo này là bản tổng hợp học thuật duy nhất cho HW06. Các tài liệu G1–G7 chi tiết, test case gốc, workbook, log và evidence vẫn được bảo toàn để truy xuất. Báo cáo không thay thế các artifact bắt buộc độc lập như AI Audit, AI Critique, Postman/Newman reports, CI/CD reports và Git log.
+## BÁO CÁO BÀI TẬP CÁ NHÂN
 
-**STATUS: PARTIAL – hồ sơ kỹ thuật và evidence thực thi đã được tổng hợp, nhưng student-drawn diagram, student confirmation cuối cho AI Critique, visual PDF review và official ZIP vẫn là deliverables cần hoàn tất trước khi nộp.** Không có claim PASS nào được tạo chỉ từ kế hoạch hoặc từ observed behavior không có oracle.
+**Môn học:** Kiểm thử phần mềm
 
-Các API được chọn chính thức:
+**Sinh viên:** Nguyễn Phúc Hậu
 
-| Pool | Requirement | API |
-|---|---|---|
-| A | FR-02 | `POST /api/login` |
-| B | FR-08 | `POST /api/checkout` |
-| C | FR-18 | `PUT /api/admin/orders/:id/status` |
+**Mã số sinh viên:** 23120252
 
-## 1. Phạm vi, nguồn và phương pháp
+**Hệ thống kiểm thử:** EShop
 
-Nguồn normative gồm đề HW06 trong `De/`, API specification, SRS, FR-02/07/08/10/12/18 và SEC-01…SEC-07 trong EShop SUT. Implementation chỉ được dùng để chuẩn bị fixture, quan sát runtime và xác minh defect sau khi có requirement basis; không được dùng thay specification.
+**Phạm vi:** Login • Checkout • Admin Order Status
 
-Quy trình áp dụng: (1) contract/business/security analysis; (2) coverage matrix; (3) AI generation theo EP/BVA, state transition, security và schema; (4) duplicate/oracle review; (5) Human Audit và Human Extension; (6) Newman/auxiliary execution; (7) CI/CD và evidence reconciliation. Mọi request, kể cả setup và verification, dùng header `X-Student-Id: 23120252`.
+TP. Hồ Chí Minh, tháng 12 năm 2026
 
-Các ambiguity được giữ nguyên xuyên suốt: requiredness và error contract chưa đầy đủ; `total_amount` client gửi so với server-derived; initial order status; `shipping → canceled`; same-state/replay/idempotency; lockout counter reset/expiration; JWT claims/revocation; Checkout/Admin response schema; rollback/atomicity và UI rendering semantics.
+<!-- PAGE -->
+# Mục lục
 
-## 2. Contract, business rules và security analysis
+| Nội dung | Trang PDF |
+| --- | --- |
+| Trang bìa | 1 |
+| Mục lục và quy ước đọc | 2 |
+| Chương 1. Tổng quan, phạm vi và môi trường kiểm thử | 3 |
+| Chương 2. Kiểm thử Login API | 4–6 |
+| Chương 3. Kiểm thử Checkout API | 7–9 |
+| Chương 4. Kiểm thử Admin Order Status API | 10–12 |
+| Chương 5. AI Test Generation, Human Audit và Human Extension | 13–14 |
+| Chương 6. Postman/Newman và kết quả thực thi | 15–17 |
+| Chương 7. Tổng hợp 7 defects và GitHub Issues | 18–19 |
+| Chương 8. CI/CD Integration | 20–21 |
+| Chương 9. AI Test Generator, pseudocode và Agent Skill | 22–23 |
+| Chương 10. AI Critique, hạn chế và kết luận | 24 |
+| Tài liệu tham khảo và danh mục evidence | 25 |
 
-G1 xác định contract, tham số, precondition/postcondition và traceability trong [API specification analysis](api_specification_analysis.md) và [Business Rules & Security](business_rules_security_analysis.md). Nguyên tắc chính:
+## Quy ước và nguồn số liệu
 
-| API | Contract/business focus | Security focus |
-|---|---|---|
-| Login | credential input; failed-attempt/lockout model chỉ definitive ở phần specification nêu rõ | authentication success chỉ với credential hợp lệ; không cấp usable token trái phép; không lộ password |
-| Checkout | cart hợp lệ; order creation; total phải có nguồn gốc server nếu checkout được chấp nhận; cart clear là postcondition được kiểm tra khi có observable | JWT authentication, cross-account isolation, price tampering, replay/duplicate order và unauthorized side effect |
-| Admin status | `:id`, status enum, allowed state transitions; FR-10/FR-18 state machine | Admin authorization, BFLA/BOLA, tampered JWT, unintended mutation và safe display trong Admin UI |
+Số trang tính cả bìa. Báo cáo tổng hợp kết quả cuối, không sao chép checkpoint, prompt log hoặc toàn bộ test cases. Ký hiệu [S1]–[S8], [E1]–[E7] được giải thích ở trang cuối; đường dẫn tính từ submission directory.
 
-`SPECIFIED`, `AMBIGUOUS` và `UNSPECIFIED` được giữ tách biệt. Không có OpenAPI/Swagger hoặc formal response schema cho Checkout/Admin; Login chỉ có partial high-level success contract. Vì vậy schema validation không được tạo bằng cách suy diễn từ implementation.
+**Nguồn kết quả:** unified execution ledger [E1] và sheet `G4 Final Execution` của workbook [S4]. Human Audit lấy từ `Global Audit Review`; các sheet baseline chỉ dùng truy nguyên, không thay kết quả cuối.
 
-## 3. AI generation, audit và test inventory
+SPECIFIED/AMBIGUOUS/UNSPECIFIED mô tả căn cứ specification; DEFINITIVE/PARTIAL/EXPLORATORY/BLOCKED mô tả chất lượng oracle. PASS/FAIL và các disposition khác mô tả kết quả thực thi. Ba lớp này không thay thế nhau.
 
-Coverage Matrix và các artifact G2 ban đầu tạo 94 AI-generated cases (Login 34, Checkout 30, Admin 30). G2 remediation bổ sung đúng 11 case độc lập (`L-REM-01`, `C-REM-01…05`, `O-REM-01…05`), đạt mục tiêu 35/API. Original baseline, corrected fields và audit history được giữ riêng trong [workbook consolidation](../test-cases/23120252_HW06_Test_Case_Consolidation.xlsx).
+HTTP status quan sát được là actual result, trừ khi specification quy định rõ. Request, assertion, test case và defect được thống kê riêng. Case có nhiều request không được tính thành nhiều test cases.
 
-Human Audit đã được sinh viên xác nhận cho toàn bộ 105 AI-generated records. Human Extension có 15 accepted design cases (5/API); `C-HUM-03` là supplementary candidate BLOCKED vì thiếu controlled failure/rollback oracle. `C-REM-03` giữ trong history và cross-map với `C-SEC-07`, không double-count.
+<!-- PAGE -->
+# Chương 1 — Tổng quan, phạm vi và môi trường kiểm thử
 
-| Thành phần | Login | Checkout | Admin | Tổng |
-|---|---:|---:|---:|---:|
-| AI-generated | 35 | 35 | 35 | 105 |
+## 1.1 Mục tiêu và phạm vi
+
+Bài tập áp dụng AI-First cho ba API của EShop: phân tích contract, thiết kế theo từng kỹ thuật, Human Audit, Human Extension, automation, bug reporting và CI/CD. Sinh viên chịu trách nhiệm xác nhận audit; AI hỗ trợ phân tích, bản nháp, công cụ và tổng hợp evidence [S1].
+
+| Pool / requirement | API mục tiêu | Trọng tâm |
+| --- | --- | --- |
+| A / FR-02 | POST /api/login | Credential, lockout, token |
+| B / FR-08 | POST /api/checkout | Authentication, total integrity, cart |
+| C / FR-18 | PUT /api/admin/orders/:id/status | Admin authorization, order state |
+
+## 1.2 Môi trường đã sử dụng
+
+| Thành phần | Cấu hình ghi nhận |
+| --- | --- |
+| SUT | EShop, commit `85af3ba` [S2] |
+| Backend / database | Node.js, Express, SQLite; môi trường kiểm thử |
+| Base URL / hostname local | `http://localhost:3000` / MSI |
+| Công cụ local | Node.js 24.11.0; npm 11.8.0; Git 2.49.0.windows.1 |
+| Automation | Newman 6.2.3; htmlextra 1.23.1; auxiliary Node runners |
+| CI | GitHub Actions, Ubuntu, Node.js 20, SUT pinned revision |
+
+## 1.3 Ranh giới và kết quả tổng quát
+
+Inventory có **121 records**: 105 AI-generated, 15 accepted Human Extension và một supplementary candidate BLOCKED. Ledger ghi **57 PASS, 16 FAIL, 45 EXPLORATORY, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED**. Có bảy defect reports liên kết GitHub Issues [E1, E6].
+
+Chỉ dùng test accounts/fixtures được phép; không sửa business logic để làm test pass. Request kiểm thử phải có `X-Student-Id: 23120252`. Credentials/JWT chỉ giữ ở runtime và redact khỏi evidence. Lần biên tập này không chạy lại tests; số liệu lấy từ artifacts đã lưu.
+
+<!-- PAGE -->
+# Chương 2 — Kiểm thử Login API
+
+## 2.1 Contract và miền đầu vào
+
+`POST /api/login` nhận JSON có email/password. API Specification §1.2 quy định success `200 OK`, trả chuỗi JWT `token` và thông tin `user`. FR-02 quy định failed attempts tăng một, khóa sau ba lần sai liên tiếp trong 30 giây và thông báo không tiết lộ chi tiết nguyên nhân lỗi [S2].
+
+| Thành phần | Căn cứ và giới hạn |
+| --- | --- |
+| Body | Ví dụ có email/password dạng chuỗi; thiếu formal requiredness/nullability |
+| Path / query | Không có path parameter; không có query parameter được đặc tả |
+| Email validation | HTML5 type=email là yêu cầu UI, không tự áp vào API |
+| Password | Không áp password complexity của Registration cho Login |
+| Error response | Không có exact status/schema cho invalid credential hoặc lockout |
+
+## 2.2 Equivalence Partitioning và BVA
+
+| Domain / kỹ thuật | Nhóm đại diện | Oracle |
+| --- | --- | --- |
+| Credential — EP | Hợp lệ; sai; thiếu; rỗng; null; sai type | Không xác thực trái phép; input validation chi tiết còn thiếu |
+| Counter — BVA | Một, hai, ba failures; request đúng kế tiếp | Ngưỡng ba lần sai liên tiếp của FR-02 |
+| Thời gian — BVA | Trước/sau thời hạn 30 giây | Dùng timestamp/tolerance; không suy ra counter reset |
+
+Miền thiếu constraint định lượng không được gán min/max tùy ý. Không dùng độ dài password 8/9 làm biên Login chỉ vì FR-01 có password policy. Negative partitions dùng account riêng hoặc kiểm soát failed-attempt history để tránh lockout của case trước [S3, S4].
+
+Traceability: L-COV-01…03 cho body; L-COV-04…06 cho counter/lockout; LOG-BR-01…07 cho contract/state rules. Human correction bổ sung authentication invariant thay vì chỉ ghi “không có expected status”. JSON là request format dùng trong test, không tự suy ra rejection code từ Content-Type.
+
+<!-- PAGE -->
+## 2.3 State Transition và Security
+
+Mô hình Login dùng trạng thái trừu tượng “có thể xác thực” và “đang khóa”, kết hợp failed-attempt count. Không mặc định database phải có một representation cụ thể. Behavioral probes không tự chứng minh giá trị counter nội bộ [S2, S3].
+
+| State / event | Kỳ vọng có căn cứ | Không suy diễn |
+| --- | --- | --- |
+| 0–1 failures, thêm failure | Counter tăng một | Exact failure status |
+| Hai failures, sai lần ba | Khóa 30 giây | Locked response schema |
+| Credential đúng trong khóa | Không xác thực thành công | Attempt tự gia hạn khóa |
+| Hết khóa, credential đúng | Có thể login nếu không có cản trở khác | Counter reset bằng 0 |
+| Success xen failures | Kiểm tra sequence đã audit | Nội bộ counter từ response |
+
+## 2.4 Security requirements và verification
+
+| Requirement / risk | Kiểm chứng và giới hạn |
+| --- | --- |
+| FR-02 authentication | Credential sai không cấp usable token; token đúng được thử với protected Cart API |
+| SEC-01 | Kiểm tra plaintext exposure; HTTP test không chứng minh storage hashing |
+| SEC-05 | SQL-like input không bypass authentication; không kết luận query parameterization từ response |
+| Token tampering | Tách malformed token khỏi JWT thật bị sửa; không đặt expiry/claims policy |
+| Enumeration | So sánh thông báo; giống nhau chưa chứng minh an toàn với mọi timing side channel |
+
+SEC-03 trực tiếp áp dụng ở Admin endpoint, không phải căn cứ yêu cầu Login có Admin role. Quyền thực tế phải kiểm chứng trên protected API, không chỉ đọc user.role hoặc token. Timing/concurrency dùng auxiliary runner; thiếu assertion đủ mạnh thì giữ EXPLORATORY.
+
+Failed attempts, thời điểm bắt đầu và thời gian chờ cần được cô lập giữa cases. Không dùng success của account B để kết luận account A đã unlock. Các correction này tránh nhầm observation runtime với state semantics chưa được đặc tả.
+
+<!-- PAGE -->
+## 2.5 Schema Validation và kết quả Login
+
+Login có ba schema-design records; L-SCH-01 cross-map baseline L-EPBVA-01. Hai kiểm tra còn lại tập trung token và user information. Cần assert presence trước type; conditional assertion không được bỏ qua missing field rồi báo PASS. Không áp additionalProperties=false, nested user schema hay error envelope chưa đặc tả [S2–S4].
+
+| Test case | Actual result / mục tiêu | Kết quả |
+| --- | --- | --- |
+| L-EPBVA-01 | 200; token và user assertions đạt | PASS |
+| L-EPBVA-02 | Invalid credential; 401, không xác thực thành công | PASS |
+| L-EPBVA-12 | Request đúng sau hai failures nhận 403 | FAIL |
+| L-ST-04 | Sau 31.010 ms vẫn nhận 403 | FAIL |
+| L-SEC-07 | Response thành công có plaintext password; đã redact | FAIL |
+| L-SCH-02 / 03 | Token contract / user information | PASS |
+| L-HUM-04 | Login 200; protected Cart API 200 | PASS |
+
+**Tổng Login:** 40 records: **27 PASS, 5 FAIL, 7 EXPLORATORY, 1 cross-mapped** [E1]. Failures tập trung lockout và plaintext exposure; số failed cases không bằng số defects. Hai bug reports liên quan là Issues #1 và #2.
+
+## 2.6 Diễn giải và giới hạn
+
+Status 401/403 là actual observation, không phải error contract chuẩn. L-ST-04 cung cấp evidence sau thời hạn khóa, không chứng minh counter reset. Fresh account và timestamp là điều kiện tái lập timing finding.
+
+L-SEC-03, một số counter sequences và Human Extension giữ observation vì thiếu oracle hoặc evidence chưa đủ cho toàn bộ mục tiêu. PASS của assertions hẹp không chứng minh toàn bộ attack surface an toàn. Evidence: login_newman_redacted.json, login_remaining_aux_redacted.json và close_remaining_backlog_redacted.json dưới [E1].
+
+<!-- PAGE -->
+# Chương 3 — Kiểm thử Checkout API
+
+## 3.1 Contract, dependencies và EP/BVA
+
+`POST /api/checkout` yêu cầu Bearer token. Ví dụ JSON có total_amount và shipping_address. FR-08 yêu cầu backend tính tổng từ cart và clear cart sau success. Ví dụ request không giải quyết việc phải reject total field hay ignore/recalculate [S2].
+
+| Domain | Partitions | Căn cứ / giới hạn |
+| --- | --- | --- |
+| Authentication | Valid, missing, invalid/tampered JWT | FR-08, SEC-02; thiếu exact error code |
+| total_amount | Có/thiếu, khớp/lệch cart, kiểu khác | Accepted total phải server-derived |
+| shipping_address | Chuỗi, rỗng, thiếu, null, kiểu khác, markup | Thiếu length/requiredness chính thức |
+| Cart / product | Có item, rỗng, quantity/price khác | Contextual input, không phải field mới của Checkout |
+| User fixture | User A/B độc lập | Kiểm tra isolation, tránh contamination |
+
+**BVA:** contract không có min/max tiền, độ dài địa chỉ hoặc số lượng sản phẩm riêng cho Checkout. Total nhỏ/lớn so với cart là EP/risk-based integrity probe, không phải biên số học được specification xác nhận. Không đặt constraint giả để tăng số case.
+
+## 3.2 Oracle về giá và dependency
+
+Nếu Checkout thành công, so sánh accepted order total với tổng có căn cứ từ fixture cart/product. Giá trị client gửi, tổng dự kiến phía server và order total quan sát được phải lưu riêng. Không đánh giá bằng status đơn lẻ.
+
+Setup chain: đăng nhập → chọn product fixture → tạo cart → snapshot → Checkout → đọc cart/order. Không quan sát được accepted total hoặc thiếu thành phần giá thì giữ limitation, không tự suy PASS. Traceability chính: CHK-BR-01/03/05 và C-COV-01/04/05/08 [S3].
+
+Header Authorization là requirement; field ngoài contract như user_id/cart_id chỉ được thử như mass-assignment probes, không được trình bày như tham số API chính thức.
+
+<!-- PAGE -->
+## 3.3 State Transition và Security
+
+Cart có dữ liệu, sau Checkout và sau failure là trạng thái trừu tượng của test sequence, không phải toàn bộ order state machine. Không tự thêm initial order status, rollback hoặc duplicate suppression vào FR-08.
+
+| Sequence / state | Assertion hoặc observation |
+| --- | --- |
+| Valid cart → successful Checkout | Cart clear; accepted total server-derived |
+| Invalid JWT → valid Checkout | Request trái phép không thực hiện nghiệp vụ; before/mid/after snapshots |
+| Failed request → retry | Tách failure condition, retry và postcondition của success |
+| Empty cart → Checkout | Policy chưa rõ; không tự đặt rejection |
+| Success → replay | Quan sát effects, không áp idempotency guarantee |
+| Concurrent requests cùng cart | Cần overlap thật; không suy ra chỉ một order |
+
+## 3.4 Security properties ưu tiên
+
+SEC-02 yêu cầu authentication hợp lệ; FR-08 bảo vệ total integrity. SEC-05 quy định parameterized queries ở tầng hệ thống; HTTP injection probes chỉ kiểm tra hành vi, không chứng minh cách viết SQL. Shipping address nối sang FR-18/SEC-04 khi hiển thị trên Admin UI, không trở thành schema Checkout.
+
+Cross-account tests dùng A/B fixtures độc lập, snapshot cart/order và so sánh mutation đúng tài khoản. Verification phải chạy bằng context được phép; thiếu ownership contract chi tiết cần ghi limitation thay vì khẳng định mọi cross-account observation là IDOR.
+
+## 3.5 Schema Validation
+
+Specification không có success/error schema, root type, required fields hoặc Content-Type response cho Checkout. Kết quả có **0 normative schema cases**. Observed order fields phục vụ verification không tự trở thành contract. Characterization schema chỉ có thể làm regression baseline sau review, không tính như specification-based schema coverage [S6].
+
+Giữ khoảng trống này minh bạch là lựa chọn đúng về oracle, nhưng vẫn là hạn chế coverage theo yêu cầu bài tập; không gọi semantic total/cart assertions là schema tests để bù số lượng.
+
+<!-- PAGE -->
+## 3.6 Case tiêu biểu và kết quả Checkout
+
+| Test case | Actual result / ý nghĩa | Disposition |
+| --- | --- | --- |
+| C-EPBVA-03 | Invalid authentication nhận 403 | PASS |
+| C-EPBVA-05 | accepted_total=1, cart_total=100 ở fixture của case | FAIL |
+| C-EPBVA-06 | Cart còn một item sau success | FAIL |
+| C-ST-01 | Verification cart_length=1 | FAIL |
+| C-SEC-03 | cart_B_unchanged=true trong isolation probe | PASS |
+| C-REM-04 | Order #1 render HTML marker trên Admin UI | FAIL |
+| C-REM-05 | Malformed 400, retry 200 nhưng cart còn item | FAIL |
+| C-HUM-06 | Invalid JWT 403, valid Checkout 200; cart 1→1→1 | FAIL |
+
+**Tổng Checkout:** 41 records: **7 PASS, 7 FAIL, 25 EXPLORATORY, 1 cross-mapped, 1 BLOCKED** [E1]. C-REM-03 cross-map C-SEC-07. C-HUM-03 thiếu controlled failure mechanism/rollback oracle. Không biến observation HTTP 200 của input bất thường thành PASS.
+
+## 3.7 Nhận xét thực nghiệm
+
+Hai lỗi FR-08 được xác minh bằng postconditions: accepted total chịu ảnh hưởng client và cart không clear. C-HUM-06 bổ sung recovery sequence: request trái phép không đổi cart ở snapshot giữa, nhưng successful Checkout tiếp theo vẫn không clear cart.
+
+Fixture giữa các runs không giống nhau. C-EPBVA-05 dùng cart_total=100; remote regression ghi expected 30.000.000, actual 1. Cả hai chỉ ra total integrity defect nhưng không được ghép thành một execution.
+
+Replay, empty cart, unexpected properties và concurrency còn limitation. 25 EXPLORATORY records thể hiện thiếu specification/verification đáng kể, không chứng minh full Checkout coverage. Findings liên quan được tổng hợp ở Issues #3, #4 và #7 [E6].
+
+<!-- PAGE -->
+# Chương 4 — Kiểm thử Admin Order Status API
+
+## 4.1 Contract và miền dữ liệu
+
+`PUT /api/admin/orders/:id/status` yêu cầu valid JWT và quyền Admin. Body có status thuộc domain pending, confirmed, shipping, delivered, canceled. FR-18 dẫn tới order state machine FR-10; FR-12/SEC-03 quy định Admin authorization [S2].
+
+| Domain | EP / test condition | Giới hạn oracle |
+| --- | --- | --- |
+| Path :id | Tồn tại; không tồn tại; dạng bất thường | Không giả định positive integer, min/max |
+| status | Năm enum; ngoài enum; missing/null/wrong type | Không tạo state ngoài domain; thiếu error contract |
+| Authentication | Missing, malformed, tampered JWT | Không mutation trái phép; không đặt expiry/revocation |
+| Authorization | Normal user so với Admin | Quyền gọi API khác tính hợp lệ của transition |
+| Current state | Năm source states và target state | Fixture phải đúng state trước target request |
+
+**BVA không áp dụng** cho enum chỉ vì có thứ tự nghiệp vụ. Không đặt độ dài status hoặc khoảng ID khi thiếu căn cứ. Lexical invalid status khác với status hợp lệ nhưng transition bị cấm.
+
+## 4.2 Fixture và state observability
+
+Fresh order fixtures được chuẩn bị qua cart/Checkout hoặc procedure đã phê duyệt. Đọc state trước update; không mặc định mọi order mới luôn pending vì runtime từng trả như vậy. Verification dùng `GET /api/admin/orders` hoặc order APIs đã xác minh khả năng quan sát.
+
+Invalid/nonexistent ID cần kiểm tra không gây unintended mutation. Non-Admin denial response chưa đủ nếu order vẫn đổi state. Không tự yêu cầu inventory restoration, refund, notification hoặc audit logging ngoài specification. Traceability: ORD-BR-01…09 và O-COV-01…11 [S3].
+
+Mỗi independent case dùng order riêng hoặc reset hợp lệ. Chỉ tái sử dụng order trong sequence có chủ đích, ghi rõ setup request, target request và verification request; không tính setup thành một case độc lập.
+
+<!-- PAGE -->
+## 4.3 Order State Transition Matrix
+
+Ma trận xét actor Admin có valid JWT. **V**: VALID; **I**: INVALID; **U**: UNDETERMINED. Admin role là guard riêng, không biến transition sai thành đúng [S2: FR-10/FR-18].
+
+| Source / Target | pending | confirmed | shipping | delivered | canceled |
+| --- | --- | --- | --- | --- | --- |
+| pending | U | V | I | I | V |
+| confirmed | I | U | V | I | V |
+| shipping | I | I | U | V | U |
+| delivered | I | I | I | U | I |
+| canceled | I | I | I | I | U |
+
+**25 pairs = 5 VALID + 14 INVALID + 6 UNDETERMINED.** Năm same-state updates thiếu no-op contract. Shipping→canceled còn mâu thuẫn giữa prose dành quyền cho Admin và diagram không có cạnh đó. Không kết luận vi phạm chỉ từ việc cạnh này được chấp nhận.
+
+## 4.4 Chọn sequences và assertions
+
+| Nhóm | Thiết kế kiểm thử |
+| --- | --- |
+| Forward lifecycle | pending→confirmed→shipping→delivered; đọc state sau từng bước |
+| Cancellation | pending→canceled, confirmed→canceled trên fixtures riêng |
+| Skip / backward | Bỏ bước hoặc quay lại; error principle và state unchanged |
+| Terminal states | Không outgoing transition sang state khác từ delivered/canceled |
+| Same-state / replay | Observation; không suy ra idempotency hoặc exact acceptance |
+
+Đây là **designed coverage**, không phải chứng nhận 25/25 pairs đã có definitive execution assertion. Setup fail có thể khiến request kế tiếp sai precondition; skipped sub-cases không được tính PASS. O-ST-07…11 cần test independence, tránh state contamination.
+
+O-ST-13 có cancellation và revive observations. Revive sau canceled có thể vi phạm terminal invariant; ambiguity shipping→canceled vẫn phải giữ riêng. Corrected expected results không tự bổ sung side effects chưa được đặc tả.
+
+<!-- PAGE -->
+## 4.5 Security, Schema và kết quả Admin
+
+SEC-02/03 và FR-12 yêu cầu valid JWT cùng Admin role. BFLA/vertical privilege escalation là trọng tâm. Không coi Admin quản lý order user khác là IDOR khi FR-18 cho phép quản lý toàn hệ thống. SEC-05 liên quan injection; SEC-04 liên quan safe shipping-address display.
+
+**Schema:** response update/error envelope không được đặc tả; giữ **0 normative schema cases**. “Thông báo phù hợp khi transition sai” là semantic contract, chưa đủ để đặt field message, type hoặc exact status.
+
+| Test case | Actual result trong ledger | Kết quả |
+| --- | --- | --- |
+| O-EPBVA-01 | Target 200; observed state confirmed | PASS |
+| O-EPBVA-04 | Target 400; state giữ pending | PASS |
+| O-ST-01 | Ba forward updates trong lifecycle nhận 200 | PASS |
+| O-ST-07 / 08 / 09 | 400; giữ pending/confirmed/shipping | PASS |
+| O-ST-11 | Canceled được update thành delivered | FAIL |
+| O-SEC-01 | Authentication probe nhận 401 | PASS |
+| O-SEC-02 / 03 | Unauthorized update nhận 200 trong evidence liên quan | FAIL |
+| O-ST-12 / 14 | Same-state/repeated sequence | EXPLORATORY |
+
+**Tổng Admin:** 40 records: **23 PASS, 4 FAIL, 13 EXPLORATORY** [E1]. Findings chính là normal-user access và terminal-state bypass, liên kết Issues #5 và #6.
+
+## 4.6 Giới hạn kết luận
+
+PASS chỉ áp dụng assertion thực sự ghi nhận, không tự chứng minh mọi objective của multi-request case. Response 200 chưa đủ chứng minh đúng target order; cần đọc lại state. O-SEC-05/06 và nhiều remediation/Human Extension vẫn là observation, nên không tuyên bố complete security hoặc cross-account isolation coverage.
+
+<!-- PAGE -->
+# Chương 5 — AI Test Generation, Human Audit và Human Extension
+
+## 5.1 Quy trình AI-First và inventory
+
+AI được hướng dẫn theo từng kỹ thuật: domain → EP/BVA → state model → security mapping → schema feasibility → generation → duplicate/oracle review. Không dùng một prompt “sinh và chạy tất cả”. Gap giữ trong Ambiguity Register; remediation không đồng nghĩa đóng schema gaps [S3–S6].
+
+| Nhóm thiết kế | Login | Checkout | Admin | Tổng |
+| --- | --- | --- | --- | --- |
+| EP/BVA ban đầu | 14 | 14 | 10 | 38 |
+| State Transition ban đầu | 9 | 7 | 14 | 30 |
+| Security ban đầu | 8 | 9 | 6 | 23 |
+| Schema ban đầu | 3 | 0 | 0 | 3 |
+| Remediation đa kỹ thuật | 1 | 5 | 5 | 11 |
+| AI-generated records | 35 | 35 | 35 | 105 |
 | Accepted Human Extension | 5 | 5 | 5 | 15 |
-| BLOCKED supplementary candidate | 0 | 1 | 0 | 1 |
-| Inventory records | 40 | 41 | 40 | **121** |
+| Supplementary BLOCKED | 0 | 1 | 0 | 1 |
+| Inventory records | 40 | 41 | 40 | 121 |
 
-Các artifact thiết kế chính: [Login cases](../test-cases/23120252_login_ep_bva_ai_generated.md), [Checkout cases](../test-cases/23120252_checkout_ep_bva_ai_generated.md), [Admin cases](../test-cases/23120252_admin_order_status_ep_bva_ai_generated.md), [gap/remediation cases](../test-cases/23120252_g2_remediation_ai_generated.md), [final G2 checkpoint](final_g2_checkpoint.md), [Human Audit confirmation](human_audit_confirmation.md) và [Human Extension consolidation](human_extension_consolidation.md).
+Các hàng kỹ thuật là provenance của bản sinh, không double-count secondary techniques. Remediation bổ sung timing, metamorphic/data integrity, malformed JSON, duplicate keys, UI data flow và state consistency. Hai duplicate records giữ để truy nguyên; 35 AI records/API không đồng nghĩa 35 unique executable coverage items/API.
 
-Các lỗi AI được ghi nhận trong audit: thiếu security/business invariant (AI-F02), conditional assertion gây vacuous pass (AI-F05/F07), thiếu verification method và fixture independence (AI-F03/F11), duplicate detection chưa đủ (AI-F04), nhầm behavioral security với implementation verification (AI-F10), và thiếu unchanged-state/enum invariant (AI-F12).
+## 5.2 Human Audit đã xác nhận
 
-## 4. Thực thi G4 và unified ledger
+Workbook có **105/105 student-confirmed decisions: 22 VALID, 2 INVALID, 81 INCOMPLETE**. Verdict đánh giá bản AI gốc; corrections lưu riêng, không ghi đè original expected result. INCOMPLETE đã xác nhận không phải verdict pending, cũng không tự chứng minh correction đã chạy thành công.
 
-G4 chạy trên local EShop commit `85af3ba`. Newman dùng cho collection regression; auxiliary Node runner dùng cho raw-body, timing, concurrency và stateful orchestration khi Newman tuần tự không đủ. Đây là hai lớp evidence khác nhau, không được cộng requests thành test cases.
+L-SCH-01 cross-map L-EPBVA-01; C-REM-03 cross-map C-SEC-07. Duplicate disposition tách khỏi technical validity. AI recommendation chỉ thành Human Audit khi sinh viên xác nhận thực tế [S4, S5].
 
-### 4.1 Execution evidence
+<!-- PAGE -->
+## 5.3 Human Extension và đóng góp của sinh viên
 
-Lượt local core mới nhất có **9 requests, 11 assertions, 7 PASS, 4 FAIL, 935 ms**. `verify_ci_evidence.js` xác nhận Student ID header trên cả 9 executions. JSON/HTML redact nằm tại `test-execution/g4/evidence/local-newman-screenshot/20261203-142317/official.{json,html}`; ảnh failure là `test-execution/g4/evidence/screenshots/g4_core_failures.png`. `g4_newman_console.png` hiện cần được phân biệt với ảnh HTML dashboard cũ và chỉ nên coi là console evidence sau khi ảnh đúng được thay thế/xác nhận.
+| API | Năm accepted design cases / phần bổ sung |
+| --- | --- |
+| Login | L-HUM-01…05: concurrent failures; failures xen success; A/B lockout; token usability; timing interaction |
+| Checkout | C-HUM-01/02/04/05/06: concurrency; stale total; multi-product total; price change; unauthorized recovery |
+| Admin | O-HUM-01…05: concurrent transitions; hai orders; invalid-update recovery; authorization recovery; terminal isolation |
 
-Targeted runner ghi nhận 47 HTTP requests, 25 check groups, 19 PASS, 6 FAIL và 1 exploratory observation. Các check group cross-map nhiều Test Case ID nhưng setup/verification request không được tính là test case.
+C-HUM-03 là **BLOCKED supplementary**, không tính vào 15 accepted cases vì thiếu controlled failure/rollback oracle. Provenance là “student-proposed, AI-assisted”: sinh viên đề xuất reasoning, AI hỗ trợ diễn đạt/refinement; không gán là human-only.
 
-### 4.2 Defects có evidence
+## 5.4 Hạn chế AI và hiệu chỉnh
 
-| Bug | Requirement basis | Actual result | Evidence/Issue |
-|---|---|---|---|
-| BUG-G4-01 | FR-08 | order lưu client `total_amount=1` thay vì server-derived total | Issue #3; targeted redacted JSON |
-| BUG-G4-02 | FR-08 | cart còn item sau successful checkout | Issue #4; targeted redacted JSON |
-| BUG-G4-03 | FR-12, SEC-03 | normal-user JWT cập nhật Admin order với HTTP 200 | Issue #5 |
-| BUG-G4-04 | FR-10 | `canceled → delivered` được chấp nhận | Issue #6 |
-| BUG-G4-05 | FR-02 | account bị khóa trước ngưỡng ba lần và còn unavailable sau 31 giây đo được | Issue #1 |
-| BUG-G4-06 | SEC-01 | response/runtime làm lộ plaintext password | Issue #2 |
-| BUG-G4-07 | FR-18, SEC-04 | Admin UI dùng HTML rendering cho marker shipping address | Issue #7; `c_rem_04_ui_safe_rendering.png` |
+| Nhóm hạn chế | Biểu hiện và correction |
+| --- | --- |
+| Thiếu invariant | Không biết error code không đồng nghĩa thiếu authentication/state oracle |
+| Vacuous assertions | Field thiếu hoặc fixture ID rỗng làm điều kiện không được kiểm tra; phải validate precondition |
+| Verification / fixture yếu | Thêm before/after state, account/order riêng, timestamp và authorized observation |
+| Duplicate / coverage | So sánh objective, precondition, sequence, assertion; không chỉ khác payload |
+| Nhầm tầng kiểm chứng | HTTP probe không chứng minh parameterized SQL; API evidence không thay UI |
 
-BUG-G4-07 chỉ chứng minh unsafe HTML rendering theo evidence UI/source; không tuyên bố đã thực hiện XSS exploit. Các Issue và ảnh được lưu trong `test-execution/g4/evidence/screenshots/`.
+AI-F01…AI-F13 lưu chi tiết trong workbook và AI Audit. Corrections quan trọng: không cấp usable token trái phép; giữ terminal state; accepted total server-derived; cart clear; skipped assertion không được tính PASS.
 
-### 4.3 Reconciliation
+## 5.5 Disclosure và audit trail
 
-Unified ledger hiện là nguồn số liệu authoritative:
+Tôi sử dụng AI tools cho phân tích specification, bản nháp test design, automation, rà soát evidence và biên tập báo cáo. Prompt/tool/time/output lưu trong ai/prompt_log.md; artifact review trong ai/AI_Audit_Report.md và AI-02. Chương này không thay AI Audit đầy đủ hoặc deliverables độc lập ở trang 25.
 
-| Disposition | Số record |
-|---|---:|
-| PASS | 57 |
-| FAIL | 16 |
-| EXPLORATORY OBSERVATION | 45 |
-| DUPLICATE/CROSS-MAPPED | 2 |
-| BLOCKED | 1 |
-| NOT RUN | 0 |
-| **Tổng** | **121** |
+<!-- PAGE -->
+# Chương 6 — Postman/Newman và kết quả thực thi
 
-`EXPLORATORY` là observation, không phải PASS; `DUPLICATE/CROSS-MAPPED` giữ original IDs và không double-count executable coverage. `C-HUM-03` là BLOCKED. Workbook đã được repair bằng openpyxl, mở lại thành công và giữ 27 worksheets; sheet `G4 Final Execution` đồng bộ với ledger.
+## 6.1 Automation và Postman features
 
-## 5. Postman/Newman và CI/CD
+Collections chia theo API; setup, target và verification được phân biệt bằng mục đích. Environment giữ base_url, student_id, tokens và fixture IDs ở runtime. Pre-request script upsert Student ID; post-response script kiểm tra assertions có căn cứ. Không đưa credential/JWT thật vào bản nộp.
 
-Collection dùng environment variables, request chaining, post-response assertions, collection-level pre-request header và JSON/HTML reporters. Core Newman evidence được redacted; không commit password, JWT hoặc secret.
+| Feature sử dụng | Vai trò |
+| --- | --- |
+| Collections / folders | Tách Login, Checkout, Admin và regression subset |
+| Environment / variables | URL, token, fixture ID tái sử dụng; không hard-code secrets |
+| Pre-request scripts | Gắn X-Student-Id: 23120252 |
+| Post-response assertions | Token/user, total, cart clear, authorization, state |
+| Request chaining | Login → token → protected request → verification |
+| Newman CLI / reporters | Console, JSON, htmlextra HTML; giữ exit code |
+| CI integration | Runner, redaction, upload artifacts và assertion gate |
 
-G5 có hai remote runs thật:
+Không tuyên bố dùng monitors/mock servers hoặc data-file Collection Runner khi chưa có evidence. Fixture variation trong helper script không mặc nhiên là Postman data-driven feature.
 
-| Run | Commit | Kết quả | Thống kê |
-|---|---|---|---|
-| [46892087410](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) | `ee68069` | PASS demonstration | Login 17/17 assertions pass |
-| [46894041552](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552) | `2d2e65a` | FAIL do normative assertions | Login 17/17; Checkout 4/6; Admin 1/2 |
+## 6.2 Auxiliary runners và evidence gate
 
-Regression run đã clone SUT pinned revision, reset DB, tạo fixture, chạy đủ ba Newman suites, upload artifact và chỉ fail ở final assertion gate. `verify_ci_evidence.js` kiểm tra độc lập `login.json`, `checkout.json` và `admin.json`; lần lượt 15, 6 và 4 requests đều có `X-Student-Id: 23120252`. CI screenshots nằm tại `test-execution/g5/screenshots/`; artifact đã redact nằm tại `test-execution/g5/evidence/remote-ci/46894041552/`. Chi tiết xem [G5 report](g5_ci_cd_integration.md).
+Raw malformed/duplicate-key JSON, timing boundaries, concurrency và stateful setup dùng Node runners ngoài Newman. Runner cần request ID, timestamps, assertions/observations và evidence locator. Nhiều request tuần tự không phải concurrency; overlap không tự đủ oracle để kết luận PASS.
 
-## 6. G6 – AI test generator
+Mỗi PASS/FAIL cần đúng fixture, target, assertion, actual result và evidence của chính case. Không cross-map defect-level observation để tăng coverage. C-REM-04 có manual UI observation riêng; C-HUM-03 không được “giải quyết” bằng controlled failure giả lập.
 
-G6 đã hoàn thành phần kỹ thuật design-only: [algorithm pseudocode](../ai-test-generator/algorithm_pseudocode.md), [diagram drawing guide](../ai-test-generator/diagram_drawing_guide.md), [reusable Agent Skill](../ai-test-generator/api-test-generation/SKILL.md), templates và hai validation scenarios trong [validation report](../ai-test-generator/validation_report.md). Generator có các quality gate cho traceability, duplicate, oracle, fixture, evidence và Human Audit/Human Extension.
+Automation readiness, design acceptance và execution status là ba quyết định khác nhau. Case đã được sinh viên chấp nhận có thể vẫn EXPLORATORY hoặc BLOCKED khi chạy vì thiếu oracle hoặc observability.
 
-Sơ đồ algorithm do sinh viên tự vẽ vẫn `PENDING STUDENT-DRAWN`; không sử dụng ảnh hoặc diagram giả. Video không phải deliverable bắt buộc đã được tạo. Vị trí dự kiến của sơ đồ sau khi sinh viên hoàn tất: `ai-test-generator/student-drawn-diagram.png` hoặc `.pdf`.
+<!-- PAGE -->
+## 6.3 Kết quả thống nhất theo API
 
-## 7. AI governance và audit trail
+| API | PASS | FAIL | Exploratory | Cross-map | Blocked | Tổng |
+| --- | --- | --- | --- | --- | --- | --- |
+| Login | 27 | 5 | 7 | 1 | 0 | 40 |
+| Checkout | 7 | 7 | 25 | 1 | 1 | 41 |
+| Admin | 23 | 4 | 13 | 0 | 0 | 40 |
+| Tổng | 57 | 16 | 45 | 2 | 1 | 121 |
 
-Mọi interaction HW06 được ghi trong [prompt log](../ai/prompt_log.md). Artifact changes được ghi trong [AI Audit Report](../ai/AI_Audit_Report.md) và working form [AI-02](../ai/AI-02_AI_Audit_Report_Working.docx). [AI Critique](AI_Critique.md) có 231 từ, nằm trong yêu cầu 200–300 từ, nhưng vẫn cần sinh viên đọc và xác nhận trước khi nộp. Original AI expected result và Human-corrected result được giữ ở các cột riêng trong workbook.
+Tính trực tiếp từ records[].final_execution_status của [E1], khớp sheet G4 Final Execution. Có **73 records được phân loại PASS/FAIL**, 45 exploratory observations, hai duplicates và một blocked. Không có NOT RUN trong ledger không có nghĩa mọi mục tiêu đã được kiểm chứng đầy đủ.
 
-AI được dùng để hỗ trợ phân tích, generation, audit recommendation, automation và documentation; sinh viên chịu trách nhiệm xác nhận requirement, verdict, correction, evidence và final submission.
+## 6.4 Tách các cấp thống kê
 
-## 8. Hạn chế, self-assessment và deliverables còn thiếu
+| Tập evidence | Số liệu | Ý nghĩa |
+| --- | --- | --- |
+| Unified inventory | 121 records; 57 PASS/16 FAIL | Per-case disposition qua nhiều runs |
+| Local core run mới nhất | 9 requests; 11 assertions; 7 đạt/4 lỗi; 935 ms | Regression subset, không phải 121 cases |
+| Remote regression | 25 requests; 25 assertions; 22 đạt/3 lỗi | Ba Newman suites trên CI |
+| Auxiliary close-out | 387 requests theo workbook | Bao gồm setup/verification, không phải 387 cases |
 
-Self-assessment hiện tại là **089/100** (estimate, không phải điểm giảng viên): Login 28/30, Checkout 27/30, Admin 27/30, Generator 7/10. Không nâng lên 093 chỉ vì remote CI/Issues đã hoàn thành. Deductions còn lại phản ánh schema contract thiếu, `C-HUM-03` blocked, API-only observability, student diagram và final packaging.
+## 6.5 Giới hạn coverage thực thi
 
-Các mục cần hoàn tất trước khi nộp:
+Một số records chỉ có assertion hẹp hoặc observation cho sequence phức tạp. Báo cáo giữ disposition đã lưu, không nâng thành “100% executed coverage”. Designed transitions, security risks và response schema thiếu oracle được báo cáo riêng.
 
-- Sinh viên tự vẽ và thêm algorithm diagram.
-- Sinh viên review/xác nhận AI Critique.
-- Xác nhận ảnh console Newman đúng là console (không dùng HTML dashboard thay thế) và visual review toàn bộ PDF.
-- Đồng bộ PDF sau khi chèn evidence cuối, cập nhật README/FINAL_STUDENT_ACTIONS và kiểm tra sensitive data.
-- Tạo, kiểm tra integrity và nộp official ZIP theo naming convention của đề.
-- Repo hiện vẫn cần sinh viên tự xác minh visibility/accessibility theo yêu cầu đề; agent không tự đổi private/public.
+Ưu tiên tiếp theo là clarification cho Checkout/Admin response và verification sâu cho multi-request/concurrency designs. Raw evidence đã redact giữ trên repository; không đưa password/JWT hoặc toàn bộ logs vào báo cáo.
 
-## 9. Artifact index
+<!-- PAGE -->
+## 6.6 Minh chứng Newman và Student ID
 
-| Nhóm | Artifact chính |
-|---|---|
-| Contract/business/security | `report/api_specification_analysis.md`, `report/business_rules_security_analysis.md`, `report/test_coverage_matrix.md` |
-| Test cases/workbook | `test-cases/*.md`, `test-cases/23120252_HW06_Test_Case_Consolidation.xlsx` |
-| Execution/evidence | `test-execution/g4/`, `test-execution/g5/`, `test-execution/unified_execution_ledger.json` |
-| CI/CD | `report/g5_ci_cd_integration.md`, `.github/workflows/`, `test-execution/g5/` |
-| Generator | `ai-test-generator/` |
-| Audit | `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`, `ai/prompt_log.md` |
-| Independent critique | `report/AI_Critique.md`, `report/23120252_HW06_AI_Critique.pdf` |
-| Git traceability | `git_log.txt` |
+![Hình 1. Newman HTML: failed assertions của local core regression.](../test-execution/g4/evidence/screenshots/g4_core_failures.png)
 
-Các checkpoint report cũ vẫn được giữ để audit trail; báo cáo này là entry point học thuật duy nhất cho nội dung tổng hợp.
+Hình 1 là ảnh thật do sinh viên cung cấp. Report mới nhất tại [E2], run 20261203-142317 có **9 requests, 11 assertions, 7 PASS, 4 FAIL, 935 ms**. Failures gắn với total, cart clear, Admin authorization và terminal-state rule; không phải lỗi cài đặt Newman.
 
-## 10. Kết luận
+## Student ID verification
 
-HW06 đã hoàn thành đầy đủ vòng đời thiết kế, audit, execution có kiểm soát, defect reporting, CI/CD và generator design ở mức evidence hiện có. Kết quả quan trọng nhất không phải số lượng test case mà là traceability, phân loại oracle, evidence per record và việc không biến ambiguity thành expected behavior. Hồ sơ hiện **PARTIAL** cho đến khi sinh viên hoàn tất diagram, AI Critique confirmation, visual PDF review và official ZIP; các blocker này được ghi nhận minh bạch và không được che bằng số liệu hoặc evidence giả.
+g4_header_verification.png là console evidence của lượt trước: hostname MSI, 9 requests, 11 assertions, 4 failures, 840 ms. Không gán duration 840 ms cho lượt 935 ms. Actual JSON lưu request headers; verifier kiểm tra Student ID trên executions. Console screenshot và JSON bổ sung cho nhau.
+
+Tên g4_newman_console.png không tự chứng minh nguồn là terminal: ảnh được cung cấp hiển thị HTML dashboard. Console proof dùng g4_header_verification.png. Cả hai giữ nguyên trên repository; không chỉnh sửa HTML screenshot thành console evidence.
+
+Infrastructure failure được phân biệt với normative failure bằng fixture, report tồn tại, actual request execution và assertion errors. Có HTML report không tự chứng minh toàn bộ suite đã chạy đúng preconditions.
+
+<!-- PAGE -->
+# Chương 7 — Tổng hợp 7 defects và GitHub Issues
+
+## 7.1 Defect register
+
+| Bug / Issue | Finding | Requirement / evidence |
+| --- | --- | --- |
+| BUG-G4-01 / #3 | Client quyết định accepted order total | FR-08; total=1 thay vì tổng fixture |
+| BUG-G4-02 / #4 | Cart không clear sau Checkout success | FR-08; snapshot còn items |
+| BUG-G4-03 / #5 | Normal user update Admin order status | FR-12, SEC-03; token thường và state mutation |
+| BUG-G4-04 / #6 | Canceled chuyển thành delivered | FR-10; O-ST-11 và terminal-state evidence |
+| BUG-G4-05 / #1 | Login khóa trước ba failures | FR-02; L-ST-03, L-EPBVA-12 |
+| BUG-G4-06 / #2 | Login response lộ plaintext password | L-SEC-07; sensitive value đã redact |
+| BUG-G4-07 / #7 | Admin UI render shipping-address HTML | FR-18, SEC-04; C-REM-04 và screenshot |
+
+Issue URLs có dạng `https://github.com/phuchau26/hw6-kcpm/issues/<id>`. Bảy screenshots issue_1.png…issue_7.png nằm dưới [E6]. Không đăng lại Issues trong lần biên tập này.
+
+## 7.2 Độ tin cậy và ưu tiên
+
+Total tampering và unauthorized Admin mutation được ưu tiên cao vì ảnh hưởng giá trị order và quyền thực hiện nghiệp vụ. Cart persistence và terminal-state bypass ảnh hưởng state consistency. Một defect có thể làm nhiều case FAIL; **16 failed records không phải 16 defects**.
+
+SEC-01 nguyên văn nói về không lưu plaintext password. Response disclosure là finding bảo mật thực tế, nhưng chỉ HTTP response chưa đủ chứng minh toàn bộ storage vi phạm SEC-01. Báo cáo giữ ranh giới này, không khẳng định đã audit database security.
+
+Tương tự, injection probe không chứng minh SQL implementation; HTML rendering không tự chứng minh JavaScript execution. Root-cause hypotheses không thay actual evidence hoặc requirement basis. Bug reports giữ revision, fixture, bước tái lập, expected property, actual result và locator để giảng viên đối chiếu.
+
+<!-- PAGE -->
+## 7.3 Minh chứng C-REM-04
+
+![Hình 2. Admin Orders hiển thị marker của order #1 trong UI verification.](../test-execution/g4/evidence/screenshots/c_rem_04_ui_safe_rendering.png)
+
+Fixture gửi shipping_address là `<b>HW06-REM-04</b>`; manifest giữ order ID 1 và marker vô hại. Sinh viên quan sát UI hiển thị nội dung marker nhưng không hiển thị literal tags. Frontend `src/App.jsx:801` dùng dangerouslySetInnerHTML cho shipping_address [E7].
+
+Đối chiếu FR-18 và SEC-04, evidence đủ ghi nhận **unsafe HTML rendering**: dữ liệu được diễn giải như HTML thay vì literal text. Đây không phải kết luận sanitization đã an toàn, cũng **không phải XSS exploit**. Không có JavaScript payload được thực thi trong phép thử này.
+
+## 7.4 Traceability của defect
+
+API input, UI observation và source inspection có vai trò khác nhau: requirement là oracle; implementation chỉ hỗ trợ giải thích hiện tượng. Screenshot đơn lẻ không đủ để biết raw input, nên phải đối chiếu fixture manifest.
+
+Ledger/workbook ghi C-REM-04 FAIL; Issue #7 liên kết finding này. Không nhầm với BUG-G4-04 về canceled→delivered. Ảnh GitHub Issues chứng minh nội dung đã đăng, không thay request/response evidence của defect.
+
+<!-- PAGE -->
+# Chương 8 — CI/CD Integration
+
+## 8.1 Pipeline và failure handling
+
+GitHub Actions checkout bài làm, clone SUT tại 85af3ba, cài dependencies, seed SQLite trên runner cô lập, start backend, đợi readiness và tạo fixtures. Chạy ba collections, lưu exit codes, redact/upload artifacts rồi fail assertion gate nếu suite lỗi [S7].
+
+| Thành phần | Quyết định triển khai |
+| --- | --- |
+| SUT | Pin revision; không sửa code để regression xanh |
+| Secrets | HW06_CI_ADMIN_EMAIL/PASSWORD; không in giá trị |
+| Fixtures | User/cart/order thật; không dùng order ID rỗng cho denial test |
+| Evidence | JSON, HTML, console, suite exits; upload cả khi assertion fail |
+| Header verification | Kiểm tra login.json, checkout.json và admin.json |
+| Final gate | Giữ exit codes; không vô hiệu hóa failing assertions |
+
+## 8.2 Hai run đã có evidence
+
+| Run / commit | Phạm vi | Conclusion |
+| --- | --- | --- |
+| 46892087410 / ee68069 | Login pass demonstration | SUCCESS |
+| 46894041552 / 2d2e65a | Login + Checkout + Admin regression | FAILURE do assertions |
+
+URLs: [PASS run](https://github.com/phuchau26/hw6-kcpm/actions/runs/46892087410) và [FAIL run](https://github.com/phuchau26/hw6-kcpm/actions/runs/46894041552). Hai runs thuộc **hai commits khác nhau**. Setup Admin Login trong regression trả 200; startup/fixtures/upload hoàn tất.
+
+**Giới hạn rubric:** pass demonstration chỉ chạy Login, không chứng minh tất cả test của cả ba API đều pass. Vì vậy không dùng run xanh này để tuyên bố đáp ứng đầy đủ all-passing full-suite demonstration [S1 §6]. Đây là limitation, không che bằng subset success và không sửa SUT/assertions để lấy run xanh.
+
+<!-- PAGE -->
+## 8.3 Assertion statistics và CI evidence
+
+| Suite — 46894041552 | Requests | Đạt | Lỗi | Header đúng |
+| --- | --- | --- | --- | --- |
+| Login | 15 | 17 | 0 | 15/15 |
+| Checkout | 6 | 4 | 2 | 6/6 |
+| Admin | 4 | 1 | 1 | 4/4 |
+| Tổng | 25 | 22 | 3 | 25/25 |
+
+![Hình 3. Remote regression: setup/upload thành công, final assertion gate thất bại.](../test-execution/g5/screenshots/ci_regression_steps.png)
+
+Checkout failures: server total (actual 1, expected 30.000.000), cart clear (còn hai items). Admin failure: normal-user update được chấp nhận. Đây là normative failures, không phải thiếu secrets hoặc backend chưa start. Exit codes: Login=0, Checkout=1, Admin=1 [E3].
+
+Artifacts lưu tại test-execution/g5/evidence/remote-ci/46894041552/. Ảnh ci_pass.png, ci_fail.png, ci_artifacts.png bổ sung conclusion/commit và artifacts. Không cộng regression assertions lần nữa vào unified ledger, không rerun CI khi viết báo cáo.
+
+<!-- PAGE -->
+# Chương 9 — AI Test Generator, pseudocode và Agent Skill
+
+## 9.1 Thiết kế thuật toán
+
+Input gồm specification, FR/SEC, business/state rules, fixture capability và inventory cũ. Output gồm candidates, traceability, oracle classification, duplicate disposition, coverage gaps và Human Audit queue. Mục tiêu là design kiểm chứng được, không chỉ đủ số lượng [S8].
+
+```text
+facts = AnalyzeSpecification(input)
+coverage = BuildCoverageModel(facts)
+for endpoint in selected_endpoints:
+    generate EP/BVA from evidenced domains/bounds
+    generate State cases if state model exists
+    generate Security cases from cited requirements
+    generate Schema cases if constraints exist
+for case in candidates:
+    allocate ID; link requirement; classify oracle
+    validate fixture and observable assertion
+detect duplicates; preserve original records
+evaluate gaps; return Human Audit queue
+stop if gaps require external decisions
+```
+
+Bản đầy đủ tại ai-test-generator/algorithm_pseudocode.md. Thiếu response contract không kích hoạt vòng lặp tự sinh schema; thiếu numeric bound không sinh BVA tùy ý.
+
+## 9.2 Human control và termination
+
+Chỉ áp dụng audit decisions khi sinh viên xác nhận; corrections lưu riêng. Human Extension thuộc sinh viên, AI không tạo cases rồi gán Generated By: Human. Sau freeze, execution chỉ được kết luận khi fixture, target, assertion và evidence locator đủ.
+
+Dừng khi candidates trùng lặp, thiếu requirement/fixture hoặc cần quyết định bên ngoài. Feedback chỉ mở lại khi có căn cứ mới và yêu cầu phù hợp, không lặp để đủ số lượng. PENDING, EXPLORATORY và BLOCKED là outputs hợp lệ, không phải lý do bịa expected behavior.
+
+<!-- PAGE -->
+## 9.3 Reusable Agent Skill và validation
+
+Skill api-test-generation tách workflow khỏi EShop: đọc nguồn → coverage → oracle → duplicate/fixture → Human Audit → evidence gate. References/templates hỗ trợ inventory và ledger; không hard-code credentials hoặc Student ID cho SUT khác.
+
+| Validation scenario | Kết quả đã lưu | Giới hạn |
+| --- | --- | --- |
+| EShop excerpt | 8 candidates; 1 EXPLORATORY; harness PASS | Không phải tám cases mới của official suite |
+| Library REST API | 8 candidates; 2 EXPLORATORY; harness PASS | Scenario giả lập để kiểm tra reuse, không phải execution evidence |
+
+Harness kiểm tra unique IDs, requirement/oracle có mặt; không sinh invalid-format khi format unspecified. Không có BVA nếu thiếu ngưỡng, không có schema candidate nếu thiếu response constraints. Kết quả không chứng minh một autonomous agent hoàn chỉnh hay end-to-end API conformance.
+
+## 9.4 Sơ đồ và deliverable còn thiếu
+
+Đề yêu cầu student-drawn diagram. diagram_drawing_guide.md chỉ là hướng dẫn, không được tính thay sơ đồ. Tại thời điểm biên tập chưa có student-drawn diagram được xác minh; báo cáo không tạo hình hoàn chỉnh thay sinh viên.
+
+Sơ đồ cần Input, contract analysis, coverage, generation, oracle/duplicate gates, Human Audit, Human Extension, freeze và evidence. Nhánh thiếu contract/fixture đi tới recorded limitation hoặc dừng, không quay lại generation vô hạn.
+
+Video demonstration là phần khuyến khích, không khai đã có nếu chưa có URL thật. Skill và pseudocode vẫn là artifacts độc lập trên repository, không bị thay bằng phần mô tả ngắn này.
+
+## 9.5 Khả năng áp dụng lại
+
+SUT mới cần bộ requirement và fixture capability riêng. Schema policy, authentication và state model phải trích từ specification mới; không mang constraints EShop sang endpoint khác. Generator chỉ hỗ trợ kiểm tra consistency của thiết kế; chất lượng oracle và quyết định audit vẫn cần human review.
+
+<!-- PAGE -->
+# Chương 10 — AI Critique, hạn chế và kết luận
+
+## 10.1 AI Critique — bản có AI hỗ trợ
+
+AI hỗ trợ nhanh việc trích xuất contract, tổ chức traceability và phác thảo test cases, nhưng thường nhầm số lượng với chất lượng. Khi specification thiếu error code, AI quá bảo thủ và bỏ qua authentication invariant vẫn có căn cứ. Ngược lại, ví dụ response đôi khi bị diễn giải thành schema bắt buộc. Những lỗi này xuất phát từ việc chưa tách requirement, quan sát runtime và giả định. Human Audit giúp bổ sung verification, fixture isolation và giữ correction tách khỏi baseline. Một lesson quan trọng là conditional assertion có thể tạo vacuous pass: field bị thiếu hoặc fixture sai khiến điều kiện kiểm tra không thực sự được đánh giá. Vì vậy cần xác minh precondition, kiểm tra field presence và đọc state sau request. AI cũng khó tự phân biệt duplicate coverage với legitimate sequence variant; chỉ đổi payload chưa đủ tạo coverage mới. Trong thực thi, evidence phải gắn từng Test Case ID, không chuyển một finding thành kết quả của nhiều cases. Auxiliary runners và manual UI observation bổ sung khả năng quan sát, nhưng không bù được contract còn thiếu. Nguyên tắc hợp tác là dùng AI như trợ lý có traceability và giới hạn rõ ràng; sinh viên quyết định audit, chịu trách nhiệm kết luận và không chấp nhận ảnh, verdict hay execution evidence do AI giả tạo.
+
+Đoạn critique này để sinh viên review, không ghi nhận student confirmation mới. Bản critique độc lập và lịch sử review vẫn giữ trên repository.
+
+## 10.2 Hạn chế và kết luận
+
+Kết quả cuối: 121 records, 57 PASS, 16 FAIL và bảy defect reports. Còn 45 exploratory observations, hai cross-mapped và C-HUM-03 BLOCKED. Checkout/Admin thiếu normative response schema; pass CI demo chỉ có Login. Các giới hạn này không cho phép tuyên bố full conformance.
+
+Giá trị bài làm nằm ở invariant-based assertions, state verification, Human Audit và evidence thật. Còn cần xác nhận student-drawn diagram, AI Critique và repository accessibility theo đề. Không tự nâng điểm hoặc tuyên bố SUBMISSION READY; rubric chấm 30 điểm mỗi API, 10 điểm Agent Skill [S1].
+
+<!-- PAGE -->
+# Tài liệu tham khảo và danh mục evidence
+
+## Nguồn chính
+
+| Mã | Nguồn / vị trí tra cứu |
+| --- | --- |
+| S1 | De/2026.HW06.API Testing_En.pdf, §6–15: pipeline, audit, critique, deliverables, rubric |
+| S2 | EShop 85af3ba: api_specification.md §1.2/4.3/6.2; README.md FR-02/07/08/10/12/18, SEC-01…07 |
+| S3 | report/: contract analysis, business rules/security, test coverage matrix |
+| S4 | test-cases/23120252_HW06_Test_Case_Consolidation.xlsx; designs/corrections |
+| S5 | ai/AI_Audit_Report.md; ai/prompt_log.md; AI-02 working form |
+| S6 | report/schema_recovery_analysis.md; feasibility/oracle limitations |
+| S7 | .github/workflows/: regression/pass-demo workflows; CI scripts |
+| S8 | ai-test-generator/: pseudocode, drawing guide, Skill, validation report |
+
+## Evidence và artifacts độc lập
+
+| Mã | Artifact trên repository |
+| --- | --- |
+| E1 | test-execution/g4/evidence/unified_execution_ledger.json; per-case evidence locators |
+| E2 | g4/evidence/local-newman-screenshot/20261203-142317/: official.json, official-failures.html |
+| E3 | g5/evidence/remote-ci/46894041552/: ba JSON/HTML/console reports |
+| E4 | test-execution/g4/collections/; environments, runners, verifier |
+| E5 | test-execution/g5/screenshots/: PASS, FAIL, steps, artifacts |
+| E6 | g4/evidence/screenshots/: Issues #1…#7, Newman, header |
+| E7 | local-c-rem-04-fixture.json dưới E1; UI screenshot; Issue #7 |
+
+E2/E3/E6 viết gọn từ test-execution/. Repository: [phuchau26/hw6-kcpm](https://github.com/phuchau26/hw6-kcpm); public access chưa được xác minh lại trong lần biên tập. Theo S1 §14, báo cáo chính không thay Excel, collection JSON, Newman HTML, AI Audit/Critique độc lập, Git log, README/self-assessment và diagram/pseudocode. Giữ các artifacts đó khi đóng gói; không nộp raw secrets hoặc build cache.

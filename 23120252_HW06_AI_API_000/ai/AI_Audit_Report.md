@@ -67,11 +67,21 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 
 ## ART054 — Consolidated academic report pair
 
+> Ghi chú phiên bản: ART054 mô tả bản tóm tắt cũ. ART055 dưới đây bổ sung toàn văn theo yêu cầu mới, không còn giới hạn 30 trang của yêu cầu cũ.
+
 - **Prompt + Tool:** HW06-I054; OpenAI Codex; XeLaTeX/MiKTeX; 2026-12-03 Asia/Saigon. User requested one Vietnamese academic report pair reconciling G1–G7 without rerunning SUT/API.
 - **AI Output:** Created `report/23120252_HW06_API_Testing_Report.md`, `report/latex/final_consolidated_report.tex`, and rendered `report/23120252_HW06_API_Testing_Report.pdf`. The report cites the reconciled 121-record ledger, execution evidence, CI runs, generator status and pending manual deliverables. PDF compilation succeeded and representative pages were visually inspected.
 - **Verdict:** PENDING HUMAN REVIEW
 - **Reasoning:** This is a substantive direct submission artifact. Claims are bounded by existing reports/evidence; no new execution or evidence was fabricated. PDF is 13 A4 pages, under the 30-page maximum; the student must review whether this concise consolidated length is acceptable.
 - **Student Fix:** None recorded yet; student review required before final packaging.
+
+## ART055 — Báo cáo thống nhất toàn văn
+
+- **Prompt + Tool:** HW06-I055; OpenAI Codex; Python/ReportLab/PyMuPDF; 2026-12-03 15:03:30 Asia/Saigon.
+- **AI Output:** `report/23120252_HW06_API_Testing_Report.md` và PDF cùng tên; hợp nhất toàn văn 69 Markdown nguồn, AI Audit, AI Critique, prompt log và 15 ảnh evidence. Build script kiểm tra SHA-256 nguồn không đổi trong quá trình build; validation kiểm tra mã test case, vùng chữ và PDF mở được.
+- **Verdict:** PENDING HUMAN REVIEW.
+- **Reasoning:** Yêu cầu mới chỉ nộp một Markdown và một PDF; giữ các nguồn và lịch sử, phân biệt số liệu cuối với checkpoint cũ. Không giả định một cặp file tự đáp ứng mọi deliverable khác của rubric. Không chạy test, không tạo screenshot, không xác nhận thay sinh viên.
+- **Student Fix:** Chưa ghi nhận; sinh viên cần review nội dung, sơ đồ và AI Critique.
 
 ## ART053 — Workbook Integrity Repair and G4 Ledger Synchronization
 
@@ -260,3 +270,11 @@ Sinh viên sử dụng OpenAI Codex để chuẩn bị workspace, phân tích G1
 - **Finding scope:** Four confirmed specification deviations are documented; no GitHub Issue URL because `gh auth status` showed invalid local token.
 - **Limitations:** Not all 121 inventory records executed; remaining fixture/observability/concurrency/UI blockers are explicit. No SUT modification or fake evidence.
 - **Audit verdict:** PENDING HUMAN REVIEW.
+
+## ART056 — Biên tập lại báo cáo học thuật chính dưới 29 trang
+
+- **Prompt + Tool:** HW06-I056; OpenAI Codex; Python 3.12, ReportLab, PyMuPDF, openpyxl; 2026-12-03 Asia/Saigon.
+- **AI Output:** Re-edited `report/23120252_HW06_API_Testing_Report.md` and the matching PDF as a selective Vietnamese academic report with 25 A4 pages, prescribed Chapters 1–10, real tables, captions and selected evidence. Build/check passed: 25 pages, Times New Roman 12 pt, leading 13.8 pt, no overflow or replacement characters, 34 referenced case IDs found in the ledger, and authoritative ledger/workbook counts matched (57/16/45/2/1).
+- **Controls:** Source Markdown, detailed evidence, AI/Audit logs and independent rubric deliverables remain separate in the repository. No SUT/API execution, test rerun, evidence fabrication, or student confirmation was performed. The report keeps schema gaps, remote CI limitations, pending diagram and AI Critique review explicit.
+- **Verdict:** PENDING HUMAN REVIEW.
+- **Student Fix:** Review the 25-page Markdown/PDF pair, confirm the AI Critique and student-drawn diagram, then complete final packaging.

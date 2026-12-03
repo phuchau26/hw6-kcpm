@@ -2105,3 +2105,39 @@ Mỗi interaction AI được phép đều được ghi theo thứ tự thời g
 - **Kết quả / phản hồi cuối:** Tạo `report/23120252_HW06_API_Testing_Report.md` và LaTeX source `report/latex/final_consolidated_report.tex`; render thành công `report/23120252_HW06_API_Testing_Report.pdf` bằng XeLaTeX (A4, 13 trang, kiểm tra trực quan các trang đại diện). Báo cáo dùng ledger 57/16/45/2/1/0 = 121, 105 AI records, 15 accepted Human Extension và 1 blocked candidate; nêu rõ STATUS PARTIAL và các manual deliverables còn thiếu. Không chạy API, không sửa SUT, không tạo screenshot/evidence mới.
 - **Affected paths:** `report/23120252_HW06_API_Testing_Report.md`, `report/latex/final_consolidated_report.tex`, `report/latex/build_final/`, `report/23120252_HW06_API_Testing_Report.pdf`, `ai/prompt_log.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`.
 - **Human review:** PENDING HUMAN REVIEW; sinh viên cần xác nhận nội dung báo cáo, AI Critique, diagram và packaging cuối.
+
+## HW06-I055 — Hợp nhất toàn văn Markdown và PDF
+
+- **Thời điểm:** 2026-12-03 15:03:30 Asia/Saigon (UTC+07:00).
+- **Công cụ / mô hình:** OpenAI Codex; Python, ReportLab, PyMuPDF. Không có thông tin model ID cụ thể.
+- **Prompt người dùng (nguyên văn):**
+
+> thêm toàn bộ cái file md thành 1 báo cáo thống nhất, tôi chỉ đc noop 1 filew pdf và 1 file md
+
+- **Phản hồi cuối (nguyên văn):**
+
+Đã gộp **69 tài liệu Markdown và 15 ảnh evidence** vào một báo cáo đầy đủ, gồm test cases, AI Audit, AI Critique và prompt log.
+
+Hai file để bạn lấy:
+
+- [Báo cáo PDF](D:/HCMUS/KCPM/HW6/23120252_HW06_AI_API_000/report/23120252_HW06_API_Testing_Report.pdf)
+- [Báo cáo Markdown](D:/HCMUS/KCPM/HW6/23120252_HW06_AI_API_000/report/23120252_HW06_API_Testing_Report.md)
+
+Các file nguồn vẫn được giữ nguyên. Báo cáo dài vì chứa toàn văn, không chỉ tóm tắt. Việc gộp file không thay thế phần sơ đồ sinh viên tự vẽ và xác nhận AI Critique còn thiếu.
+
+- **Affected paths:** Cặp báo cáo trên; `report/latex/build_complete_report.py`; `report/latex/check_complete_report.py`; `ai/prompt_log.md`; `ai/AI_Audit_Report.md`; `ai/AI-02_AI_Audit_Report_Working.docx`; `.gitignore`.
+- **Phạm vi:** Hợp nhất toàn văn 69 nguồn Markdown (loại chính output để tránh tự lặp) và nhúng 15 ảnh hiện có; không chạy API, không thay đổi verdict/test baseline, không tạo execution evidence. Bảng rộng trong PDF được typeset thành bản ghi có nhãn cột; Markdown bảo toàn bảng.
+- **Human review:** PENDING HUMAN REVIEW; không tự xác nhận AI Critique hoặc student-drawn diagram.
+
+## HW06-I056 — Biên tập lại báo cáo học thuật chính dưới 29 trang
+
+- **Thời điểm:** 2026-12-03 Asia/Saigon (UTC+07:00).
+- **Prompt người dùng (nguyên văn, không chứa secret):**
+
+> Viết lại hoàn toàn báo cáo chính HW06. Bản hiện tại dài 348 trang do ghép nguyên văn tài liệu nguồn, không đáp ứng yêu cầu. Đọc toàn bộ tài liệu nguồn, chọn lọc và tổng hợp nội dung quan trọng theo rubric; viết bằng tiếng Việt, giữ thuật ngữ English; không sao chép toàn văn Markdown, prompt log, checkpoint, raw log hoặc toàn bộ test cases. Tạo báo cáo 22–26 trang, tối đa 29 trang A4, với bìa, mục lục, Chương 1–10, tài liệu tham khảo và danh mục evidence; dùng font Times New Roman 12 pt, giãn dòng 1.15, bảng hàng/cột thực, ảnh có caption. Chỉ tạo cặp `23120252_HW06_API_Testing_Report.md` và `.pdf`, build PDF, kiểm tra trực quan từng trang và không chạy lại tests.
+
+- **Yêu cầu tiếp theo:** `tiếp tục`.
+- **Công cụ / mô hình:** OpenAI Codex; Python 3.12, ReportLab, PyMuPDF, openpyxl; kiểm tra ảnh cục bộ; không chạy API/SUT, không tạo evidence mới.
+- **Kết quả / phản hồi cuối:** Biên tập lại thành báo cáo chọn lọc 25 trang A4, gồm đúng các chương bắt buộc và số liệu mới nhất từ unified ledger/workbook (57 PASS, 16 FAIL, 45 EXPLORATORY, 2 DUPLICATE/CROSS-MAPPED, 1 BLOCKED, tổng 121). PDF dùng Times New Roman 12 pt, leading 13.8 pt, bìa không header/footer/số trang, logo giữ tỷ lệ 4.3 cm; bảng được render thành hàng/cột và ảnh minh chứng được caption. Build/check pass: 25 trang, không có overflow/replacement character, 34 case IDs được dẫn chiếu đều tồn tại trong ledger, remote/local statistics được đối chiếu, critique draft 229 từ. Đã xem trực quan đủ 25 trang; ô bảng Admin có chữ `EXPLORATORY` được sửa để không ngắt từ. Tài liệu nguồn, evidence và deliverables độc lập vẫn được giữ riêng trong repository; chưa tự xác nhận diagram, AI Critique hoặc submission ZIP.
+- **Artifacts:** `report/23120252_HW06_API_Testing_Report.md`, `report/23120252_HW06_API_Testing_Report.pdf`, `report/latex/build_complete_report.py`, `report/latex/check_complete_report.py`, `report/latex/complete-build/academic-validation.json`, `report/latex/complete-build/academic-content-check.json`, `ai/prompt_log.md`, `ai/AI_Audit_Report.md`, `ai/AI-02_AI_Audit_Report_Working.docx`.
+- **Human review:** PENDING HUMAN REVIEW; sinh viên cần kiểm tra cặp báo cáo, AI Critique, student-drawn diagram và đóng gói submission theo đề.

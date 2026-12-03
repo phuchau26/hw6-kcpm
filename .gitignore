@@ -53,3 +53,6 @@ submission-drafts/
 
 # Local recoverable backup made before openpyxl workbook reconciliation
 23120252_HW06_AI_API_000/test-cases/backups/
+
+# Derived PDF inspection contact sheets; keep only the report pair as deliverables.
+23120252_HW06_AI_API_000/report/latex/complete-build/
